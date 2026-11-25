@@ -1,0 +1,51 @@
+import { useState } from "react";
+import { Link, Outlet } from "@tanstack/react-router";
+import { Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Brand } from "./Brand";
+
+const LINKS = [{ to: "/", label: "Home" }, { to: "/vehicles", label: "Vehicles" }, { to: "/contact", label: "Contact" }] as const;
+const linkCls = "text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
+const activeCls = { className: "text-foreground" };
+
+export function PublicLayout() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="flex min-h-screen flex-col">
+      <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+          <Brand />
+          <nav className="hidden items-center gap-6 md:flex">
+            {LINKS.map((l) => <Link key={l.to} to={l.to} className={linkCls} activeProps={activeCls} activeOptions={{ exact: true }}>{l.label}</Link>)}
+          </nav>
+          <div className="hidden items-center gap-2 md:flex">
+            <Button asChild variant="ghost" size="sm"><Link to="/login">Sign in</Link></Button>
+            <Button asChild size="sm"><Link to="/vehicles">Book a vehicle</Link></Button>
+          </div>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild><Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu"><Menu className="h-5 w-5" /></Button></SheetTrigger>
+            <SheetContent side="right" className="w-72">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <nav className="mt-8 flex flex-col gap-4">
+                {LINKS.map((l) => <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className={linkCls}>{l.label}</Link>)}
+                <Link to="/login" onClick={() => setOpen(false)} className={linkCls}>Sign in</Link>
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </header>
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">
+        <Outlet />
+      </main>
+      <footer className="bg-navy text-navy-foreground">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:grid-cols-3 sm:px-6">
+          <div><p className="font-semibold">FleetRent</p><p className="mt-2 text-sm opacity-70">Vehicle rental and fleet management.</p></div>
+          <div className="text-sm"><p className="font-medium">Explore</p><div className="mt-2 flex flex-col gap-1 opacity-70"><Link to="/vehicles">Vehicles</Link><Link to="/contact">Contact</Link></div></div>
+          <div className="text-sm"><p className="font-medium">Account</p><div className="mt-2 flex flex-col gap-1 opacity-70"><Link to="/login">Sign in</Link><Link to="/portal">My bookings</Link></div></div>
+        </div>
+        <div className="border-t border-sidebar-border py-4 text-center text-xs opacity-60">© {new Date().getFullYear()} FleetRent</div>
+      </footer>
+    </div>
+  );
+}

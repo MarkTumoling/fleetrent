@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Routing uses TanStack Router file routes (the template's fixed router); layout groups are `_public.tsx` (/), `portal.tsx` (/portal), `staff.tsx` (/staff). Why: React Router is not supported in this stack.
+- Reusable UI lives in `src/components/common` (barrel `index.ts`); layouts in `src/components/layouts`. Why: one shared kit across all three apps.
+- Staff navigation and page access derive only from `src/lib/permissions.ts`. Why: single source for role → nav; real roles will come from user_roles/has_role().
+- The staff role selector renders only when `import.meta.env.DEV`. Why: client-side roles must never be trusted in production.
+- Shared Zod validators live in `src/lib/schemas.ts`; PHP/Asia-Manila formatting in `src/lib/format.ts`.
