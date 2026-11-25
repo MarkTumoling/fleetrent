@@ -274,6 +274,20 @@ export type Database = {
             foreignKeyName: "damage_reports_vehicle_id_fkey"
             columns: ["vehicle_id"]
             isOneToOne: false
+            referencedRelation: "v_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "damage_reports_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_utilization"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "damage_reports_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
             referencedRelation: "vehicles"
             referencedColumns: ["id"]
           },
@@ -348,6 +362,13 @@ export type Database = {
             columns: ["invoice_id"]
             isOneToOne: false
             referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "v_outstanding_balances"
             referencedColumns: ["id"]
           },
           {
@@ -427,6 +448,13 @@ export type Database = {
             columns: ["customer_id"]
             isOneToOne: false
             referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "v_customers_masked"
             referencedColumns: ["id"]
           },
           {
@@ -594,6 +622,20 @@ export type Database = {
             foreignKeyName: "maintenance_records_vehicle_id_fkey"
             columns: ["vehicle_id"]
             isOneToOne: false
+            referencedRelation: "v_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_records_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_utilization"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_records_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
             referencedRelation: "vehicles"
             referencedColumns: ["id"]
           },
@@ -634,6 +676,20 @@ export type Database = {
           vehicle_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "maintenance_schedules_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_schedules_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_utilization"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "maintenance_schedules_vehicle_id_fkey"
             columns: ["vehicle_id"]
@@ -742,6 +798,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "payments_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "v_outstanding_balances"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "payments_recorded_by_fkey"
             columns: ["recorded_by"]
             isOneToOne: false
@@ -820,6 +883,13 @@ export type Database = {
             columns: ["invoice_id"]
             isOneToOne: false
             referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "penalties_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "v_outstanding_balances"
             referencedColumns: ["id"]
           },
           {
@@ -1115,6 +1185,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "rentals_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "v_customers_masked"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "rentals_handled_by_fkey"
             columns: ["handled_by"]
             isOneToOne: false
@@ -1126,6 +1203,20 @@ export type Database = {
             columns: ["reservation_id"]
             isOneToOne: true
             referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rentals_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rentals_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_utilization"
             referencedColumns: ["id"]
           },
           {
@@ -1259,10 +1350,31 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "reservations_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "v_customers_masked"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "reservations_decision_by_fkey"
             columns: ["decision_by"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reservations_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reservations_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_utilization"
             referencedColumns: ["id"]
           },
           {
@@ -1413,6 +1525,20 @@ export type Database = {
             foreignKeyName: "vehicle_documents_vehicle_id_fkey"
             columns: ["vehicle_id"]
             isOneToOne: false
+            referencedRelation: "v_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_documents_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_utilization"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_documents_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
             referencedRelation: "vehicles"
             referencedColumns: ["id"]
           },
@@ -1455,6 +1581,20 @@ export type Database = {
             columns: ["uploaded_by"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_images_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_images_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_utilization"
             referencedColumns: ["id"]
           },
           {
@@ -1522,6 +1662,20 @@ export type Database = {
             foreignKeyName: "vehicle_inspections_vehicle_id_fkey"
             columns: ["vehicle_id"]
             isOneToOne: false
+            referencedRelation: "v_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_inspections_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_utilization"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_inspections_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
             referencedRelation: "vehicles"
             referencedColumns: ["id"]
           },
@@ -1561,6 +1715,20 @@ export type Database = {
             columns: ["changed_by"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_status_history_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_status_history_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_utilization"
             referencedColumns: ["id"]
           },
           {
@@ -1645,7 +1813,178 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      v_customers_masked: {
+        Row: {
+          account_status: string | null
+          contact_email: string | null
+          contact_phone: string | null
+          created_at: string | null
+          customer_code: string | null
+          first_name: string | null
+          id: string | null
+          id_number_masked: string | null
+          id_type: string | null
+          last_name: string | null
+          license_expiry: string | null
+          license_number_masked: string | null
+          verification_status: string | null
+        }
+        Insert: {
+          account_status?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
+          created_at?: string | null
+          customer_code?: string | null
+          first_name?: string | null
+          id?: string | null
+          id_number_masked?: never
+          id_type?: string | null
+          last_name?: string | null
+          license_expiry?: string | null
+          license_number_masked?: never
+          verification_status?: string | null
+        }
+        Update: {
+          account_status?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
+          created_at?: string | null
+          customer_code?: string | null
+          first_name?: string | null
+          id?: string | null
+          id_number_masked?: never
+          id_type?: string | null
+          last_name?: string | null
+          license_expiry?: string | null
+          license_number_masked?: never
+          verification_status?: string | null
+        }
+        Relationships: []
+      }
+      v_dashboard_counts: {
+        Row: {
+          active_rentals: number | null
+          active_reservations: number | null
+          available_vehicles: number | null
+          maintenance_vehicles: number | null
+          pending_returns: number | null
+          rented_vehicles: number | null
+          total_customers: number | null
+          total_vehicles: number | null
+        }
+        Relationships: []
+      }
+      v_fleet_status: {
+        Row: {
+          status: string | null
+          vehicles: number | null
+        }
+        Relationships: []
+      }
+      v_maintenance_alerts: {
+        Row: {
+          next_due_date: string | null
+          plate_number: string | null
+          task: string | null
+          vehicle_id: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maintenance_schedules_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_schedules_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "v_vehicle_utilization"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_schedules_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_outstanding_balances: {
+        Row: {
+          amount_paid: number | null
+          balance_due: number | null
+          customer: string | null
+          customer_code: string | null
+          due_date: string | null
+          id: string | null
+          invoice_number: string | null
+          total_amount: number | null
+        }
+        Relationships: []
+      }
+      v_revenue_monthly: {
+        Row: {
+          collected: number | null
+          method: string | null
+          month: string | null
+          payments: number | null
+        }
+        Relationships: []
+      }
+      v_vehicle_catalog: {
+        Row: {
+          brand: string | null
+          daily_rate: number | null
+          fuel_type: string | null
+          id: string | null
+          model: string | null
+          primary_image_path: string | null
+          seating_capacity: number | null
+          status: string | null
+          transmission: string | null
+          vehicle_type: string | null
+          year: number | null
+        }
+        Insert: {
+          brand?: string | null
+          daily_rate?: number | null
+          fuel_type?: string | null
+          id?: string | null
+          model?: string | null
+          primary_image_path?: string | null
+          seating_capacity?: number | null
+          status?: string | null
+          transmission?: string | null
+          vehicle_type?: string | null
+          year?: number | null
+        }
+        Update: {
+          brand?: string | null
+          daily_rate?: number | null
+          fuel_type?: string | null
+          id?: string | null
+          model?: string | null
+          primary_image_path?: string | null
+          seating_capacity?: number | null
+          status?: string | null
+          transmission?: string | null
+          vehicle_type?: string | null
+          year?: number | null
+        }
+        Relationships: []
+      }
+      v_vehicle_utilization: {
+        Row: {
+          id: string | null
+          plate_number: string | null
+          rentals: number | null
+          rented_days: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       approve_reservation: { Args: { p_id: string }; Returns: undefined }
