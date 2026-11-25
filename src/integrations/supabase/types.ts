@@ -1648,7 +1648,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_any_role: { Args: { _roles: string[] }; Returns: boolean }
+      has_role: { Args: { _role: string }; Returns: boolean }
+      my_customer_id: { Args: never; Returns: string }
     }
     Enums: {
       [_ in never]: never
