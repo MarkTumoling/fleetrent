@@ -1648,9 +1648,58 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_reservation: { Args: { p_id: string }; Returns: undefined }
+      calculate_quote: {
+        Args: { p_pickup: string; p_return: string; p_vehicle: string }
+        Returns: {
+          daily_rate: number
+          rental_days: number
+          subtotal: number
+        }[]
+      }
+      cancel_reservation: {
+        Args: { p_id: string; p_reason: string }
+        Returns: undefined
+      }
+      create_reservation: {
+        Args: {
+          p_customer: string
+          p_notes?: string
+          p_pickup: string
+          p_return: string
+          p_vehicle: string
+        }
+        Returns: string
+      }
       has_any_role: { Args: { _roles: string[] }; Returns: boolean }
       has_role: { Args: { _role: string }; Returns: boolean }
+      is_vehicle_available: {
+        Args: {
+          p_exclude?: string
+          p_pickup: string
+          p_return: string
+          p_vehicle: string
+        }
+        Returns: boolean
+      }
       my_customer_id: { Args: never; Returns: string }
+      recalc_invoice: { Args: { p_invoice: string }; Returns: undefined }
+      record_payment: {
+        Args: {
+          p_amount: number
+          p_invoice: string
+          p_method: string
+          p_paid_at: string
+          p_reference: string
+        }
+        Returns: string
+      }
+      reject_reservation: {
+        Args: { p_id: string; p_reason: string }
+        Returns: undefined
+      }
+      system_check: { Args: never; Returns: Json }
+      system_ping: { Args: never; Returns: string }
     }
     Enums: {
       [_ in never]: never
