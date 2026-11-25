@@ -14,6 +14,74 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_lockouts: {
+        Row: {
+          email: string
+          locked_until: string
+          reason: string | null
+        }
+        Insert: {
+          email: string
+          locked_until: string
+          reason?: string | null
+        }
+        Update: {
+          email?: string
+          locked_until?: string
+          reason?: string | null
+        }
+        Relationships: []
+      }
+      audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          actor_role: string | null
+          created_at: string
+          id: number
+          ip_address: unknown
+          new_data: Json | null
+          old_data: Json | null
+          record_id: string | null
+          table_name: string
+          user_agent: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          actor_role?: string | null
+          created_at?: string
+          id?: never
+          ip_address?: unknown
+          new_data?: Json | null
+          old_data?: Json | null
+          record_id?: string | null
+          table_name: string
+          user_agent?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          actor_role?: string | null
+          created_at?: string
+          id?: never
+          ip_address?: unknown
+          new_data?: Json | null
+          old_data?: Json | null
+          record_id?: string | null
+          table_name?: string
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_logs_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customers: {
         Row: {
           account_status: string
@@ -98,6 +166,664 @@ export type Database = {
           },
         ]
       }
+      damage_photos: {
+        Row: {
+          caption: string | null
+          damage_report_id: string
+          id: string
+          storage_path: string
+          uploaded_at: string | null
+          uploaded_by: string | null
+        }
+        Insert: {
+          caption?: string | null
+          damage_report_id: string
+          id?: string
+          storage_path: string
+          uploaded_at?: string | null
+          uploaded_by?: string | null
+        }
+        Update: {
+          caption?: string | null
+          damage_report_id?: string
+          id?: string
+          storage_path?: string
+          uploaded_at?: string | null
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "damage_photos_damage_report_id_fkey"
+            columns: ["damage_report_id"]
+            isOneToOne: false
+            referencedRelation: "damage_reports"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "damage_photos_uploaded_by_fkey"
+            columns: ["uploaded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      damage_reports: {
+        Row: {
+          created_at: string
+          description: string
+          estimated_cost: number | null
+          id: string
+          inspection_id: string | null
+          rental_id: string
+          report_code: string
+          responsible_employee: string
+          severity: string
+          status: string
+          vehicle_id: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          estimated_cost?: number | null
+          id?: string
+          inspection_id?: string | null
+          rental_id: string
+          report_code: string
+          responsible_employee: string
+          severity: string
+          status?: string
+          vehicle_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          estimated_cost?: number | null
+          id?: string
+          inspection_id?: string | null
+          rental_id?: string
+          report_code?: string
+          responsible_employee?: string
+          severity?: string
+          status?: string
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "damage_reports_inspection_id_fkey"
+            columns: ["inspection_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_inspections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "damage_reports_rental_id_fkey"
+            columns: ["rental_id"]
+            isOneToOne: false
+            referencedRelation: "rentals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "damage_reports_responsible_employee_fkey"
+            columns: ["responsible_employee"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "damage_reports_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inspection_items: {
+        Row: {
+          condition: string
+          id: string
+          inspection_id: string
+          item: string | null
+          remarks: string | null
+        }
+        Insert: {
+          condition: string
+          id?: string
+          inspection_id: string
+          item?: string | null
+          remarks?: string | null
+        }
+        Update: {
+          condition?: string
+          id?: string
+          inspection_id?: string
+          item?: string | null
+          remarks?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inspection_items_inspection_id_fkey"
+            columns: ["inspection_id"]
+            isOneToOne: false
+            referencedRelation: "vehicle_inspections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoice_items: {
+        Row: {
+          description: string
+          id: string
+          invoice_id: string
+          item_type: string
+          line_total: number
+          penalty_id: string | null
+          quantity: number
+          unit_price: number
+        }
+        Insert: {
+          description: string
+          id?: string
+          invoice_id: string
+          item_type: string
+          line_total: number
+          penalty_id?: string | null
+          quantity: number
+          unit_price: number
+        }
+        Update: {
+          description?: string
+          id?: string
+          invoice_id?: string
+          item_type?: string
+          line_total?: number
+          penalty_id?: string | null
+          quantity?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          amount_paid: number
+          balance_due: number
+          created_at: string
+          created_by: string
+          customer_id: string
+          discount_amount: number
+          due_date: string | null
+          id: string
+          invoice_number: string
+          issued_at: string | null
+          penalty_total: number
+          rental_id: string
+          status: string
+          subtotal: number
+          total_amount: number
+          updated_at: string
+        }
+        Insert: {
+          amount_paid?: number
+          balance_due: number
+          created_at?: string
+          created_by: string
+          customer_id: string
+          discount_amount?: number
+          due_date?: string | null
+          id?: string
+          invoice_number: string
+          issued_at?: string | null
+          penalty_total?: number
+          rental_id: string
+          status?: string
+          subtotal: number
+          total_amount: number
+          updated_at?: string
+        }
+        Update: {
+          amount_paid?: number
+          balance_due?: number
+          created_at?: string
+          created_by?: string
+          customer_id?: string
+          discount_amount?: number
+          due_date?: string | null
+          id?: string
+          invoice_number?: string
+          issued_at?: string | null
+          penalty_total?: number
+          rental_id?: string
+          status?: string
+          subtotal?: number
+          total_amount?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_rental_id_fkey"
+            columns: ["rental_id"]
+            isOneToOne: false
+            referencedRelation: "rentals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      login_attempts: {
+        Row: {
+          attempted_at: string
+          email: string
+          id: string
+          ip_address: unknown
+          success: boolean
+        }
+        Insert: {
+          attempted_at?: string
+          email: string
+          id?: string
+          ip_address?: unknown
+          success: boolean
+        }
+        Update: {
+          attempted_at?: string
+          email?: string
+          id?: string
+          ip_address?: unknown
+          success?: boolean
+        }
+        Relationships: []
+      }
+      maintenance_history: {
+        Row: {
+          changed_at: string
+          changed_by: string
+          id: string
+          maintenance_id: string
+          new_status: string
+          note: string | null
+          old_status: string | null
+        }
+        Insert: {
+          changed_at?: string
+          changed_by: string
+          id?: string
+          maintenance_id: string
+          new_status: string
+          note?: string | null
+          old_status?: string | null
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string
+          id?: string
+          maintenance_id?: string
+          new_status?: string
+          note?: string | null
+          old_status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maintenance_history_changed_by_fkey"
+            columns: ["changed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_history_maintenance_id_fkey"
+            columns: ["maintenance_id"]
+            isOneToOne: false
+            referencedRelation: "maintenance_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      maintenance_records: {
+        Row: {
+          assigned_mechanic: string | null
+          completed_at: string | null
+          cost: number | null
+          created_at: string
+          description: string | null
+          id: string
+          maintenance_type: string
+          odometer_km: number | null
+          record_code: string
+          requested_by: string
+          schedule_id: string | null
+          scheduled_date: string
+          service_provider: string | null
+          started_at: string | null
+          status: string
+          title: string
+          updated_at: string
+          vehicle_id: string
+        }
+        Insert: {
+          assigned_mechanic?: string | null
+          completed_at?: string | null
+          cost?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          maintenance_type: string
+          odometer_km?: number | null
+          record_code: string
+          requested_by: string
+          schedule_id?: string | null
+          scheduled_date: string
+          service_provider?: string | null
+          started_at?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+          vehicle_id: string
+        }
+        Update: {
+          assigned_mechanic?: string | null
+          completed_at?: string | null
+          cost?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          maintenance_type?: string
+          odometer_km?: number | null
+          record_code?: string
+          requested_by?: string
+          schedule_id?: string | null
+          scheduled_date?: string
+          service_provider?: string | null
+          started_at?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maintenance_records_assigned_mechanic_fkey"
+            columns: ["assigned_mechanic"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_records_requested_by_fkey"
+            columns: ["requested_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_records_schedule_id_fkey"
+            columns: ["schedule_id"]
+            isOneToOne: false
+            referencedRelation: "maintenance_schedules"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_records_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      maintenance_schedules: {
+        Row: {
+          active: boolean
+          id: string
+          interval_days: number | null
+          interval_km: number | null
+          last_done_at: string | null
+          last_done_km: number | null
+          next_due_date: string | null
+          task: string
+          vehicle_id: string
+        }
+        Insert: {
+          active?: boolean
+          id?: string
+          interval_days?: number | null
+          interval_km?: number | null
+          last_done_at?: string | null
+          last_done_km?: number | null
+          next_due_date?: string | null
+          task: string
+          vehicle_id: string
+        }
+        Update: {
+          active?: boolean
+          id?: string
+          interval_days?: number | null
+          interval_km?: number | null
+          last_done_at?: string | null
+          last_done_km?: number | null
+          next_due_date?: string | null
+          task?: string
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maintenance_schedules_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          id: string
+          is_read: boolean
+          related_id: string | null
+          related_table: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          related_id?: string | null
+          related_table?: string | null
+          title: string
+          type: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          related_id?: string | null
+          related_table?: string | null
+          title?: string
+          type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          invoice_id: string
+          method: string
+          paid_at: string
+          payment_code: string
+          recorded_by: string
+          reference_number: string | null
+          status: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          invoice_id: string
+          method: string
+          paid_at: string
+          payment_code: string
+          recorded_by: string
+          reference_number?: string | null
+          status?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          invoice_id?: string
+          method?: string
+          paid_at?: string
+          payment_code?: string
+          recorded_by?: string
+          reference_number?: string | null
+          status?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_recorded_by_fkey"
+            columns: ["recorded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_voided_by_fkey"
+            columns: ["voided_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      penalties: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string
+          damage_report_id: string | null
+          description: string | null
+          id: string
+          invoice_id: string | null
+          penalty_type: string
+          rental_id: string
+          status: string
+          waive_reason: string | null
+          waived_by: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by: string
+          damage_report_id?: string | null
+          description?: string | null
+          id?: string
+          invoice_id?: string | null
+          penalty_type: string
+          rental_id: string
+          status?: string
+          waive_reason?: string | null
+          waived_by?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string
+          damage_report_id?: string | null
+          description?: string | null
+          id?: string
+          invoice_id?: string | null
+          penalty_type?: string
+          rental_id?: string
+          status?: string
+          waive_reason?: string | null
+          waived_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "penalties_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "penalties_damage_report_id_fkey"
+            columns: ["damage_report_id"]
+            isOneToOne: false
+            referencedRelation: "damage_reports"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "penalties_rental_id_fkey"
+            columns: ["rental_id"]
+            isOneToOne: false
+            referencedRelation: "rentals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "penalties_waived_by_fkey"
+            columns: ["waived_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           approved_at: string | null
@@ -141,6 +867,303 @@ export type Database = {
             columns: ["approved_by"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rental_agreements: {
+        Row: {
+          agreed_daily_rate: number
+          agreement_number: string
+          created_at: string
+          customer_snapshot: Json
+          deposit_amount: number
+          end_at: string
+          id: string
+          issued_by: string | null
+          reservation_id: string
+          signed_at: string | null
+          start_at: string
+          status: string
+          terms_snapshot: string
+          terms_version: string
+          vehicle_snapshot: Json
+        }
+        Insert: {
+          agreed_daily_rate: number
+          agreement_number: string
+          created_at?: string
+          customer_snapshot: Json
+          deposit_amount?: number
+          end_at: string
+          id?: string
+          issued_by?: string | null
+          reservation_id: string
+          signed_at?: string | null
+          start_at: string
+          status?: string
+          terms_snapshot: string
+          terms_version: string
+          vehicle_snapshot: Json
+        }
+        Update: {
+          agreed_daily_rate?: number
+          agreement_number?: string
+          created_at?: string
+          customer_snapshot?: Json
+          deposit_amount?: number
+          end_at?: string
+          id?: string
+          issued_by?: string | null
+          reservation_id?: string
+          signed_at?: string | null
+          start_at?: string
+          status?: string
+          terms_snapshot?: string
+          terms_version?: string
+          vehicle_snapshot?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rental_agreements_issued_by_fkey"
+            columns: ["issued_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rental_agreements_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: true
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rental_pickups: {
+        Row: {
+          checklist_completed: boolean
+          customer_acknowledged: boolean
+          fuel_level: string
+          id: string
+          notes: string | null
+          odometer_start: number
+          picked_up_at: string
+          released_by: string
+          rental_id: string
+        }
+        Insert: {
+          checklist_completed?: boolean
+          customer_acknowledged: boolean
+          fuel_level: string
+          id?: string
+          notes?: string | null
+          odometer_start: number
+          picked_up_at: string
+          released_by: string
+          rental_id: string
+        }
+        Update: {
+          checklist_completed?: boolean
+          customer_acknowledged?: boolean
+          fuel_level?: string
+          id?: string
+          notes?: string | null
+          odometer_start?: number
+          picked_up_at?: string
+          released_by?: string
+          rental_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rental_pickups_released_by_fkey"
+            columns: ["released_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rental_pickups_rental_id_fkey"
+            columns: ["rental_id"]
+            isOneToOne: true
+            referencedRelation: "rentals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rental_returns: {
+        Row: {
+          damage_found: boolean
+          fuel_level: string
+          id: string
+          late_minutes: number
+          notes: string | null
+          odometer_end: number
+          received_by: string
+          rental_id: string
+          returned_at: string
+        }
+        Insert: {
+          damage_found?: boolean
+          fuel_level: string
+          id?: string
+          late_minutes?: number
+          notes?: string | null
+          odometer_end: number
+          received_by: string
+          rental_id: string
+          returned_at: string
+        }
+        Update: {
+          damage_found?: boolean
+          fuel_level?: string
+          id?: string
+          late_minutes?: number
+          notes?: string | null
+          odometer_end?: number
+          received_by?: string
+          rental_id?: string
+          returned_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rental_returns_received_by_fkey"
+            columns: ["received_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rental_returns_rental_id_fkey"
+            columns: ["rental_id"]
+            isOneToOne: true
+            referencedRelation: "rentals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rentals: {
+        Row: {
+          actual_return_at: string | null
+          agreement_id: string
+          created_at: string
+          customer_id: string
+          expected_return_at: string
+          handled_by: string | null
+          id: string
+          rental_code: string
+          reservation_id: string
+          status: string
+          updated_at: string
+          vehicle_id: string
+        }
+        Insert: {
+          actual_return_at?: string | null
+          agreement_id: string
+          created_at?: string
+          customer_id: string
+          expected_return_at: string
+          handled_by?: string | null
+          id?: string
+          rental_code: string
+          reservation_id: string
+          status?: string
+          updated_at?: string
+          vehicle_id: string
+        }
+        Update: {
+          actual_return_at?: string | null
+          agreement_id?: string
+          created_at?: string
+          customer_id?: string
+          expected_return_at?: string
+          handled_by?: string | null
+          id?: string
+          rental_code?: string
+          reservation_id?: string
+          status?: string
+          updated_at?: string
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rentals_agreement_id_fkey"
+            columns: ["agreement_id"]
+            isOneToOne: true
+            referencedRelation: "rental_agreements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rentals_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rentals_handled_by_fkey"
+            columns: ["handled_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rentals_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: true
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rentals_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reservation_status_history: {
+        Row: {
+          changed_at: string
+          changed_by: string
+          id: string
+          new_status: string
+          old_status: string | null
+          reason: string | null
+          reservation_id: string
+        }
+        Insert: {
+          changed_at?: string
+          changed_by: string
+          id?: string
+          new_status: string
+          old_status?: string | null
+          reason?: string | null
+          reservation_id: string
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string
+          id?: string
+          new_status?: string
+          old_status?: string | null
+          reason?: string | null
+          reservation_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reservation_status_history_changed_by_fkey"
+            columns: ["changed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reservation_status_history_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations"
             referencedColumns: ["id"]
           },
         ]
@@ -258,6 +1281,38 @@ export type Database = {
         }
         Relationships: []
       }
+      system_settings: {
+        Row: {
+          description: string | null
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: Json
+        }
+        Insert: {
+          description?: string | null
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value: Json
+        }
+        Update: {
+          description?: string | null
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "system_settings_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           assigned_at: string
@@ -297,6 +1352,208 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vehicle_documents: {
+        Row: {
+          created_at: string
+          doc_number: string | null
+          doc_type: string
+          expiry_date: string | null
+          id: string
+          storage_path: string
+          uploaded_by: string | null
+          vehicle_id: string
+        }
+        Insert: {
+          created_at?: string
+          doc_number?: string | null
+          doc_type: string
+          expiry_date?: string | null
+          id?: string
+          storage_path: string
+          uploaded_by?: string | null
+          vehicle_id: string
+        }
+        Update: {
+          created_at?: string
+          doc_number?: string | null
+          doc_type?: string
+          expiry_date?: string | null
+          id?: string
+          storage_path?: string
+          uploaded_by?: string | null
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_documents_uploaded_by_fkey"
+            columns: ["uploaded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_documents_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vehicle_images: {
+        Row: {
+          caption: string | null
+          created_at: string
+          id: string
+          is_primary: boolean
+          sort_order: number
+          storage_path: string
+          uploaded_by: string | null
+          vehicle_id: string
+        }
+        Insert: {
+          caption?: string | null
+          created_at?: string
+          id?: string
+          is_primary?: boolean
+          sort_order?: number
+          storage_path: string
+          uploaded_by?: string | null
+          vehicle_id: string
+        }
+        Update: {
+          caption?: string | null
+          created_at?: string
+          id?: string
+          is_primary?: boolean
+          sort_order?: number
+          storage_path?: string
+          uploaded_by?: string | null
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_images_uploaded_by_fkey"
+            columns: ["uploaded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_images_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vehicle_inspections: {
+        Row: {
+          fuel_level: string
+          id: string
+          inspected_at: string
+          inspected_by: string
+          inspection_type: string
+          odometer_km: number
+          overall_condition: string | null
+          remarks: string | null
+          rental_id: string
+          vehicle_id: string
+        }
+        Insert: {
+          fuel_level: string
+          id?: string
+          inspected_at?: string
+          inspected_by: string
+          inspection_type: string
+          odometer_km: number
+          overall_condition?: string | null
+          remarks?: string | null
+          rental_id: string
+          vehicle_id: string
+        }
+        Update: {
+          fuel_level?: string
+          id?: string
+          inspected_at?: string
+          inspected_by?: string
+          inspection_type?: string
+          odometer_km?: number
+          overall_condition?: string | null
+          remarks?: string | null
+          rental_id?: string
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_inspections_inspected_by_fkey"
+            columns: ["inspected_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_inspections_rental_id_fkey"
+            columns: ["rental_id"]
+            isOneToOne: false
+            referencedRelation: "rentals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_inspections_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vehicle_status_history: {
+        Row: {
+          changed_at: string
+          changed_by: string | null
+          id: string
+          new_status: string
+          old_status: string | null
+          reason: string | null
+          vehicle_id: string
+        }
+        Insert: {
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          new_status: string
+          old_status?: string | null
+          reason?: string | null
+          vehicle_id: string
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          new_status?: string
+          old_status?: string | null
+          reason?: string | null
+          vehicle_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicle_status_history_changed_by_fkey"
+            columns: ["changed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vehicle_status_history_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
             referencedColumns: ["id"]
           },
         ]
