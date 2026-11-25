@@ -350,6 +350,13 @@ export type Database = {
             referencedRelation: "invoices"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "invoice_items_penalty_id_fkey"
+            columns: ["penalty_id"]
+            isOneToOne: false
+            referencedRelation: "penalties"
+            referencedColumns: ["id"]
+          },
         ]
       }
       invoices: {
@@ -806,6 +813,13 @@ export type Database = {
             columns: ["damage_report_id"]
             isOneToOne: false
             referencedRelation: "damage_reports"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "penalties_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
             referencedColumns: ["id"]
           },
           {
