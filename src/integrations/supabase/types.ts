@@ -2007,6 +2007,15 @@ export type Database = {
         Args: { p_id: string; p_reason: string }
         Returns: undefined
       }
+      confirm_pickup: {
+        Args: {
+          p_checklist: Json
+          p_fuel: string
+          p_odometer: number
+          p_reservation: string
+        }
+        Returns: string
+      }
       create_reservation: {
         Args: {
           p_customer: string
@@ -2017,6 +2026,7 @@ export type Database = {
         }
         Returns: string
       }
+      fn_check_login_allowed: { Args: { p_email: string }; Returns: boolean }
       has_any_role: { Args: { _roles: string[] }; Returns: boolean }
       has_role: { Args: { _role: string }; Returns: boolean }
       is_vehicle_available: {
@@ -2044,8 +2054,16 @@ export type Database = {
         Args: { p_id: string; p_reason: string }
         Returns: undefined
       }
+      set_vehicle_availability: {
+        Args: { p_reason: string; p_status: string; p_vehicle: string }
+        Returns: undefined
+      }
       system_check: { Args: never; Returns: Json }
       system_ping: { Args: never; Returns: string }
+      validate_rental_period: {
+        Args: { p_pickup: string; p_return: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
