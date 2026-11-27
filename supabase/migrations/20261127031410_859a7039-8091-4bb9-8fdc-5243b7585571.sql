@@ -1,0 +1,73 @@
+GRANT SELECT ON public.customers,public.vehicles,public.vehicle_images,public.vehicle_documents,public.vehicle_status_history,public.reservations,public.reservation_status_history,public.rental_agreements,public.rental_pickups,public.rental_returns,public.vehicle_inspections,public.inspection_items,public.damage_reports,public.damage_photos,public.invoices,public.invoice_items,public.payments,public.penalties,public.maintenance_records,public.maintenance_schedules,public.maintenance_history,public.notifications TO authenticated;
+ALTER POLICY rentals_owner_fleet_read ON public.rentals USING ((SELECT public.has_role('customer')) AND customer_id=(SELECT public.my_customer_id()) OR (SELECT public.has_any_role(ARRAY['rental_officer','fleet_manager','finance_officer','administrator'])));
+CREATE POLICY customers_read ON public.customers FOR SELECT TO authenticated USING(profile_id=(SELECT auth.uid()) OR (SELECT public.has_any_role(ARRAY['rental_officer','administrator'])));
+CREATE POLICY vehicles_read ON public.vehicles FOR SELECT TO authenticated USING((SELECT public.has_any_role(ARRAY['rental_officer','fleet_manager','mechanic','finance_officer','administrator'])) OR ((SELECT public.has_role('customer')) AND status<>'retired'));
+CREATE POLICY vehicle_images_read ON public.vehicle_images FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.vehicles v WHERE v.id=vehicle_id));
+CREATE POLICY vehicle_documents_read ON public.vehicle_documents FOR SELECT TO authenticated USING((SELECT public.has_any_role(ARRAY['fleet_manager','administrator'])));
+CREATE POLICY vehicle_status_read ON public.vehicle_status_history FOR SELECT TO authenticated USING((SELECT public.has_any_role(ARRAY['fleet_manager','administrator'])));
+CREATE POLICY reservations_read ON public.reservations FOR SELECT TO authenticated USING(((SELECT public.has_role('customer')) AND customer_id=(SELECT public.my_customer_id())) OR (SELECT public.has_any_role(ARRAY['rental_officer','fleet_manager','finance_officer','administrator'])));
+CREATE POLICY reservation_history_read ON public.reservation_status_history FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.reservations r WHERE r.id=reservation_id));
+CREATE POLICY agreements_read ON public.rental_agreements FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.reservations r WHERE r.id=reservation_id));
+CREATE POLICY pickups_read ON public.rental_pickups FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.rentals r WHERE r.id=rental_id));
+CREATE POLICY returns_read ON public.rental_returns FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.rentals r WHERE r.id=rental_id));
+CREATE POLICY inspections_read ON public.vehicle_inspections FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.rentals r WHERE r.id=rental_id) OR ((SELECT public.has_role('mechanic')) AND EXISTS(SELECT 1 FROM public.maintenance_records m WHERE m.vehicle_id=vehicle_inspections.vehicle_id AND m.assigned_mechanic=(SELECT auth.uid()))));
+CREATE POLICY inspection_items_read ON public.inspection_items FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.vehicle_inspections i WHERE i.id=inspection_id));
+CREATE POLICY damage_reports_read ON public.damage_reports FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.rentals r WHERE r.id=rental_id));
+CREATE POLICY damage_photos_read ON public.damage_photos FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.damage_reports d WHERE d.id=damage_report_id));
+CREATE POLICY invoices_read ON public.invoices FOR SELECT TO authenticated USING(((SELECT public.has_role('customer')) AND customer_id=(SELECT public.my_customer_id())) OR (SELECT public.has_any_role(ARRAY['finance_officer','rental_officer','administrator'])));
+CREATE POLICY invoice_items_read ON public.invoice_items FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.invoices i WHERE i.id=invoice_id));
+CREATE POLICY payments_read ON public.payments FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.invoices i WHERE i.id=invoice_id));
+CREATE POLICY penalties_read ON public.penalties FOR SELECT TO authenticated USING(((SELECT public.has_role('customer')) AND EXISTS(SELECT 1 FROM public.rentals r WHERE r.id=rental_id AND r.customer_id=(SELECT public.my_customer_id()))) OR (SELECT public.has_any_role(ARRAY['finance_officer','rental_officer','administrator'])));
+CREATE POLICY maintenance_read ON public.maintenance_records FOR SELECT TO authenticated USING((SELECT public.has_any_role(ARRAY['fleet_manager','administrator'])) OR ((SELECT public.has_role('mechanic')) AND (assigned_mechanic=(SELECT auth.uid()) OR requested_by=(SELECT auth.uid()))));
+CREATE POLICY maintenance_schedules_read ON public.maintenance_schedules FOR SELECT TO authenticated USING((SELECT public.has_any_role(ARRAY['fleet_manager','administrator'])) OR ((SELECT public.has_role('mechanic')) AND EXISTS(SELECT 1 FROM public.maintenance_records m WHERE m.schedule_id=maintenance_schedules.id AND m.assigned_mechanic=(SELECT auth.uid()))));
+CREATE POLICY maintenance_history_read ON public.maintenance_history FOR SELECT TO authenticated USING(EXISTS(SELECT 1 FROM public.maintenance_records m WHERE m.id=maintenance_id));
+CREATE POLICY notifications_read ON public.notifications FOR SELECT TO authenticated USING(user_id=(SELECT auth.uid()));
+GRANT UPDATE(full_name,phone,status,approved_by,approved_at) ON public.profiles TO authenticated;
+CREATE POLICY profiles_update ON public.profiles FOR UPDATE TO authenticated USING(id=(SELECT auth.uid()) OR (SELECT public.has_role('administrator'))) WITH CHECK(id=(SELECT auth.uid()) OR (SELECT public.has_role('administrator')));
+GRANT INSERT,DELETE ON public.user_roles TO authenticated;
+CREATE POLICY user_roles_insert ON public.user_roles FOR INSERT TO authenticated WITH CHECK((SELECT public.has_role('administrator')) AND assigned_by=(SELECT auth.uid()));
+CREATE POLICY user_roles_delete ON public.user_roles FOR DELETE TO authenticated USING((SELECT public.has_role('administrator')));
+GRANT UPDATE(value,description,updated_by) ON public.system_settings TO authenticated;
+ALTER POLICY set_admin_read ON public.system_settings USING((SELECT public.has_any_role(ARRAY['administrator','finance_officer'])));
+CREATE POLICY settings_update ON public.system_settings FOR UPDATE TO authenticated USING((SELECT public.has_role('administrator'))) WITH CHECK((SELECT public.has_role('administrator')) AND updated_by=(SELECT auth.uid()));
+GRANT INSERT(profile_id,first_name,last_name,birth_date,address,contact_phone,contact_email,id_type,id_number,license_number,license_expiry,license_image_path) ON public.customers TO authenticated;
+GRANT UPDATE(first_name,last_name,birth_date,address,contact_phone,contact_email,id_type,id_number,license_number,license_expiry,license_image_path,verification_status,verified_by,verified_at,account_status) ON public.customers TO authenticated;
+GRANT USAGE ON SEQUENCE public.customer_seq TO authenticated;
+CREATE POLICY customers_insert ON public.customers FOR INSERT TO authenticated WITH CHECK((profile_id=(SELECT auth.uid()) AND verification_status='unverified' AND account_status='active') OR (SELECT public.has_role('rental_officer')));
+CREATE POLICY customers_update ON public.customers FOR UPDATE TO authenticated USING((profile_id=(SELECT auth.uid()) AND verification_status<>'verified') OR (SELECT public.has_role('rental_officer'))) WITH CHECK((profile_id=(SELECT auth.uid()) AND verification_status IN ('unverified','pending')) OR (SELECT public.has_role('rental_officer')));
+CREATE FUNCTION public.protect_customer_verification() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$
+BEGIN
+ IF current_user IN ('authenticated','anon') AND NOT public.has_role('rental_officer') THEN
+  IF NEW.account_status IS DISTINCT FROM OLD.account_status OR NEW.verified_by IS DISTINCT FROM OLD.verified_by OR NEW.verified_at IS DISTINCT FROM OLD.verified_at OR NEW.verification_status NOT IN ('unverified','pending') THEN RAISE EXCEPTION 'Only Rental Officers may verify or change customer account status' USING ERRCODE='42501'; END IF;
+ END IF;
+ RETURN NEW;
+END $$;
+REVOKE EXECUTE ON FUNCTION public.protect_customer_verification() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER trg_customer_verification BEFORE UPDATE ON public.customers FOR EACH ROW EXECUTE FUNCTION public.protect_customer_verification();
+GRANT INSERT,UPDATE ON public.vehicles TO authenticated;
+CREATE POLICY vehicles_insert ON public.vehicles FOR INSERT TO authenticated WITH CHECK((SELECT public.has_role('fleet_manager')) AND status IN ('available','unavailable','retired') AND created_by=(SELECT auth.uid()));
+CREATE POLICY vehicles_update ON public.vehicles FOR UPDATE TO authenticated USING((SELECT public.has_role('fleet_manager'))) WITH CHECK((SELECT public.has_role('fleet_manager')));
+GRANT INSERT,UPDATE,DELETE ON public.vehicle_images TO authenticated;
+CREATE POLICY vehicle_images_insert ON public.vehicle_images FOR INSERT TO authenticated WITH CHECK((SELECT public.has_role('fleet_manager')) AND uploaded_by=(SELECT auth.uid()));
+CREATE POLICY vehicle_images_update ON public.vehicle_images FOR UPDATE TO authenticated USING((SELECT public.has_role('fleet_manager'))) WITH CHECK((SELECT public.has_role('fleet_manager')));
+CREATE POLICY vehicle_images_delete ON public.vehicle_images FOR DELETE TO authenticated USING((SELECT public.has_role('fleet_manager')));
+GRANT INSERT ON public.vehicle_documents TO authenticated;
+CREATE POLICY vehicle_documents_insert ON public.vehicle_documents FOR INSERT TO authenticated WITH CHECK((SELECT public.has_role('fleet_manager')) AND uploaded_by=(SELECT auth.uid()));
+GRANT INSERT,UPDATE ON public.maintenance_records TO authenticated;
+CREATE POLICY maintenance_insert ON public.maintenance_records FOR INSERT TO authenticated WITH CHECK(((SELECT public.has_role('fleet_manager')) OR ((SELECT public.has_role('mechanic')) AND status='requested' AND assigned_mechanic IS NULL)) AND requested_by=(SELECT auth.uid()) AND status<>'completed');
+CREATE POLICY maintenance_update ON public.maintenance_records FOR UPDATE TO authenticated USING((SELECT public.has_role('fleet_manager')) OR ((SELECT public.has_role('mechanic')) AND assigned_mechanic=(SELECT auth.uid()) AND status IN ('approved','in_progress'))) WITH CHECK((SELECT public.has_role('fleet_manager')) OR ((SELECT public.has_role('mechanic')) AND assigned_mechanic=(SELECT auth.uid()) AND status='in_progress'));
+CREATE FUNCTION public.protect_maintenance_workflow() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$
+BEGIN
+ IF current_user IN ('authenticated','anon') THEN
+  IF NEW.status='completed' THEN RAISE EXCEPTION 'Completion requires the approved function' USING ERRCODE='42501'; END IF;
+  IF NOT public.has_role('fleet_manager') AND (to_jsonb(NEW)-ARRAY['status','started_at','odometer_km','notes','updated_at']) IS DISTINCT FROM (to_jsonb(OLD)-ARRAY['status','started_at','odometer_km','notes','updated_at']) THEN RAISE EXCEPTION 'Mechanic changed restricted fields' USING ERRCODE='42501'; END IF;
+ END IF;
+ RETURN NEW;
+END $$;
+REVOKE EXECUTE ON FUNCTION public.protect_maintenance_workflow() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER trg_maintenance_workflow BEFORE UPDATE ON public.maintenance_records FOR EACH ROW EXECUTE FUNCTION public.protect_maintenance_workflow();
+GRANT INSERT,UPDATE ON public.maintenance_schedules TO authenticated;
+CREATE POLICY maintenance_schedules_insert ON public.maintenance_schedules FOR INSERT TO authenticated WITH CHECK((SELECT public.has_role('fleet_manager')));
+CREATE POLICY maintenance_schedules_update ON public.maintenance_schedules FOR UPDATE TO authenticated USING((SELECT public.has_role('fleet_manager'))) WITH CHECK((SELECT public.has_role('fleet_manager')));
+GRANT UPDATE(is_read) ON public.notifications TO authenticated;
+CREATE POLICY notifications_update ON public.notifications FOR UPDATE TO authenticated USING(user_id=(SELECT auth.uid())) WITH CHECK(user_id=(SELECT auth.uid()));
