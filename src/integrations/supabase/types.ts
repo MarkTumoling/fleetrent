@@ -2064,6 +2064,10 @@ export type Database = {
         Args: { p_pickup: string; p_return: string }
         Returns: undefined
       }
+      void_payment: {
+        Args: { p_id: string; p_reason: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
