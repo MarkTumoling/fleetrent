@@ -550,6 +550,7 @@ export type Database = {
           description: string | null
           id: string
           maintenance_type: string
+          notes: string | null
           odometer_km: number | null
           record_code: string
           requested_by: string
@@ -570,6 +571,7 @@ export type Database = {
           description?: string | null
           id?: string
           maintenance_type: string
+          notes?: string | null
           odometer_km?: number | null
           record_code: string
           requested_by: string
@@ -590,6 +592,7 @@ export type Database = {
           description?: string | null
           id?: string
           maintenance_type?: string
+          notes?: string | null
           odometer_km?: number | null
           record_code?: string
           requested_by?: string
@@ -2017,6 +2020,10 @@ export type Database = {
         Args: { p_id: string; p_reason: string }
         Returns: undefined
       }
+      complete_maintenance: {
+        Args: { p_cost: number; p_id: string; p_notes: string }
+        Returns: undefined
+      }
       confirm_pickup: {
         Args: {
           p_checklist: Json
@@ -2025,6 +2032,10 @@ export type Database = {
           p_reservation: string
         }
         Returns: string
+      }
+      correct_maintenance: {
+        Args: { p_changes: Json; p_id: string; p_reason: string }
+        Returns: undefined
       }
       create_reservation: {
         Args: {
