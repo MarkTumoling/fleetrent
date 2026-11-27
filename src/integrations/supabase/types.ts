@@ -396,6 +396,8 @@ export type Database = {
           rental_id: string
           status: string
           subtotal: number
+          tax_amount: number
+          taxable_subtotal: number
           total_amount: number
           updated_at: string
         }
@@ -414,6 +416,8 @@ export type Database = {
           rental_id: string
           status?: string
           subtotal: number
+          tax_amount?: number
+          taxable_subtotal?: number
           total_amount: number
           updated_at?: string
         }
@@ -432,6 +436,8 @@ export type Database = {
           rental_id?: string
           status?: string
           subtotal?: number
+          tax_amount?: number
+          taxable_subtotal?: number
           total_amount?: number
           updated_at?: string
         }
@@ -1987,6 +1993,10 @@ export type Database = {
       }
     }
     Functions: {
+      apply_invoice_discount: {
+        Args: { p_amount: number; p_invoice: string; p_reason: string }
+        Returns: undefined
+      }
       approve_reservation: { Args: { p_id: string }; Returns: undefined }
       calculate_late_fee: {
         Args: { p_actual: string; p_expected: string }
@@ -2040,6 +2050,10 @@ export type Database = {
       }
       my_customer_id: { Args: never; Returns: string }
       recalc_invoice: { Args: { p_invoice: string }; Returns: undefined }
+      record_login_outcome: {
+        Args: { p_email: string; p_success: boolean }
+        Returns: undefined
+      }
       record_payment: {
         Args: {
           p_amount: number
@@ -2065,6 +2079,10 @@ export type Database = {
         Returns: undefined
       }
       void_payment: {
+        Args: { p_id: string; p_reason: string }
+        Returns: undefined
+      }
+      waive_penalty: {
         Args: { p_id: string; p_reason: string }
         Returns: undefined
       }
