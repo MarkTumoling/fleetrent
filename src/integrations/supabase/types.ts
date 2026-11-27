@@ -1988,6 +1988,13 @@ export type Database = {
     }
     Functions: {
       approve_reservation: { Args: { p_id: string }; Returns: undefined }
+      calculate_late_fee: {
+        Args: { p_actual: string; p_expected: string }
+        Returns: {
+          chargeable_minutes: number
+          late_fee: number
+        }[]
+      }
       calculate_quote: {
         Args: { p_pickup: string; p_return: string; p_vehicle: string }
         Returns: {
