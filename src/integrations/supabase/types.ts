@@ -1240,7 +1240,7 @@ export type Database = {
       reservation_status_history: {
         Row: {
           changed_at: string
-          changed_by: string
+          changed_by: string | null
           id: string
           new_status: string
           old_status: string | null
@@ -1249,7 +1249,7 @@ export type Database = {
         }
         Insert: {
           changed_at?: string
-          changed_by: string
+          changed_by?: string | null
           id?: string
           new_status: string
           old_status?: string | null
@@ -1258,7 +1258,7 @@ export type Database = {
         }
         Update: {
           changed_at?: string
-          changed_by?: string
+          changed_by?: string | null
           id?: string
           new_status?: string
           old_status?: string | null
@@ -2033,6 +2033,17 @@ export type Database = {
         }
         Returns: string
       }
+      confirm_return: {
+        Args: {
+          p_checklist: Json
+          p_damage: Json
+          p_fuel: string
+          p_odometer: number
+          p_rental: string
+          p_returned_at?: string
+        }
+        Returns: string
+      }
       correct_maintenance: {
         Args: { p_changes: Json; p_id: string; p_reason: string }
         Returns: undefined
@@ -2047,6 +2058,7 @@ export type Database = {
         }
         Returns: string
       }
+      expire_pending_reservations: { Args: never; Returns: number }
       fn_check_login_allowed: { Args: { p_email: string }; Returns: boolean }
       has_any_role: { Args: { _roles: string[] }; Returns: boolean }
       has_role: { Args: { _role: string }; Returns: boolean }
@@ -2059,6 +2071,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      mark_overdue_rentals: { Args: never; Returns: number }
       my_customer_id: { Args: never; Returns: string }
       recalc_invoice: { Args: { p_invoice: string }; Returns: undefined }
       record_login_outcome: {
