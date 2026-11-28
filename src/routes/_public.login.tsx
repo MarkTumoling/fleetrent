@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/components/common/PlaceholderPage";
+import { AuthForm } from "@/components/common/AuthForm";
 
 export const Route = createFileRoute("/_public/login")({
   head: () => ({
@@ -12,5 +12,5 @@ export const Route = createFileRoute("/_public/login")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: () => <PlaceholderPage title="Sign in" description="Access your bookings or the staff console." kind="simple" />,
+  component: AuthForm,
 });

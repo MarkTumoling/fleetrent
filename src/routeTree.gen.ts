@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as R403RouteImport } from './routes/403'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as PublicRouteImport } from './routes/_public'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as PortalRouteImport } from './routes/portal'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as StaffRouteImport } from './routes/staff'
 import { Route as PublicIndexRouteImport } from './routes/_public.index'
 import { Route as PublicContactRouteImport } from './routes/_public.contact'
@@ -50,9 +52,19 @@ const PublicRoute = PublicRouteImport.update({
   id: '/_public',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PortalRoute = PortalRouteImport.update({
   id: '/portal',
   path: '/portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StaffRoute = StaffRouteImport.update({
@@ -170,7 +182,9 @@ export interface FileRoutesByFullPath {
   '/403': typeof R403Route
   '/404': typeof R404Route
   '/': typeof PublicIndexRoute
+  '/auth': typeof AuthRoute
   '/portal': typeof PortalRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/staff': typeof StaffRouteWithChildren
   '/contact': typeof PublicContactRoute
   '/login': typeof PublicLoginRoute
@@ -196,6 +210,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/403': typeof R403Route
   '/404': typeof R404Route
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/contact': typeof PublicContactRoute
   '/login': typeof PublicLoginRoute
   '/vehicles': typeof PublicVehiclesRoute
@@ -223,7 +239,9 @@ export interface FileRoutesById {
   '/403': typeof R403Route
   '/404': typeof R404Route
   '/_public': typeof PublicRouteWithChildren
+  '/auth': typeof AuthRoute
   '/portal': typeof PortalRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/staff': typeof StaffRouteWithChildren
   '/_public/contact': typeof PublicContactRoute
   '/_public/login': typeof PublicLoginRoute
@@ -253,7 +271,9 @@ export interface FileRouteTypes {
     | '/403'
     | '/404'
     | '/'
+    | '/auth'
     | '/portal'
+    | '/reset-password'
     | '/staff'
     | '/contact'
     | '/login'
@@ -279,6 +299,8 @@ export interface FileRouteTypes {
   to:
     | '/403'
     | '/404'
+    | '/auth'
+    | '/reset-password'
     | '/contact'
     | '/login'
     | '/vehicles'
@@ -305,7 +327,9 @@ export interface FileRouteTypes {
     | '/403'
     | '/404'
     | '/_public'
+    | '/auth'
     | '/portal'
+    | '/reset-password'
     | '/staff'
     | '/_public/contact'
     | '/_public/login'
@@ -334,7 +358,9 @@ export interface RootRouteChildren {
   R403Route: typeof R403Route
   R404Route: typeof R404Route
   PublicRoute: typeof PublicRouteWithChildren
+  AuthRoute: typeof AuthRoute
   PortalRoute: typeof PortalRouteWithChildren
+  ResetPasswordRoute: typeof ResetPasswordRoute
   StaffRoute: typeof StaffRouteWithChildren
 }
 
@@ -361,11 +387,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/portal': {
       id: '/portal'
       path: '/portal'
       fullPath: '/portal'
       preLoaderRoute: typeof PortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/staff': {
@@ -597,7 +637,9 @@ const rootRouteChildren: RootRouteChildren = {
   R403Route: R403Route,
   R404Route: R404Route,
   PublicRoute: PublicRouteWithChildren,
+  AuthRoute: AuthRoute,
   PortalRoute: PortalRouteWithChildren,
+  ResetPasswordRoute: ResetPasswordRoute,
   StaffRoute: StaffRouteWithChildren,
 }
 export const routeTree = rootRouteImport
