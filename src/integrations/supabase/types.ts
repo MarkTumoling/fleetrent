@@ -2001,6 +2001,20 @@ export type Database = {
         Returns: undefined
       }
       approve_reservation: { Args: { p_id: string }; Returns: undefined }
+      calculate_invoice_amounts: {
+        Args: {
+          p_base: number
+          p_discount: number
+          p_paid?: number
+          p_penalties: number
+        }
+        Returns: {
+          balance_due: number
+          tax_amount: number
+          taxable_subtotal: number
+          total_amount: number
+        }[]
+      }
       calculate_late_fee: {
         Args: { p_actual: string; p_expected: string }
         Returns: {
@@ -2070,6 +2084,18 @@ export type Database = {
           p_vehicle: string
         }
         Returns: boolean
+      }
+      list_masked_customers: {
+        Args: { p_page?: number; p_search?: string; p_size?: number }
+        Returns: {
+          customer_code: string
+          full_name: string
+          id: string
+          id_last_four: string
+          license_last_four: string
+          total_count: number
+          verification_status: string
+        }[]
       }
       mark_overdue_rentals: { Args: never; Returns: number }
       my_customer_id: { Args: never; Returns: string }
