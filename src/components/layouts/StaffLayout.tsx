@@ -1,25 +1,23 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { accessQueryOptions } from "@/services/access-query";
+import { useSignOut } from "@/components/common/useSignOut";
 import { Link, Outlet, useLocation } from "@tanstack/react-router";
 import { Bell, ChevronsLeft, ChevronsRight, Menu, Search, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { ROLES, ROLE_LABELS, canAccess, navForRole, type AppRole } from "@/lib/permissions";
+import { ROLE_LABELS, canAccessAny, navForRoles, type AppRole } from "@/lib/permissions";
 import { EmptyState } from "@/components/common/EmptyState";
 import { ForbiddenContent } from "@/components/common/Forbidden";
 import { Brand } from "./Brand";
 
-// Dev-only preview of role-based navigation. Real roles will come from user_roles / has_role() once sign-in exists.
-const IS_DEV = import.meta.env.DEV;
-const DEFAULT_ROLE: AppRole = IS_DEV ? "administrator" : "customer";
-
-function SidebarNav({ role, collapsed, onNavigate }: { role: AppRole; collapsed: boolean; onNavigate?: () => void }) {
-  const items = navForRole(role);
+function SidebarNav({ roles, collapsed, onNavigate }: { roles: AppRole[]; collapsed: boolean; onNavigate?: () => void }) {
+  const items = navForRoles(roles);
   const groups = [...new Set(items.map((i) => i.group))];
   return (
     <nav className="flex-1 overflow-y-auto px-3 py-4">
@@ -43,11 +41,13 @@ function SidebarNav({ role, collapsed, onNavigate }: { role: AppRole; collapsed:
 }
 
 export function StaffLayout() {
-  const [role, setRole] = useState<AppRole>(DEFAULT_ROLE);
+  const { data: access } = useSuspenseQuery(accessQueryOptions);
+  const roles = access.roles;
+  const signOut = useSignOut();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
-  const allowed = useMemo(() => canAccess(role, pathname), [role, pathname]);
+  const allowed = canAccessAny(roles, pathname);
 
   return (
     <div className="min-h-screen">
@@ -55,7 +55,7 @@ export function StaffLayout() {
         <div className={cn("flex h-16 items-center border-b border-sidebar-border px-4", collapsed && "justify-center px-0")}>
           {collapsed ? <span className="h-8 w-8 rounded-md bg-primary" aria-hidden /> : <Brand to="/staff" inverted />}
         </div>
-        <SidebarNav role={role} collapsed={collapsed} />
+        <SidebarNav roles={roles} collapsed={collapsed} />
         <button type="button" onClick={() => setCollapsed((c) => !c)} className="flex h-12 items-center justify-center gap-2 border-t border-sidebar-border text-sm hover:bg-sidebar-accent" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
           {collapsed ? <ChevronsRight className="h-4 w-4" /> : <><ChevronsLeft className="h-4 w-4" />Collapse</>}
         </button>
@@ -65,7 +65,7 @@ export function StaffLayout() {
         <SheetContent side="left" className="flex w-64 flex-col border-sidebar-border bg-sidebar p-0 text-sidebar-foreground">
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <div className="flex h-16 items-center border-b border-sidebar-border px-4"><Brand to="/staff" inverted /></div>
-          <SidebarNav role={role} collapsed={false} onNavigate={() => setMobileOpen(false)} />
+          <SidebarNav roles={roles} collapsed={false} onNavigate={() => setMobileOpen(false)} />
         </SheetContent>
       </Sheet>
 
@@ -77,16 +77,6 @@ export function StaffLayout() {
             <Input placeholder="Search reservations, vehicles, customers…" className="bg-background pl-9" aria-label="Global search" />
           </div>
           <div className="ml-auto flex items-center gap-2">
-            {IS_DEV && (
-              <Select value={role} onValueChange={(v) => setRole(v as AppRole)}>
-                <SelectTrigger className="h-9 w-40 border-dashed border-warning bg-warning-soft text-xs sm:w-48" aria-label="Preview as role (development only)">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {ROLES.map((r) => <SelectItem key={r} value={r}>Dev: {ROLE_LABELS[r]}</SelectItem>)}
-                </SelectContent>
-              </Select>
-            )}
             <Popover>
               <PopoverTrigger asChild><Button variant="ghost" size="icon" aria-label="Notifications"><Bell className="h-5 w-5" /></Button></PopoverTrigger>
               <PopoverContent align="end" className="w-80 p-0"><EmptyState icon={Bell} title="No notifications" description="You're all caught up." /></PopoverContent>
@@ -96,10 +86,10 @@ export function StaffLayout() {
                 <Button variant="ghost" size="icon" className="rounded-full" aria-label="User menu"><Avatar className="h-8 w-8"><AvatarFallback className="bg-secondary text-navy"><User className="h-4 w-4" /></AvatarFallback></Avatar></Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-52">
-                <DropdownMenuLabel>{ROLE_LABELS[role]}</DropdownMenuLabel>
+                <DropdownMenuLabel>{roles.map(role => ROLE_LABELS[role]).join(" · ")}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild><Link to="/staff/settings">Settings</Link></DropdownMenuItem>
-                <DropdownMenuItem disabled>Sign out (available after sign-in is set up)</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => void signOut()}>Sign out</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

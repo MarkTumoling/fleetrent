@@ -1,12 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { canAccess, navForRole } from "@/lib/permissions";
+import { canAccess, canAccessAny, navForRole, navForRoles } from "@/lib/permissions";
 import { dateRangeSchema, moneySchema, phPhoneSchema, plateNumberSchema } from "@/lib/schemas";
 
 describe("permissions", () => {
   it("customer has no staff pages", () => expect(navForRole("customer")).toHaveLength(0));
   it("mechanic cannot open payments", () => expect(canAccess("mechanic", "/staff/payments")).toBe(false));
   it("finance officer can open payments", () => expect(canAccess("finance_officer", "/staff/payments")).toBe(true));
-  it("administrator sees all 13 staff pages", () => expect(navForRole("administrator")).toHaveLength(13));
+  it("administrator sees all 14 staff pages", () => expect(navForRole("administrator")).toHaveLength(14));
+  it("only administrator may open System Check", () => {
+    expect(canAccess("administrator", "/staff/system-check")).toBe(true);
+    for (const role of ["customer", "rental_officer", "fleet_manager", "mechanic", "finance_officer"] as const) expect(canAccess(role, "/staff/system-check")).toBe(false);
+  });
+  it("multi-role accounts use the union without duplicate navigation", () => {
+    expect(canAccessAny(["mechanic", "finance_officer"], "/staff/payments")).toBe(true);
+    expect(navForRoles(["mechanic", "finance_officer"]).filter(item => item.to === "/staff")).toHaveLength(1);
+  });
 });
 
 describe("schemas", () => {

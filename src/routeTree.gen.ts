@@ -11,32 +11,35 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as R403RouteImport } from './routes/403'
 import { Route as R404RouteImport } from './routes/404'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as PortalRouteImport } from './routes/portal'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as StaffRouteImport } from './routes/staff'
+import { Route as AuthenticatedAccountStatusRouteImport } from './routes/_authenticated/account-status'
+import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
+import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as PublicIndexRouteImport } from './routes/_public.index'
 import { Route as PublicContactRouteImport } from './routes/_public.contact'
 import { Route as PublicLoginRouteImport } from './routes/_public.login'
 import { Route as PublicVehiclesRouteImport } from './routes/_public.vehicles'
-import { Route as PortalIndexRouteImport } from './routes/portal.index'
-import { Route as PortalBookingsRouteImport } from './routes/portal.bookings'
-import { Route as PortalPaymentsRouteImport } from './routes/portal.payments'
-import { Route as PortalProfileRouteImport } from './routes/portal.profile'
-import { Route as StaffIndexRouteImport } from './routes/staff.index'
-import { Route as StaffAuditRouteImport } from './routes/staff.audit'
-import { Route as StaffCustomersRouteImport } from './routes/staff.customers'
-import { Route as StaffFleetRouteImport } from './routes/staff.fleet'
-import { Route as StaffInspectionsRouteImport } from './routes/staff.inspections'
-import { Route as StaffMaintenanceRouteImport } from './routes/staff.maintenance'
-import { Route as StaffPaymentsRouteImport } from './routes/staff.payments'
-import { Route as StaffPenaltiesRouteImport } from './routes/staff.penalties'
-import { Route as StaffRentalsRouteImport } from './routes/staff.rentals'
-import { Route as StaffReportsRouteImport } from './routes/staff.reports'
-import { Route as StaffReservationsRouteImport } from './routes/staff.reservations'
-import { Route as StaffSettingsRouteImport } from './routes/staff.settings'
-import { Route as StaffUsersRouteImport } from './routes/staff.users'
+import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
+import { Route as AuthenticatedPortalBookingsRouteImport } from './routes/_authenticated/portal.bookings'
+import { Route as AuthenticatedPortalPaymentsRouteImport } from './routes/_authenticated/portal.payments'
+import { Route as AuthenticatedPortalProfileRouteImport } from './routes/_authenticated/portal.profile'
+import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff.index'
+import { Route as AuthenticatedStaffAuditRouteImport } from './routes/_authenticated/staff.audit'
+import { Route as AuthenticatedStaffCustomersRouteImport } from './routes/_authenticated/staff.customers'
+import { Route as AuthenticatedStaffFleetRouteImport } from './routes/_authenticated/staff.fleet'
+import { Route as AuthenticatedStaffInspectionsRouteImport } from './routes/_authenticated/staff.inspections'
+import { Route as AuthenticatedStaffMaintenanceRouteImport } from './routes/_authenticated/staff.maintenance'
+import { Route as AuthenticatedStaffPaymentsRouteImport } from './routes/_authenticated/staff.payments'
+import { Route as AuthenticatedStaffPenaltiesRouteImport } from './routes/_authenticated/staff.penalties'
+import { Route as AuthenticatedStaffRentalsRouteImport } from './routes/_authenticated/staff.rentals'
+import { Route as AuthenticatedStaffReportsRouteImport } from './routes/_authenticated/staff.reports'
+import { Route as AuthenticatedStaffReservationsRouteImport } from './routes/_authenticated/staff.reservations'
+import { Route as AuthenticatedStaffSettingsRouteImport } from './routes/_authenticated/staff.settings'
+import { Route as AuthenticatedStaffSystemCheckRouteImport } from './routes/_authenticated/staff.system-check'
+import { Route as AuthenticatedStaffUsersRouteImport } from './routes/_authenticated/staff.users'
 
 const R403Route = R403RouteImport.update({
   id: '/403',
@@ -48,6 +51,10 @@ const R404Route = R404RouteImport.update({
   path: '/404',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PublicRoute = PublicRouteImport.update({
   id: '/_public',
   getParentRoute: () => rootRouteImport,
@@ -57,20 +64,26 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PortalRoute = PortalRouteImport.update({
-  id: '/portal',
-  path: '/portal',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StaffRoute = StaffRouteImport.update({
+const AuthenticatedAccountStatusRoute =
+  AuthenticatedAccountStatusRouteImport.update({
+    id: '/account-status',
+    path: '/account-status',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedStaffRoute = AuthenticatedStaffRouteImport.update({
   id: '/staff',
   path: '/staff',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/',
@@ -92,188 +105,215 @@ const PublicVehiclesRoute = PublicVehiclesRouteImport.update({
   path: '/vehicles',
   getParentRoute: () => PublicRoute,
 } as any)
-const PortalIndexRoute = PortalIndexRouteImport.update({
+const AuthenticatedPortalIndexRoute =
+  AuthenticatedPortalIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalBookingsRoute =
+  AuthenticatedPortalBookingsRouteImport.update({
+    id: '/bookings',
+    path: '/bookings',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalPaymentsRoute =
+  AuthenticatedPortalPaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalProfileRoute =
+  AuthenticatedPortalProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedStaffIndexRoute = AuthenticatedStaffIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => PortalRoute,
+  getParentRoute: () => AuthenticatedStaffRoute,
 } as any)
-const PortalBookingsRoute = PortalBookingsRouteImport.update({
-  id: '/bookings',
-  path: '/bookings',
-  getParentRoute: () => PortalRoute,
-} as any)
-const PortalPaymentsRoute = PortalPaymentsRouteImport.update({
-  id: '/payments',
-  path: '/payments',
-  getParentRoute: () => PortalRoute,
-} as any)
-const PortalProfileRoute = PortalProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => PortalRoute,
-} as any)
-const StaffIndexRoute = StaffIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffAuditRoute = StaffAuditRouteImport.update({
+const AuthenticatedStaffAuditRoute = AuthenticatedStaffAuditRouteImport.update({
   id: '/audit',
   path: '/audit',
-  getParentRoute: () => StaffRoute,
+  getParentRoute: () => AuthenticatedStaffRoute,
 } as any)
-const StaffCustomersRoute = StaffCustomersRouteImport.update({
-  id: '/customers',
-  path: '/customers',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffFleetRoute = StaffFleetRouteImport.update({
+const AuthenticatedStaffCustomersRoute =
+  AuthenticatedStaffCustomersRouteImport.update({
+    id: '/customers',
+    path: '/customers',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffFleetRoute = AuthenticatedStaffFleetRouteImport.update({
   id: '/fleet',
   path: '/fleet',
-  getParentRoute: () => StaffRoute,
+  getParentRoute: () => AuthenticatedStaffRoute,
 } as any)
-const StaffInspectionsRoute = StaffInspectionsRouteImport.update({
-  id: '/inspections',
-  path: '/inspections',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffMaintenanceRoute = StaffMaintenanceRouteImport.update({
-  id: '/maintenance',
-  path: '/maintenance',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffPaymentsRoute = StaffPaymentsRouteImport.update({
-  id: '/payments',
-  path: '/payments',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffPenaltiesRoute = StaffPenaltiesRouteImport.update({
-  id: '/penalties',
-  path: '/penalties',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffRentalsRoute = StaffRentalsRouteImport.update({
-  id: '/rentals',
-  path: '/rentals',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffReportsRoute = StaffReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffReservationsRoute = StaffReservationsRouteImport.update({
-  id: '/reservations',
-  path: '/reservations',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffSettingsRoute = StaffSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => StaffRoute,
-} as any)
-const StaffUsersRoute = StaffUsersRouteImport.update({
+const AuthenticatedStaffInspectionsRoute =
+  AuthenticatedStaffInspectionsRouteImport.update({
+    id: '/inspections',
+    path: '/inspections',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffMaintenanceRoute =
+  AuthenticatedStaffMaintenanceRouteImport.update({
+    id: '/maintenance',
+    path: '/maintenance',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffPaymentsRoute =
+  AuthenticatedStaffPaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffPenaltiesRoute =
+  AuthenticatedStaffPenaltiesRouteImport.update({
+    id: '/penalties',
+    path: '/penalties',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffRentalsRoute =
+  AuthenticatedStaffRentalsRouteImport.update({
+    id: '/rentals',
+    path: '/rentals',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffReportsRoute =
+  AuthenticatedStaffReportsRouteImport.update({
+    id: '/reports',
+    path: '/reports',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffReservationsRoute =
+  AuthenticatedStaffReservationsRouteImport.update({
+    id: '/reservations',
+    path: '/reservations',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffSettingsRoute =
+  AuthenticatedStaffSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffSystemCheckRoute =
+  AuthenticatedStaffSystemCheckRouteImport.update({
+    id: '/system-check',
+    path: '/system-check',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
+const AuthenticatedStaffUsersRoute = AuthenticatedStaffUsersRouteImport.update({
   id: '/users',
   path: '/users',
-  getParentRoute: () => StaffRoute,
+  getParentRoute: () => AuthenticatedStaffRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof PublicIndexRoute
   '/403': typeof R403Route
   '/404': typeof R404Route
-  '/': typeof PublicIndexRoute
   '/auth': typeof AuthRoute
-  '/portal': typeof PortalRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
-  '/staff': typeof StaffRouteWithChildren
+  '/account-status': typeof AuthenticatedAccountStatusRoute
+  '/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/staff': typeof AuthenticatedStaffRouteWithChildren
   '/contact': typeof PublicContactRoute
   '/login': typeof PublicLoginRoute
   '/vehicles': typeof PublicVehiclesRoute
-  '/portal/bookings': typeof PortalBookingsRoute
-  '/portal/payments': typeof PortalPaymentsRoute
-  '/portal/profile': typeof PortalProfileRoute
-  '/staff/audit': typeof StaffAuditRoute
-  '/staff/customers': typeof StaffCustomersRoute
-  '/staff/fleet': typeof StaffFleetRoute
-  '/staff/inspections': typeof StaffInspectionsRoute
-  '/staff/maintenance': typeof StaffMaintenanceRoute
-  '/staff/payments': typeof StaffPaymentsRoute
-  '/staff/penalties': typeof StaffPenaltiesRoute
-  '/staff/rentals': typeof StaffRentalsRoute
-  '/staff/reports': typeof StaffReportsRoute
-  '/staff/reservations': typeof StaffReservationsRoute
-  '/staff/settings': typeof StaffSettingsRoute
-  '/staff/users': typeof StaffUsersRoute
-  '/portal/': typeof PortalIndexRoute
-  '/staff/': typeof StaffIndexRoute
+  '/portal/bookings': typeof AuthenticatedPortalBookingsRoute
+  '/portal/payments': typeof AuthenticatedPortalPaymentsRoute
+  '/portal/profile': typeof AuthenticatedPortalProfileRoute
+  '/staff/audit': typeof AuthenticatedStaffAuditRoute
+  '/staff/customers': typeof AuthenticatedStaffCustomersRoute
+  '/staff/fleet': typeof AuthenticatedStaffFleetRoute
+  '/staff/inspections': typeof AuthenticatedStaffInspectionsRoute
+  '/staff/maintenance': typeof AuthenticatedStaffMaintenanceRoute
+  '/staff/payments': typeof AuthenticatedStaffPaymentsRoute
+  '/staff/penalties': typeof AuthenticatedStaffPenaltiesRoute
+  '/staff/rentals': typeof AuthenticatedStaffRentalsRoute
+  '/staff/reports': typeof AuthenticatedStaffReportsRoute
+  '/staff/reservations': typeof AuthenticatedStaffReservationsRoute
+  '/staff/settings': typeof AuthenticatedStaffSettingsRoute
+  '/staff/system-check': typeof AuthenticatedStaffSystemCheckRoute
+  '/staff/users': typeof AuthenticatedStaffUsersRoute
+  '/portal/': typeof AuthenticatedPortalIndexRoute
+  '/staff/': typeof AuthenticatedStaffIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof PublicIndexRoute
   '/403': typeof R403Route
   '/404': typeof R404Route
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/account-status': typeof AuthenticatedAccountStatusRoute
   '/contact': typeof PublicContactRoute
   '/login': typeof PublicLoginRoute
   '/vehicles': typeof PublicVehiclesRoute
-  '/portal/bookings': typeof PortalBookingsRoute
-  '/portal/payments': typeof PortalPaymentsRoute
-  '/portal/profile': typeof PortalProfileRoute
-  '/staff/audit': typeof StaffAuditRoute
-  '/staff/customers': typeof StaffCustomersRoute
-  '/staff/fleet': typeof StaffFleetRoute
-  '/staff/inspections': typeof StaffInspectionsRoute
-  '/staff/maintenance': typeof StaffMaintenanceRoute
-  '/staff/payments': typeof StaffPaymentsRoute
-  '/staff/penalties': typeof StaffPenaltiesRoute
-  '/staff/rentals': typeof StaffRentalsRoute
-  '/staff/reports': typeof StaffReportsRoute
-  '/staff/reservations': typeof StaffReservationsRoute
-  '/staff/settings': typeof StaffSettingsRoute
-  '/staff/users': typeof StaffUsersRoute
-  '/': typeof PublicIndexRoute
-  '/portal': typeof PortalIndexRoute
-  '/staff': typeof StaffIndexRoute
+  '/portal/bookings': typeof AuthenticatedPortalBookingsRoute
+  '/portal/payments': typeof AuthenticatedPortalPaymentsRoute
+  '/portal/profile': typeof AuthenticatedPortalProfileRoute
+  '/staff/audit': typeof AuthenticatedStaffAuditRoute
+  '/staff/customers': typeof AuthenticatedStaffCustomersRoute
+  '/staff/fleet': typeof AuthenticatedStaffFleetRoute
+  '/staff/inspections': typeof AuthenticatedStaffInspectionsRoute
+  '/staff/maintenance': typeof AuthenticatedStaffMaintenanceRoute
+  '/staff/payments': typeof AuthenticatedStaffPaymentsRoute
+  '/staff/penalties': typeof AuthenticatedStaffPenaltiesRoute
+  '/staff/rentals': typeof AuthenticatedStaffRentalsRoute
+  '/staff/reports': typeof AuthenticatedStaffReportsRoute
+  '/staff/reservations': typeof AuthenticatedStaffReservationsRoute
+  '/staff/settings': typeof AuthenticatedStaffSettingsRoute
+  '/staff/system-check': typeof AuthenticatedStaffSystemCheckRoute
+  '/staff/users': typeof AuthenticatedStaffUsersRoute
+  '/portal': typeof AuthenticatedPortalIndexRoute
+  '/staff': typeof AuthenticatedStaffIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/403': typeof R403Route
   '/404': typeof R404Route
   '/_public': typeof PublicRouteWithChildren
   '/auth': typeof AuthRoute
-  '/portal': typeof PortalRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
-  '/staff': typeof StaffRouteWithChildren
+  '/_authenticated/account-status': typeof AuthenticatedAccountStatusRoute
+  '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/_authenticated/staff': typeof AuthenticatedStaffRouteWithChildren
   '/_public/contact': typeof PublicContactRoute
   '/_public/login': typeof PublicLoginRoute
   '/_public/vehicles': typeof PublicVehiclesRoute
-  '/portal/bookings': typeof PortalBookingsRoute
-  '/portal/payments': typeof PortalPaymentsRoute
-  '/portal/profile': typeof PortalProfileRoute
-  '/staff/audit': typeof StaffAuditRoute
-  '/staff/customers': typeof StaffCustomersRoute
-  '/staff/fleet': typeof StaffFleetRoute
-  '/staff/inspections': typeof StaffInspectionsRoute
-  '/staff/maintenance': typeof StaffMaintenanceRoute
-  '/staff/payments': typeof StaffPaymentsRoute
-  '/staff/penalties': typeof StaffPenaltiesRoute
-  '/staff/rentals': typeof StaffRentalsRoute
-  '/staff/reports': typeof StaffReportsRoute
-  '/staff/reservations': typeof StaffReservationsRoute
-  '/staff/settings': typeof StaffSettingsRoute
-  '/staff/users': typeof StaffUsersRoute
   '/_public/': typeof PublicIndexRoute
-  '/portal/': typeof PortalIndexRoute
-  '/staff/': typeof StaffIndexRoute
+  '/_authenticated/portal/bookings': typeof AuthenticatedPortalBookingsRoute
+  '/_authenticated/portal/payments': typeof AuthenticatedPortalPaymentsRoute
+  '/_authenticated/portal/profile': typeof AuthenticatedPortalProfileRoute
+  '/_authenticated/staff/audit': typeof AuthenticatedStaffAuditRoute
+  '/_authenticated/staff/customers': typeof AuthenticatedStaffCustomersRoute
+  '/_authenticated/staff/fleet': typeof AuthenticatedStaffFleetRoute
+  '/_authenticated/staff/inspections': typeof AuthenticatedStaffInspectionsRoute
+  '/_authenticated/staff/maintenance': typeof AuthenticatedStaffMaintenanceRoute
+  '/_authenticated/staff/payments': typeof AuthenticatedStaffPaymentsRoute
+  '/_authenticated/staff/penalties': typeof AuthenticatedStaffPenaltiesRoute
+  '/_authenticated/staff/rentals': typeof AuthenticatedStaffRentalsRoute
+  '/_authenticated/staff/reports': typeof AuthenticatedStaffReportsRoute
+  '/_authenticated/staff/reservations': typeof AuthenticatedStaffReservationsRoute
+  '/_authenticated/staff/settings': typeof AuthenticatedStaffSettingsRoute
+  '/_authenticated/staff/system-check': typeof AuthenticatedStaffSystemCheckRoute
+  '/_authenticated/staff/users': typeof AuthenticatedStaffUsersRoute
+  '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
+  '/_authenticated/staff/': typeof AuthenticatedStaffIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | '/403'
     | '/404'
-    | '/'
     | '/auth'
-    | '/portal'
     | '/reset-password'
+    | '/account-status'
+    | '/portal'
     | '/staff'
     | '/contact'
     | '/login'
@@ -292,15 +332,18 @@ export interface FileRouteTypes {
     | '/staff/reports'
     | '/staff/reservations'
     | '/staff/settings'
+    | '/staff/system-check'
     | '/staff/users'
     | '/portal/'
     | '/staff/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/403'
     | '/404'
     | '/auth'
     | '/reset-password'
+    | '/account-status'
     | '/contact'
     | '/login'
     | '/vehicles'
@@ -318,50 +361,52 @@ export interface FileRouteTypes {
     | '/staff/reports'
     | '/staff/reservations'
     | '/staff/settings'
+    | '/staff/system-check'
     | '/staff/users'
-    | '/'
     | '/portal'
     | '/staff'
   id:
     | '__root__'
+    | '/_authenticated'
     | '/403'
     | '/404'
     | '/_public'
     | '/auth'
-    | '/portal'
     | '/reset-password'
-    | '/staff'
+    | '/_authenticated/account-status'
+    | '/_authenticated/portal'
+    | '/_authenticated/staff'
     | '/_public/contact'
     | '/_public/login'
     | '/_public/vehicles'
-    | '/portal/bookings'
-    | '/portal/payments'
-    | '/portal/profile'
-    | '/staff/audit'
-    | '/staff/customers'
-    | '/staff/fleet'
-    | '/staff/inspections'
-    | '/staff/maintenance'
-    | '/staff/payments'
-    | '/staff/penalties'
-    | '/staff/rentals'
-    | '/staff/reports'
-    | '/staff/reservations'
-    | '/staff/settings'
-    | '/staff/users'
     | '/_public/'
-    | '/portal/'
-    | '/staff/'
+    | '/_authenticated/portal/bookings'
+    | '/_authenticated/portal/payments'
+    | '/_authenticated/portal/profile'
+    | '/_authenticated/staff/audit'
+    | '/_authenticated/staff/customers'
+    | '/_authenticated/staff/fleet'
+    | '/_authenticated/staff/inspections'
+    | '/_authenticated/staff/maintenance'
+    | '/_authenticated/staff/payments'
+    | '/_authenticated/staff/penalties'
+    | '/_authenticated/staff/rentals'
+    | '/_authenticated/staff/reports'
+    | '/_authenticated/staff/reservations'
+    | '/_authenticated/staff/settings'
+    | '/_authenticated/staff/system-check'
+    | '/_authenticated/staff/users'
+    | '/_authenticated/portal/'
+    | '/_authenticated/staff/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   R403Route: typeof R403Route
   R404Route: typeof R404Route
   PublicRoute: typeof PublicRouteWithChildren
   AuthRoute: typeof AuthRoute
-  PortalRoute: typeof PortalRouteWithChildren
   ResetPasswordRoute: typeof ResetPasswordRoute
-  StaffRoute: typeof StaffRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -380,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof R404RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_public': {
       id: '/_public'
       path: ''
@@ -394,13 +446,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/portal': {
-      id: '/portal'
-      path: '/portal'
-      fullPath: '/portal'
-      preLoaderRoute: typeof PortalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -408,12 +453,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/staff': {
-      id: '/staff'
+    '/_authenticated/account-status': {
+      id: '/_authenticated/account-status'
+      path: '/account-status'
+      fullPath: '/account-status'
+      preLoaderRoute: typeof AuthenticatedAccountStatusRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/portal': {
+      id: '/_authenticated/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof AuthenticatedPortalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/staff': {
+      id: '/_authenticated/staff'
       path: '/staff'
       fullPath: '/staff'
-      preLoaderRoute: typeof StaffRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedStaffRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_public/': {
       id: '/_public/'
@@ -443,127 +502,203 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicVehiclesRouteImport
       parentRoute: typeof PublicRoute
     }
-    '/portal/': {
-      id: '/portal/'
+    '/_authenticated/portal/': {
+      id: '/_authenticated/portal/'
       path: '/'
       fullPath: '/portal/'
-      preLoaderRoute: typeof PortalIndexRouteImport
-      parentRoute: typeof PortalRoute
+      preLoaderRoute: typeof AuthenticatedPortalIndexRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
     }
-    '/portal/bookings': {
-      id: '/portal/bookings'
+    '/_authenticated/portal/bookings': {
+      id: '/_authenticated/portal/bookings'
       path: '/bookings'
       fullPath: '/portal/bookings'
-      preLoaderRoute: typeof PortalBookingsRouteImport
-      parentRoute: typeof PortalRoute
+      preLoaderRoute: typeof AuthenticatedPortalBookingsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
     }
-    '/portal/payments': {
-      id: '/portal/payments'
+    '/_authenticated/portal/payments': {
+      id: '/_authenticated/portal/payments'
       path: '/payments'
       fullPath: '/portal/payments'
-      preLoaderRoute: typeof PortalPaymentsRouteImport
-      parentRoute: typeof PortalRoute
+      preLoaderRoute: typeof AuthenticatedPortalPaymentsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
     }
-    '/portal/profile': {
-      id: '/portal/profile'
+    '/_authenticated/portal/profile': {
+      id: '/_authenticated/portal/profile'
       path: '/profile'
       fullPath: '/portal/profile'
-      preLoaderRoute: typeof PortalProfileRouteImport
-      parentRoute: typeof PortalRoute
+      preLoaderRoute: typeof AuthenticatedPortalProfileRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
     }
-    '/staff/': {
-      id: '/staff/'
+    '/_authenticated/staff/': {
+      id: '/_authenticated/staff/'
       path: '/'
       fullPath: '/staff/'
-      preLoaderRoute: typeof StaffIndexRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffIndexRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/audit': {
-      id: '/staff/audit'
+    '/_authenticated/staff/audit': {
+      id: '/_authenticated/staff/audit'
       path: '/audit'
       fullPath: '/staff/audit'
-      preLoaderRoute: typeof StaffAuditRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffAuditRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/customers': {
-      id: '/staff/customers'
+    '/_authenticated/staff/customers': {
+      id: '/_authenticated/staff/customers'
       path: '/customers'
       fullPath: '/staff/customers'
-      preLoaderRoute: typeof StaffCustomersRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffCustomersRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/fleet': {
-      id: '/staff/fleet'
+    '/_authenticated/staff/fleet': {
+      id: '/_authenticated/staff/fleet'
       path: '/fleet'
       fullPath: '/staff/fleet'
-      preLoaderRoute: typeof StaffFleetRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffFleetRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/inspections': {
-      id: '/staff/inspections'
+    '/_authenticated/staff/inspections': {
+      id: '/_authenticated/staff/inspections'
       path: '/inspections'
       fullPath: '/staff/inspections'
-      preLoaderRoute: typeof StaffInspectionsRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffInspectionsRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/maintenance': {
-      id: '/staff/maintenance'
+    '/_authenticated/staff/maintenance': {
+      id: '/_authenticated/staff/maintenance'
       path: '/maintenance'
       fullPath: '/staff/maintenance'
-      preLoaderRoute: typeof StaffMaintenanceRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffMaintenanceRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/payments': {
-      id: '/staff/payments'
+    '/_authenticated/staff/payments': {
+      id: '/_authenticated/staff/payments'
       path: '/payments'
       fullPath: '/staff/payments'
-      preLoaderRoute: typeof StaffPaymentsRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffPaymentsRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/penalties': {
-      id: '/staff/penalties'
+    '/_authenticated/staff/penalties': {
+      id: '/_authenticated/staff/penalties'
       path: '/penalties'
       fullPath: '/staff/penalties'
-      preLoaderRoute: typeof StaffPenaltiesRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffPenaltiesRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/rentals': {
-      id: '/staff/rentals'
+    '/_authenticated/staff/rentals': {
+      id: '/_authenticated/staff/rentals'
       path: '/rentals'
       fullPath: '/staff/rentals'
-      preLoaderRoute: typeof StaffRentalsRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffRentalsRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/reports': {
-      id: '/staff/reports'
+    '/_authenticated/staff/reports': {
+      id: '/_authenticated/staff/reports'
       path: '/reports'
       fullPath: '/staff/reports'
-      preLoaderRoute: typeof StaffReportsRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffReportsRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/reservations': {
-      id: '/staff/reservations'
+    '/_authenticated/staff/reservations': {
+      id: '/_authenticated/staff/reservations'
       path: '/reservations'
       fullPath: '/staff/reservations'
-      preLoaderRoute: typeof StaffReservationsRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffReservationsRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/settings': {
-      id: '/staff/settings'
+    '/_authenticated/staff/settings': {
+      id: '/_authenticated/staff/settings'
       path: '/settings'
       fullPath: '/staff/settings'
-      preLoaderRoute: typeof StaffSettingsRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffSettingsRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
-    '/staff/users': {
-      id: '/staff/users'
+    '/_authenticated/staff/system-check': {
+      id: '/_authenticated/staff/system-check'
+      path: '/system-check'
+      fullPath: '/staff/system-check'
+      preLoaderRoute: typeof AuthenticatedStaffSystemCheckRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
+    }
+    '/_authenticated/staff/users': {
+      id: '/_authenticated/staff/users'
       path: '/users'
       fullPath: '/staff/users'
-      preLoaderRoute: typeof StaffUsersRouteImport
-      parentRoute: typeof StaffRoute
+      preLoaderRoute: typeof AuthenticatedStaffUsersRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
     }
   }
 }
+
+interface AuthenticatedPortalRouteChildren {
+  AuthenticatedPortalBookingsRoute: typeof AuthenticatedPortalBookingsRoute
+  AuthenticatedPortalPaymentsRoute: typeof AuthenticatedPortalPaymentsRoute
+  AuthenticatedPortalProfileRoute: typeof AuthenticatedPortalProfileRoute
+  AuthenticatedPortalIndexRoute: typeof AuthenticatedPortalIndexRoute
+}
+
+const AuthenticatedPortalRouteChildren: AuthenticatedPortalRouteChildren = {
+  AuthenticatedPortalBookingsRoute: AuthenticatedPortalBookingsRoute,
+  AuthenticatedPortalPaymentsRoute: AuthenticatedPortalPaymentsRoute,
+  AuthenticatedPortalProfileRoute: AuthenticatedPortalProfileRoute,
+  AuthenticatedPortalIndexRoute: AuthenticatedPortalIndexRoute,
+}
+
+const AuthenticatedPortalRouteWithChildren =
+  AuthenticatedPortalRoute._addFileChildren(AuthenticatedPortalRouteChildren)
+
+interface AuthenticatedStaffRouteChildren {
+  AuthenticatedStaffAuditRoute: typeof AuthenticatedStaffAuditRoute
+  AuthenticatedStaffCustomersRoute: typeof AuthenticatedStaffCustomersRoute
+  AuthenticatedStaffFleetRoute: typeof AuthenticatedStaffFleetRoute
+  AuthenticatedStaffInspectionsRoute: typeof AuthenticatedStaffInspectionsRoute
+  AuthenticatedStaffMaintenanceRoute: typeof AuthenticatedStaffMaintenanceRoute
+  AuthenticatedStaffPaymentsRoute: typeof AuthenticatedStaffPaymentsRoute
+  AuthenticatedStaffPenaltiesRoute: typeof AuthenticatedStaffPenaltiesRoute
+  AuthenticatedStaffRentalsRoute: typeof AuthenticatedStaffRentalsRoute
+  AuthenticatedStaffReportsRoute: typeof AuthenticatedStaffReportsRoute
+  AuthenticatedStaffReservationsRoute: typeof AuthenticatedStaffReservationsRoute
+  AuthenticatedStaffSettingsRoute: typeof AuthenticatedStaffSettingsRoute
+  AuthenticatedStaffSystemCheckRoute: typeof AuthenticatedStaffSystemCheckRoute
+  AuthenticatedStaffUsersRoute: typeof AuthenticatedStaffUsersRoute
+  AuthenticatedStaffIndexRoute: typeof AuthenticatedStaffIndexRoute
+}
+
+const AuthenticatedStaffRouteChildren: AuthenticatedStaffRouteChildren = {
+  AuthenticatedStaffAuditRoute: AuthenticatedStaffAuditRoute,
+  AuthenticatedStaffCustomersRoute: AuthenticatedStaffCustomersRoute,
+  AuthenticatedStaffFleetRoute: AuthenticatedStaffFleetRoute,
+  AuthenticatedStaffInspectionsRoute: AuthenticatedStaffInspectionsRoute,
+  AuthenticatedStaffMaintenanceRoute: AuthenticatedStaffMaintenanceRoute,
+  AuthenticatedStaffPaymentsRoute: AuthenticatedStaffPaymentsRoute,
+  AuthenticatedStaffPenaltiesRoute: AuthenticatedStaffPenaltiesRoute,
+  AuthenticatedStaffRentalsRoute: AuthenticatedStaffRentalsRoute,
+  AuthenticatedStaffReportsRoute: AuthenticatedStaffReportsRoute,
+  AuthenticatedStaffReservationsRoute: AuthenticatedStaffReservationsRoute,
+  AuthenticatedStaffSettingsRoute: AuthenticatedStaffSettingsRoute,
+  AuthenticatedStaffSystemCheckRoute: AuthenticatedStaffSystemCheckRoute,
+  AuthenticatedStaffUsersRoute: AuthenticatedStaffUsersRoute,
+  AuthenticatedStaffIndexRoute: AuthenticatedStaffIndexRoute,
+}
+
+const AuthenticatedStaffRouteWithChildren =
+  AuthenticatedStaffRoute._addFileChildren(AuthenticatedStaffRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountStatusRoute: typeof AuthenticatedAccountStatusRoute
+  AuthenticatedPortalRoute: typeof AuthenticatedPortalRouteWithChildren
+  AuthenticatedStaffRoute: typeof AuthenticatedStaffRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountStatusRoute: AuthenticatedAccountStatusRoute,
+  AuthenticatedPortalRoute: AuthenticatedPortalRouteWithChildren,
+  AuthenticatedStaffRoute: AuthenticatedStaffRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface PublicRouteChildren {
   PublicContactRoute: typeof PublicContactRoute
@@ -582,65 +717,13 @@ const PublicRouteChildren: PublicRouteChildren = {
 const PublicRouteWithChildren =
   PublicRoute._addFileChildren(PublicRouteChildren)
 
-interface PortalRouteChildren {
-  PortalBookingsRoute: typeof PortalBookingsRoute
-  PortalPaymentsRoute: typeof PortalPaymentsRoute
-  PortalProfileRoute: typeof PortalProfileRoute
-  PortalIndexRoute: typeof PortalIndexRoute
-}
-
-const PortalRouteChildren: PortalRouteChildren = {
-  PortalBookingsRoute: PortalBookingsRoute,
-  PortalPaymentsRoute: PortalPaymentsRoute,
-  PortalProfileRoute: PortalProfileRoute,
-  PortalIndexRoute: PortalIndexRoute,
-}
-
-const PortalRouteWithChildren =
-  PortalRoute._addFileChildren(PortalRouteChildren)
-
-interface StaffRouteChildren {
-  StaffAuditRoute: typeof StaffAuditRoute
-  StaffCustomersRoute: typeof StaffCustomersRoute
-  StaffFleetRoute: typeof StaffFleetRoute
-  StaffInspectionsRoute: typeof StaffInspectionsRoute
-  StaffMaintenanceRoute: typeof StaffMaintenanceRoute
-  StaffPaymentsRoute: typeof StaffPaymentsRoute
-  StaffPenaltiesRoute: typeof StaffPenaltiesRoute
-  StaffRentalsRoute: typeof StaffRentalsRoute
-  StaffReportsRoute: typeof StaffReportsRoute
-  StaffReservationsRoute: typeof StaffReservationsRoute
-  StaffSettingsRoute: typeof StaffSettingsRoute
-  StaffUsersRoute: typeof StaffUsersRoute
-  StaffIndexRoute: typeof StaffIndexRoute
-}
-
-const StaffRouteChildren: StaffRouteChildren = {
-  StaffAuditRoute: StaffAuditRoute,
-  StaffCustomersRoute: StaffCustomersRoute,
-  StaffFleetRoute: StaffFleetRoute,
-  StaffInspectionsRoute: StaffInspectionsRoute,
-  StaffMaintenanceRoute: StaffMaintenanceRoute,
-  StaffPaymentsRoute: StaffPaymentsRoute,
-  StaffPenaltiesRoute: StaffPenaltiesRoute,
-  StaffRentalsRoute: StaffRentalsRoute,
-  StaffReportsRoute: StaffReportsRoute,
-  StaffReservationsRoute: StaffReservationsRoute,
-  StaffSettingsRoute: StaffSettingsRoute,
-  StaffUsersRoute: StaffUsersRoute,
-  StaffIndexRoute: StaffIndexRoute,
-}
-
-const StaffRouteWithChildren = StaffRoute._addFileChildren(StaffRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   R403Route: R403Route,
   R404Route: R404Route,
   PublicRoute: PublicRouteWithChildren,
   AuthRoute: AuthRoute,
-  PortalRoute: PortalRouteWithChildren,
   ResetPasswordRoute: ResetPasswordRoute,
-  StaffRoute: StaffRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

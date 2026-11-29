@@ -6,6 +6,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Brand } from "./Brand";
+import { useSignOut } from "@/components/common/useSignOut";
 
 const LINKS = [
   { to: "/portal", label: "Overview" }, { to: "/portal/bookings", label: "My bookings" },
@@ -16,6 +17,7 @@ const active = { className: "bg-accent text-accent-foreground" };
 
 export function PortalLayout() {
   const [open, setOpen] = useState(false);
+  const signOut = useSignOut();
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-30 border-b bg-card">
@@ -44,7 +46,7 @@ export function PortalLayout() {
                 <DropdownMenuItem asChild><Link to="/portal/profile">Profile</Link></DropdownMenuItem>
                 <DropdownMenuItem asChild><Link to="/portal/bookings">My bookings</Link></DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem disabled><LogOut className="h-4 w-4" />Sign out (available after sign-in is set up)</DropdownMenuItem>
+                <DropdownMenuItem onClick={() => void signOut()}><LogOut className="h-4 w-4" />Sign out</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PlaceholderPage } from "@/components/common/PlaceholderPage";
 
-export const Route = createFileRoute("/portal/profile")({
+export const Route = createFileRoute("/_authenticated/portal/profile")({
   head: () => ({
     meta: [
       { title: "Profile \u00b7 FleetRent" },

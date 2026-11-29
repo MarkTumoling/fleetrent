@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   LayoutDashboard, CalendarCheck, KeyRound, Car, Wrench, ClipboardCheck, Users,
-  Wallet, AlertTriangle, BarChart3, UserCog, ScrollText, Settings,
+  Wallet, AlertTriangle, BarChart3, UserCog, ScrollText, Settings, ShieldCheck,
 } from "lucide-react";
 
 export const ROLES = [
@@ -23,7 +23,7 @@ export const ROLE_LABELS: Record<AppRole, string> = {
 export type StaffPath =
   | "/staff" | "/staff/reservations" | "/staff/rentals" | "/staff/fleet" | "/staff/maintenance"
   | "/staff/inspections" | "/staff/customers" | "/staff/payments" | "/staff/penalties"
-  | "/staff/reports" | "/staff/users" | "/staff/audit" | "/staff/settings";
+  | "/staff/reports" | "/staff/users" | "/staff/audit" | "/staff/settings" | "/staff/system-check";
 
 export interface NavItem { label: string; to: StaffPath; icon: LucideIcon; group: string }
 
@@ -41,6 +41,7 @@ export const STAFF_NAV: NavItem[] = [
   { label: "Users & Roles", to: "/staff/users", icon: UserCog, group: "Administration" },
   { label: "Audit Log", to: "/staff/audit", icon: ScrollText, group: "Administration" },
   { label: "Settings", to: "/staff/settings", icon: Settings, group: "Administration" },
+  { label: "System Check", to: "/staff/system-check", icon: ShieldCheck, group: "Administration" },
 ];
 
 /** Which staff pages each role may open. Customers have no staff access. */
@@ -62,3 +63,6 @@ export function canAccess(role: AppRole, path: string): boolean {
   const clean = path.replace(/\/+$/, "") || "/";
   return ROLE_NAV[role].some((p) => p === clean);
 }
+
+export function navForRoles(roles: readonly AppRole[]): NavItem[] { return STAFF_NAV.filter(item => roles.some(role => canAccess(role, item.to))); }
+export function canAccessAny(roles: readonly AppRole[], path: string): boolean { return roles.some(role => canAccess(role, path)); }
