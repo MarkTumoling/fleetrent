@@ -12,8 +12,11 @@ export const signIn = createServerFn({ method: "POST" })
     const allowed = await supabaseAdmin.rpc("fn_check_login_allowed", { p_email: data.email });
     if (allowed.error) throw new Error("Sign-in is temporarily unavailable.");
     if (!allowed.data) throw new Error("Sign-in is temporarily unavailable for this account. Try again in 15 minutes.");
+    const url = process.env["SUPABASE_URL"];
+    const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+    if (!url || !key) throw new Error("Sign-in is temporarily unavailable.");
     const { createLoginClient } = await import("./auth.server");
-    const client = createLoginClient();
+    const client = createLoginClient(url, key);
     const result = await client.auth.signInWithPassword(data);
     if (result.error || !result.data.session) {
       if (result.error?.status === 400 || result.error?.status === 401) {

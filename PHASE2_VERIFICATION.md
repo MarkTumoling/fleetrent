@@ -30,10 +30,11 @@ The user explicitly declined test accounts, records and files. Therefore no auth
 - Administrator bootstrap/System Check readback: no real account exists; needs explicit account/bootstrap authorization.
 - Vehicle transitions, duplicate/overlap writes, atomic pickup/return/invoice readback, payment/waiver/correction/lockout behaviors and true concurrency: need authorized real inputs or isolated test environment.
 - Actual public/private file download, signed-URL expiry and write denial: no files exist and creation was not authorized.
-- Published-origin auth/deployment: no published URL/authorization.
+- Published-origin auth/deployment: not tested on https://fleetrent.lovable.app; no real account exists.
+- Correction-role identity resolution: the schema-usage grant was reported applied, but the live permission check remained false. Completed-maintenance correction cannot be claimed working until this discrepancy is resolved.
 - Custom app lockout controls the application login flow; direct Supabase Auth remains governed by provider controls. It is not a replacement for provider-level anti-abuse protections.
 - Academic invoice tax rule is not a real-world compliance statement. Adjustments needing refunds are rejected because no refund workflow is approved.
-- Function-execution advisor warnings remain intentionally reviewed: authenticated business RPCs require active database roles internally. Two login/security tables remain deny-by-default. No security warnings were ignored or marked fixed without evidence.
+- Latest migration advisor reports 22 existing findings (20 signed-in SECURITY DEFINER execution warnings and two no-policy notices). No findings were ignored or marked fixed. Full role-context validation remains blocked by the no-test-record requirement.
 
 ## Narrow approved specification changes
 `rental_returns.late_minutes` widened to numeric for exact elapsed precision; invoice tax fields and maintenance notes added; reservation history actor made nullable for honest system attribution. No table was recreated or removed.

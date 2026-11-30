@@ -1,0 +1,1 @@
+GRANT USAGE ON SCHEMA auth TO fleetrent_maintenance_corrector;
