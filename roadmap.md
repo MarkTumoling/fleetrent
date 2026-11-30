@@ -2,11 +2,16 @@
 ## Phase 2 – Database foundation
 - [x] Migrations 01–13 applied (incl. storage policies + seed)
 - [x] Seed roles + all 9 system settings
-- [ ] Protect vehicle states and exact prorated late-fee calculation
-- [ ] Invoice order: discount eligible rental/additional charges (max 10%), add 12% tax, then untaxed/undiscounted penalties, then payments
-- [ ] Account lockout: five account-based failures in 15 minutes, lock 15 minutes; reset after success/window expiry, preserve login audit
-- [ ] Completed maintenance: Fleet Manager-only allowlisted corrections with reason and immutable old/new audit; no direct edit/delete
-- [ ] Ten missing business functions; resolve invoice, correction and lockout contracts
-- [ ] Scoped operational RLS/RPC grants and damage-photo owner dependency
-- [ ] Real authentication, protected routes, services and administrator System Check
-- [ ] Database, six-role authorization, concurrency, storage and application verification
+- [x] Protected-state functions and exact prorated late-fee helper; behavioral state tests blocked by no-test-record requirement
+- [x] Invoice order and 10% limit; live numeric tests passed
+- [x] Account-based temporary lockout and login audit functions; real attempt tests blocked by no-test-record requirement
+- [x] Fleet Manager-only completed-maintenance correction function and immutable old/new audit
+- [x] Ten missing business functions and hourly SQL-only expiry/overdue jobs
+- [x] Scoped operational RLS/RPC grants and owner rental read dependency; all ten storage policies retained
+- [x] Real authentication forms, protected routes, service wrappers and administrator-only System Check
+- [x] 31 tests passed, signed-out desktop/mobile protection verified, automatic build clean
+- [ ] Real sign-in, signup/recovery delivery and six-role authorization: no accounts/test records authorized
+- [ ] First administrator bootstrap and authenticated System Check readback: needs explicitly authorized real account
+- [ ] Lifecycle/invoice readback, correction/lockout and concurrency tests: no test records authorized
+- [ ] Actual file operations: no test files authorized; bucket/policy configuration verified
+- [ ] Published-origin auth/deployment verification: no published URL or deployment authorization

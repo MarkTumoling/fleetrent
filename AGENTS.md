@@ -30,8 +30,11 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Routing uses TanStack Router file routes (the template's fixed router); layout groups are `_public.tsx` (/), `portal.tsx` (/portal), `staff.tsx` (/staff). Why: React Router is not supported in this stack.
+- Routing uses TanStack file routes: public `_public` pages and managed `_authenticated` portal/staff children preserving existing URLs. Why: server loaders must run behind the client-session gate.
 - Reusable UI lives in `src/components/common` (barrel `index.ts`); layouts in `src/components/layouts`. Why: one shared kit across all three apps.
-- Staff navigation and page access derive only from `src/lib/permissions.ts`. Why: single source for role → nav; real roles will come from user_roles/has_role().
-- The staff role selector renders only when `import.meta.env.DEV`. Why: client-side roles must never be trusted in production.
+- Staff navigation/page access use `src/lib/permissions.ts` with actual active roles from database RPCs; multi-role access is the union. Why: no client-controlled role preview may authorize access.
+- Database calls live in `src/services`; authenticated server functions reuse generated middleware, and business mutations call PostgreSQL RPCs. Why: consistent server authorization and transactional logic.
+- Generated client/types are reused; the compatibility type file only re-exports them. Why: duplicate clients and schema copies drift.
+- Completed maintenance corrections execute as an isolated non-login role with column grants and role-scoped RLS; no membership is granted to application users. Why: direct table edits cannot bypass the correction function.
+- Read-only database tests may use service credentials only for numeric internal helpers, never as evidence of RLS. Why: authorization verification requires actual caller contexts.
 - Shared Zod validators live in `src/lib/schemas.ts`; PHP/Asia-Manila formatting in `src/lib/format.ts`.
