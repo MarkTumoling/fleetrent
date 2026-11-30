@@ -36,5 +36,6 @@ use the editor.
 - Database calls live in `src/services`; authenticated server functions reuse generated middleware, and business mutations call PostgreSQL RPCs. Why: consistent server authorization and transactional logic.
 - Generated client/types are reused; the compatibility type file only re-exports them. Why: duplicate clients and schema copies drift.
 - Completed maintenance corrections execute as an isolated non-login role with column grants and role-scoped RLS; no membership is granted to application users. Why: direct table edits cannot bypass the correction function.
+- The correction identity helper is SECURITY INVOKER and reads only verified request claims, matching the generated auth identity lookup. Why: the isolated role cannot resolve the auth schema and must not acquire account-table privileges.
 - Read-only database tests may use service credentials only for numeric internal helpers, never as evidence of RLS. Why: authorization verification requires actual caller contexts.
 - Shared Zod validators live in `src/lib/schemas.ts`; PHP/Asia-Manila formatting in `src/lib/format.ts`.

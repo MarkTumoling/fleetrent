@@ -1,0 +1,1 @@
+CREATE OR REPLACE FUNCTION public.maintenance_correction_actor() RETURNS uuid LANGUAGE sql STABLE SECURITY INVOKER SET search_path=public AS $$ SELECT coalesce(nullif(current_setting('request.jwt.claim.sub',true),''),(nullif(current_setting('request.jwt.claims',true),'')::jsonb ->> 'sub'))::uuid; $$;

@@ -15,4 +15,4 @@
 - [ ] Lifecycle/invoice readback, correction/lockout and concurrency tests: no test records authorized
 - [ ] Actual file operations: no test files authorized; bucket/policy configuration verified
 - [ ] Published-origin auth/deployment verification: requires authorized real account; deployment not performed
-- [ ] Correction-role identity permission: grant reported applied but live permission check still false; deployment/database permission reconciliation required
+- [x] Correction identity lookup uses a non-privileged verified-request helper; new advisor warning resolved and final linter returned existing 22 findings only
