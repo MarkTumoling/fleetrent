@@ -2097,6 +2097,7 @@ export type Database = {
           verification_status: string
         }[]
       }
+      maintenance_correction_actor: { Args: never; Returns: string }
       mark_overdue_rentals: { Args: never; Returns: number }
       my_customer_id: { Args: never; Returns: string }
       recalc_invoice: { Args: { p_invoice: string }; Returns: undefined }
