@@ -39,3 +39,5 @@ use the editor.
 - The correction identity helper is SECURITY INVOKER and reads only verified request claims, matching the generated auth identity lookup. Why: the isolated role cannot resolve the auth schema and must not acquire account-table privileges.
 - Read-only database tests may use service credentials only for numeric internal helpers, never as evidence of RLS. Why: authorization verification requires actual caller contexts.
 - Shared Zod validators live in `src/lib/schemas.ts`; PHP/Asia-Manila formatting in `src/lib/format.ts`.
+- Operational screens share typed list DTOs and paginated authenticated service queries; mutations call existing database RPCs. Why: real rows, bounded reads, and unchanged RLS remain the source of truth.
+- Restricted-owner function migrations temporarily assume the existing owner and restore schema privileges afterward. Why: function replacement must not require persistent application-role schema creation rights.

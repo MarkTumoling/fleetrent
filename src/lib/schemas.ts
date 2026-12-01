@@ -30,3 +30,27 @@ export const moneySchema = z.coerce
 export const dateRangeSchema = z
   .object({ start: z.coerce.date({ message: "Start date is required" }), end: z.coerce.date({ message: "End date is required" }) })
   .refine((r) => r.end.getTime() > r.start.getTime(), { message: "End must be after start", path: ["end"] });
+
+export const OPERATION_KINDS = ["maintenance", "fleet", "reservations", "rentals", "payments", "penalties", "audit"] as const;
+export const operationListSchema = z.object({
+  kind: z.enum(OPERATION_KINDS), search: z.string().trim().max(100).default(""),
+  status: z.string().max(40).default(""), page: z.number().int().min(1).max(100_000).default(1),
+  sort: z.enum(["reference", "date", "status", "amount"]).default("date"),
+  direction: z.enum(["asc", "desc"]).default("desc"),
+});
+export const requiredReasonSchema = z.string().trim().min(1, "A reason is required").max(2000);
+const maintenanceText = z.string().max(2000);
+export const maintenanceChangesSchema = z.object({
+  title: maintenanceText.trim().min(1, "Title is required").optional(),
+  description: maintenanceText.nullable().optional(), service_provider: maintenanceText.nullable().optional(),
+  scheduled_date: z.iso.date().optional(),
+  started_at: z.iso.datetime({ offset: true }).nullable().optional(),
+  completed_at: z.iso.datetime({ offset: true }).optional(), cost: moneySchema.optional(),
+  odometer_km: z.number().int().nonnegative().nullable().optional(), notes: maintenanceText.nullable().optional(),
+}).strict().refine(value => Object.keys(value).length > 0, "Change at least one maintenance detail");
+export const maintenanceCorrectionSchema = z.object({ id: z.uuid(), reason: requiredReasonSchema, changes: maintenanceChangesSchema }).strict();
+export const maintenanceCompletionSchema = z.object({ id: z.uuid(), cost: moneySchema, notes: maintenanceText });
+export const operationDecisionSchema = z.object({
+  id: z.uuid(), action: z.enum(["approve", "reject", "cancel", "availability", "void", "waive"]),
+  reason: requiredReasonSchema, status: z.enum(["available", "unavailable", "retired"]).optional(),
+}).refine(value => value.action !== "availability" || value.status !== undefined, "Choose an availability status");
