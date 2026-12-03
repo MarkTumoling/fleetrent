@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/components/common/PlaceholderPage";
+import { OperationsRoute } from "@/components/common/OperationsPage";
 
 export const Route = createFileRoute("/_authenticated/staff/maintenance")({
   head: () => ({
@@ -12,5 +12,5 @@ export const Route = createFileRoute("/_authenticated/staff/maintenance")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: () => <PlaceholderPage title="Maintenance" description="Service schedules and work orders." kind="list" columns={["Work order", "Vehicle", "Scheduled", "Mechanic", "Status"]} statuses={["pending", "active", "completed", "cancelled"]} />,
+  component: () => <OperationsRoute kind="maintenance" description="Service schedules and work orders." />,
 });

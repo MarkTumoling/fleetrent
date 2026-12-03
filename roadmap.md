@@ -1,10 +1,10 @@
 # Roadmap
 ## Next phase – Controlled live integration
-- [ ] Verify correction-role schema/ownership privileges and persist exact before/after audit rows
-- [ ] Review ten business functions without writes or fixtures
-- [ ] Connect maintenance correction/completion and core operations lists to real data
-- [ ] Verify actual-auth route gates and existing administrator System Check implementation
-- [ ] Run safe unit/read-only checks; document affected files and unverified flows
+- [x] Verify correction-role schema/ownership privileges and persist exact before/after audit rows
+- [x] Review ten business functions without writes or fixtures
+- [x] Connect maintenance correction/completion and core operations lists to real data
+- [x] Signed-out route gates verified; administrator System Check exists (signed-in readback untested)
+- [x] Run safe unit/read-only checks; document affected files and unverified flows
 ## Phase 2 – Database foundation
 - [x] Migrations 01–13 applied (incl. storage policies + seed)
 - [x] Seed roles + all 9 system settings
