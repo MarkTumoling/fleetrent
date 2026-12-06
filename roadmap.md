@@ -22,3 +22,13 @@
 - [ ] Actual file operations: no test files authorized; bucket/policy configuration verified
 - [ ] Published-origin auth/deployment verification: requires authorized real account; deployment not performed
 - [x] Correction identity lookup uses a non-privileged verified-request helper; new advisor warning resolved and final linter returned existing 22 findings only
+
+## Remaining staff modules
+- [ ] Customers: real role-scoped records and masked identifiers
+- [ ] Inspections: real inspections and checklist readback
+- [ ] Reports: fleet, recorded collections, outstanding invoices, due maintenance
+- [ ] Users & Roles: administrator-only real accounts and role assignments
+- [ ] Settings: existing values and update dates
+- [ ] Verify focused tests, route gates, and automatic build signal
+- [ ] Customer verification/account edits, user/role edits, settings saves: blocked by missing approved mutation RPCs; no database changes authorized
+- [ ] Signed-in readback and six-role behavior: no accounts or test records authorized

@@ -1,7 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/components/common/PlaceholderPage";
+import { CustomersPage, StaffModuleError } from "@/components/common/StaffModules";
+import { customersQueryOptions } from "@/services/staff-query";
+import { validateStaffSearch, customerInput } from "@/lib/staff-modules";
+import { LoadingSkeleton } from "@/components/common/LoadingSkeleton";
+import { NotFoundContent } from "@/components/common/NotFound";
 
 export const Route = createFileRoute("/_authenticated/staff/customers")({
+  validateSearch: validateStaffSearch,
+  loaderDeps: ({ search }) => search,
+  loader: ({ context, deps }) => context.queryClient.ensureQueryData(customersQueryOptions(customerInput(deps))),
+  pendingComponent: () => <LoadingSkeleton rows={6} />,
+  errorComponent: StaffModuleError,
+  notFoundComponent: NotFoundContent,
   head: () => ({
     meta: [
       { title: "Customers \u00b7 FleetRent" },
@@ -12,5 +22,5 @@ export const Route = createFileRoute("/_authenticated/staff/customers")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: () => <PlaceholderPage title="Customers" description="Customer records and verification." kind="list" columns={["Name", "Email", "Phone", "Joined"]} />,
+  component: CustomersPage,
 });

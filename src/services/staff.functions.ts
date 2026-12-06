@@ -2,13 +2,12 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {
-  customerListSchema, customerUpdateSchema, inspectionListSchema, userListSchema, userStatusSchema, userRoleSchema,
-  settingUpdateSchema, CUSTOMER_VERIFICATION, INSPECTION_TYPES, PROFILE_STATUSES,
+  customerListSchema, inspectionListSchema, userListSchema, CUSTOMER_VERIFICATION, INSPECTION_TYPES, PROFILE_STATUSES,
 } from "@/lib/schemas";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
-export const STAFF_PAGE_SIZE = 20;
+const STAFF_PAGE_SIZE = 20;
 type Client = SupabaseClient<Database>;
 async function hasAny(client: Client, roles: string[]) {
   const r = await client.rpc("has_any_role", { _roles: roles });
@@ -50,23 +49,6 @@ export const listCustomers = createServerFn({ method: "GET" })
     return { rows, total: r.count ?? 0, canManage: true, limited: false };
   });
 
-export const updateCustomer = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth]).inputValidator(customerUpdateSchema)
-  .handler(async ({ data, context }) => {
-    await requireAny(context.supabase, ["rental_officer"], "Only Rental Officers can change customer verification or account status.");
-    const patch: Database["public"]["Tables"]["customers"]["Update"] = {};
-    if (data.verification_status) {
-      patch.verification_status = data.verification_status;
-      patch.verified_by = data.verification_status === "verified" ? context.userId : null;
-      patch.verified_at = data.verification_status === "verified" ? new Date().toISOString() : null;
-    }
-    if (data.account_status) patch.account_status = data.account_status;
-    const r = await context.supabase.from("customers").update(patch).eq("id", data.id).select("id");
-    if (r.error) throw new Error(r.error.message.includes("License") ? "The customer's license is expired, so they cannot be verified." : "The change was not saved.");
-    if (!r.data?.length) throw new Error("Customer not found or not editable.");
-    return { saved: true };
-  });
-
 export interface InspectionRow { id: string; type: string; rental: string; plate: string; odometer: number; fuel: string; condition: string | null; date: string; remarks: string | null }
 export const listInspections = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth]).inputValidator(inspectionListSchema)
@@ -75,17 +57,18 @@ export const listInspections = createServerFn({ method: "GET" })
     if (data.status && !(INSPECTION_TYPES as readonly string[]).includes(data.status)) throw new Error("Invalid type filter.");
     const [from, to] = range(data.page);
     const term = safeSearch(data.search);
-    let q = context.supabase.from("vehicle_inspections").select("id,inspection_type,odometer_km,fuel_level,overall_condition,inspected_at,remarks,vehicles!inner(plate_number),rentals!inner(rental_code)", { count: "exact" });
-    if (term) q = q.ilike("rentals.rental_code", `%${term}%`);
+    let q = context.supabase.from("vehicle_inspections").select("id,inspection_type,odometer_km,fuel_level,overall_condition,inspected_at,remarks,vehicles!inner(plate_number),rentals(rental_code)", { count: "exact" });
+    if (term) q = q.ilike("vehicles.plate_number", `%${term}%`);
     if (data.status) q = q.eq("inspection_type", data.status);
     const r = await q.order(data.sort === "odometer" ? "odometer_km" : "inspected_at", { ascending: data.direction === "asc" }).order("id").range(from, to);
     if (r.error) throw new Error("Inspections could not be loaded.");
-    const rows: InspectionRow[] = (r.data ?? []).map(i => ({ id: i.id, type: i.inspection_type, rental: i.rentals.rental_code, plate: i.vehicles.plate_number, odometer: i.odometer_km, fuel: i.fuel_level, condition: i.overall_condition, date: i.inspected_at, remarks: i.remarks }));
+    const rows: InspectionRow[] = (r.data ?? []).map(i => ({ id: i.id, type: i.inspection_type, rental: i.rentals?.rental_code ?? "Restricted rental", plate: i.vehicles.plate_number, odometer: i.odometer_km, fuel: i.fuel_level, condition: i.overall_condition, date: i.inspected_at, remarks: i.remarks }));
     return { rows, total: r.count ?? 0 };
   });
 export const getInspectionItems = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth]).inputValidator(z.object({ id: z.uuid() }))
   .handler(async ({ data, context }) => {
+    await requireAny(context.supabase, ["rental_officer", "fleet_manager", "mechanic", "administrator"], "You do not have access to inspections.");
     const r = await context.supabase.from("inspection_items").select("id,item,condition,remarks").eq("inspection_id", data.id).order("item");
     if (r.error) throw new Error("Checklist items could not be loaded.");
     return r.data ?? [];
@@ -151,29 +134,6 @@ export const listUsers = createServerFn({ method: "GET" })
     const rows: UserRow[] = (r.data ?? []).map(p => ({ id: p.id, name: p.full_name, email: p.email, phone: p.phone, status: p.status, created: p.created_at, lastLogin: p.last_login_at, roles: (p.user_roles ?? []).map(u => u.roles?.code).filter((c): c is string => Boolean(c)) }));
     return { rows, total: r.count ?? 0, me: context.userId };
   });
-export const setUserStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth]).inputValidator(userStatusSchema)
-  .handler(async ({ data, context }) => {
-    await requireAny(context.supabase, ["administrator"], "Only Administrators can change account status.");
-    const patch: Database["public"]["Tables"]["profiles"]["Update"] = { status: data.status };
-    if (data.status === "active") { patch.approved_by = context.userId; patch.approved_at = new Date().toISOString(); }
-    const r = await context.supabase.from("profiles").update(patch).eq("id", data.id).select("id");
-    if (r.error || !r.data?.length) throw new Error("The account status was not saved.");
-    return { saved: true };
-  });
-export const setUserRole = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth]).inputValidator(userRoleSchema)
-  .handler(async ({ data, context }) => {
-    await requireAny(context.supabase, ["administrator"], "Only Administrators can change roles.");
-    const role = await context.supabase.from("roles").select("id").eq("code", data.role).single();
-    if (role.error) throw new Error("That role could not be found.");
-    const r = data.assign
-      ? await context.supabase.from("user_roles").insert({ user_id: data.id, role_id: role.data.id, assigned_by: context.userId })
-      : await context.supabase.from("user_roles").delete().eq("user_id", data.id).eq("role_id", role.data.id);
-    if (r.error) throw new Error(r.error.code === "23505" ? "This user already has that role." : "The role change was not saved.");
-    return { saved: true };
-  });
-
 export const getSettings = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -181,12 +141,4 @@ export const getSettings = createServerFn({ method: "GET" })
     const [r, canEdit] = await Promise.all([context.supabase.from("system_settings").select("key,value,description,updated_at").order("key"), hasAny(context.supabase, ["administrator"])]);
     if (r.error) throw new Error("Settings could not be loaded.");
     return { rows: (r.data ?? []).map(s => ({ key: s.key, value: typeof s.value === "number" || typeof s.value === "string" ? s.value : JSON.stringify(s.value), description: s.description, updatedAt: s.updated_at })), canEdit };
-  });
-export const updateSetting = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth]).inputValidator(settingUpdateSchema)
-  .handler(async ({ data, context }) => {
-    await requireAny(context.supabase, ["administrator"], "Only Administrators can change settings.");
-    const r = await context.supabase.from("system_settings").update({ value: data.value, updated_by: context.userId }).eq("key", data.key).select("key");
-    if (r.error || !r.data?.length) throw new Error("The setting was not saved.");
-    return { saved: true };
   });

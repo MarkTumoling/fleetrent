@@ -55,7 +55,7 @@ export const operationDecisionSchema = z.object({
   reason: requiredReasonSchema, status: z.enum(["available", "unavailable", "retired"]).optional(),
 }).refine(value => value.action !== "availability" || value.status !== undefined, "Choose an availability status");
 
-/** Staff module list/query and mutation validators (Customers, Inspections, Users, Settings). */
+/** Staff module list/query validators (Customers, Inspections, Users, Settings). */
 const listBase = {
   search: z.string().trim().max(100).default(""), status: z.string().max(40).default(""),
   page: z.number().int().min(1).max(100_000).default(1), direction: z.enum(["asc", "desc"]).default("desc"),
@@ -67,26 +67,3 @@ export const INSPECTION_TYPES = ["pre_rental", "post_rental"] as const;
 export const customerListSchema = z.object({ ...listBase, sort: z.enum(["name", "code", "created"]).default("name") });
 export const inspectionListSchema = z.object({ ...listBase, sort: z.enum(["date", "odometer"]).default("date") });
 export const userListSchema = z.object({ ...listBase, sort: z.enum(["name", "email", "created", "status"]).default("created") });
-export const customerUpdateSchema = z.object({
-  id: z.uuid(), verification_status: z.enum(["verified", "rejected"]).optional(), account_status: z.enum(CUSTOMER_ACCOUNT).optional(),
-}).refine(v => v.verification_status !== undefined || v.account_status !== undefined, "Choose a change");
-export const userStatusSchema = z.object({ id: z.uuid(), status: z.enum(PROFILE_STATUSES) });
-export const userRoleSchema = z.object({ id: z.uuid(), role: z.enum(["customer", "rental_officer", "fleet_manager", "mechanic", "finance_officer", "administrator"]), assign: z.boolean() });
-
-const percent = z.coerce.number({ message: "Enter a number" }).min(0, "Cannot be negative").max(100, "Cannot exceed 100");
-const positiveWhole = z.coerce.number({ message: "Enter a number" }).int("Use a whole number").positive("Must be greater than zero");
-export const SETTING_VALIDATORS = {
-  late_fee_hourly_rate: moneySchema,
-  grace_period_minutes: z.coerce.number({ message: "Enter a number" }).int("Use a whole number").nonnegative("Cannot be negative"),
-  min_rental_hours: positiveWhole, max_rental_days: positiveWhole, reservation_expiry_hours: positiveWhole,
-  tax_rate: percent, max_discount_percent: percent, lockout_threshold: positiveWhole,
-  rental_terms_text: z.string().trim().min(1, "Terms are required").max(20_000),
-} as const;
-export type SettingKey = keyof typeof SETTING_VALIDATORS;
-export const SETTING_KEYS = Object.keys(SETTING_VALIDATORS) as SettingKey[];
-export const settingUpdateSchema = z.object({ key: z.enum(SETTING_KEYS as [SettingKey, ...SettingKey[]]), value: z.union([z.string(), z.number()]) })
-  .transform((v, ctx) => {
-    const parsed = SETTING_VALIDATORS[v.key].safeParse(v.value);
-    if (!parsed.success) { ctx.addIssue({ code: "custom", message: parsed.error.issues[0]?.message ?? "Invalid value" }); return z.NEVER; }
-    return { key: v.key, value: parsed.data };
-  });

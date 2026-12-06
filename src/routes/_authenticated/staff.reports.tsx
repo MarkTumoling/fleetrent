@@ -1,7 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/components/common/PlaceholderPage";
+import { ReportsPage, StaffModuleError } from "@/components/common/StaffModules";
+import { reportsQueryOptions } from "@/services/staff-query";
+import { validateStaffSearch } from "@/lib/staff-modules";
+import { LoadingSkeleton } from "@/components/common/LoadingSkeleton";
+import { NotFoundContent } from "@/components/common/NotFound";
 
 export const Route = createFileRoute("/_authenticated/staff/reports")({
+  validateSearch: validateStaffSearch,
+  loaderDeps: ({ search }) => search,
+  loader: ({ context }) => context.queryClient.ensureQueryData(reportsQueryOptions),
+  pendingComponent: () => <LoadingSkeleton rows={6} />,
+  errorComponent: StaffModuleError,
+  notFoundComponent: NotFoundContent,
   head: () => ({
     meta: [
       { title: "Reports \u00b7 FleetRent" },
@@ -12,5 +22,5 @@ export const Route = createFileRoute("/_authenticated/staff/reports")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: () => <PlaceholderPage title="Reports" description="Revenue, utilisation and fleet performance." kind="dashboard" kpis={["Revenue", "Utilisation", "Avg. rental length", "Overdue rate"]} />,
+  component: ReportsPage,
 });

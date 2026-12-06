@@ -41,3 +41,6 @@ use the editor.
 - Shared Zod validators live in `src/lib/schemas.ts`; PHP/Asia-Manila formatting in `src/lib/format.ts`.
 - Operational screens share typed list DTOs and paginated authenticated service queries; mutations call existing database RPCs. Why: real rows, bounded reads, and unchanged RLS remain the source of truth.
 - Restricted-owner function migrations temporarily assume the existing owner and restore schema privileges afterward. Why: function replacement must not require persistent application-role schema creation rights.
+
+- Staff review modules keep write actions unavailable when no approved mutation RPC exists; customer summaries use masked identifiers and the existing masked RPC for restricted roles. Why: frontend integration must not invent privileged write paths.
+- Staff review list state lives in validated URL search parameters and Query-backed route loaders. Why: navigation preserves filters without duplicate pages or session-independent caches.
