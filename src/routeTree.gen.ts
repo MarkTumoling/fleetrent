@@ -26,6 +26,7 @@ import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenti
 import { Route as AuthenticatedPortalBookingsRouteImport } from './routes/_authenticated/portal.bookings'
 import { Route as AuthenticatedPortalPaymentsRouteImport } from './routes/_authenticated/portal.payments'
 import { Route as AuthenticatedPortalProfileRouteImport } from './routes/_authenticated/portal.profile'
+import { Route as AuthenticatedPortalRentalsRouteImport } from './routes/_authenticated/portal.rentals'
 import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff.index'
 import { Route as AuthenticatedStaffAuditRouteImport } from './routes/_authenticated/staff.audit'
 import { Route as AuthenticatedStaffCustomersRouteImport } from './routes/_authenticated/staff.customers'
@@ -40,6 +41,9 @@ import { Route as AuthenticatedStaffReservationsRouteImport } from './routes/_au
 import { Route as AuthenticatedStaffSettingsRouteImport } from './routes/_authenticated/staff.settings'
 import { Route as AuthenticatedStaffSystemCheckRouteImport } from './routes/_authenticated/staff.system-check'
 import { Route as AuthenticatedStaffUsersRouteImport } from './routes/_authenticated/staff.users'
+import { Route as PublicVehiclesVehicleIdRouteImport } from './routes/_public.vehicles_.$vehicleId'
+import { Route as AuthenticatedPortalBookingsReservationIdRouteImport } from './routes/_authenticated/portal.bookings_.$reservationId'
+import { Route as AuthenticatedPortalPaymentsInvoiceIdRouteImport } from './routes/_authenticated/portal.payments_.$invoiceId'
 
 const R403Route = R403RouteImport.update({
   id: '/403',
@@ -129,6 +133,12 @@ const AuthenticatedPortalProfileRoute =
     path: '/profile',
     getParentRoute: () => AuthenticatedPortalRoute,
   } as any)
+const AuthenticatedPortalRentalsRoute =
+  AuthenticatedPortalRentalsRouteImport.update({
+    id: '/rentals',
+    path: '/rentals',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
 const AuthenticatedStaffIndexRoute = AuthenticatedStaffIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -209,6 +219,23 @@ const AuthenticatedStaffUsersRoute = AuthenticatedStaffUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AuthenticatedStaffRoute,
 } as any)
+const PublicVehiclesVehicleIdRoute = PublicVehiclesVehicleIdRouteImport.update({
+  id: '/vehicles_/$vehicleId',
+  path: '/vehicles/$vehicleId',
+  getParentRoute: () => PublicRoute,
+} as any)
+const AuthenticatedPortalBookingsReservationIdRoute =
+  AuthenticatedPortalBookingsReservationIdRouteImport.update({
+    id: '/bookings_/$reservationId',
+    path: '/bookings/$reservationId',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalPaymentsInvoiceIdRoute =
+  AuthenticatedPortalPaymentsInvoiceIdRouteImport.update({
+    id: '/payments_/$invoiceId',
+    path: '/payments/$invoiceId',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
@@ -225,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/portal/bookings': typeof AuthenticatedPortalBookingsRoute
   '/portal/payments': typeof AuthenticatedPortalPaymentsRoute
   '/portal/profile': typeof AuthenticatedPortalProfileRoute
+  '/portal/rentals': typeof AuthenticatedPortalRentalsRoute
   '/staff/audit': typeof AuthenticatedStaffAuditRoute
   '/staff/customers': typeof AuthenticatedStaffCustomersRoute
   '/staff/fleet': typeof AuthenticatedStaffFleetRoute
@@ -238,8 +266,11 @@ export interface FileRoutesByFullPath {
   '/staff/settings': typeof AuthenticatedStaffSettingsRoute
   '/staff/system-check': typeof AuthenticatedStaffSystemCheckRoute
   '/staff/users': typeof AuthenticatedStaffUsersRoute
+  '/vehicles/$vehicleId': typeof PublicVehiclesVehicleIdRoute
   '/portal/': typeof AuthenticatedPortalIndexRoute
   '/staff/': typeof AuthenticatedStaffIndexRoute
+  '/portal/bookings/$reservationId': typeof AuthenticatedPortalBookingsReservationIdRoute
+  '/portal/payments/$invoiceId': typeof AuthenticatedPortalPaymentsInvoiceIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
@@ -254,6 +285,7 @@ export interface FileRoutesByTo {
   '/portal/bookings': typeof AuthenticatedPortalBookingsRoute
   '/portal/payments': typeof AuthenticatedPortalPaymentsRoute
   '/portal/profile': typeof AuthenticatedPortalProfileRoute
+  '/portal/rentals': typeof AuthenticatedPortalRentalsRoute
   '/staff/audit': typeof AuthenticatedStaffAuditRoute
   '/staff/customers': typeof AuthenticatedStaffCustomersRoute
   '/staff/fleet': typeof AuthenticatedStaffFleetRoute
@@ -267,8 +299,11 @@ export interface FileRoutesByTo {
   '/staff/settings': typeof AuthenticatedStaffSettingsRoute
   '/staff/system-check': typeof AuthenticatedStaffSystemCheckRoute
   '/staff/users': typeof AuthenticatedStaffUsersRoute
+  '/vehicles/$vehicleId': typeof PublicVehiclesVehicleIdRoute
   '/portal': typeof AuthenticatedPortalIndexRoute
   '/staff': typeof AuthenticatedStaffIndexRoute
+  '/portal/bookings/$reservationId': typeof AuthenticatedPortalBookingsReservationIdRoute
+  '/portal/payments/$invoiceId': typeof AuthenticatedPortalPaymentsInvoiceIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -288,6 +323,7 @@ export interface FileRoutesById {
   '/_authenticated/portal/bookings': typeof AuthenticatedPortalBookingsRoute
   '/_authenticated/portal/payments': typeof AuthenticatedPortalPaymentsRoute
   '/_authenticated/portal/profile': typeof AuthenticatedPortalProfileRoute
+  '/_authenticated/portal/rentals': typeof AuthenticatedPortalRentalsRoute
   '/_authenticated/staff/audit': typeof AuthenticatedStaffAuditRoute
   '/_authenticated/staff/customers': typeof AuthenticatedStaffCustomersRoute
   '/_authenticated/staff/fleet': typeof AuthenticatedStaffFleetRoute
@@ -301,8 +337,11 @@ export interface FileRoutesById {
   '/_authenticated/staff/settings': typeof AuthenticatedStaffSettingsRoute
   '/_authenticated/staff/system-check': typeof AuthenticatedStaffSystemCheckRoute
   '/_authenticated/staff/users': typeof AuthenticatedStaffUsersRoute
+  '/_public/vehicles_/$vehicleId': typeof PublicVehiclesVehicleIdRoute
   '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
   '/_authenticated/staff/': typeof AuthenticatedStaffIndexRoute
+  '/_authenticated/portal/bookings_/$reservationId': typeof AuthenticatedPortalBookingsReservationIdRoute
+  '/_authenticated/portal/payments_/$invoiceId': typeof AuthenticatedPortalPaymentsInvoiceIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -321,6 +360,7 @@ export interface FileRouteTypes {
     | '/portal/bookings'
     | '/portal/payments'
     | '/portal/profile'
+    | '/portal/rentals'
     | '/staff/audit'
     | '/staff/customers'
     | '/staff/fleet'
@@ -334,8 +374,11 @@ export interface FileRouteTypes {
     | '/staff/settings'
     | '/staff/system-check'
     | '/staff/users'
+    | '/vehicles/$vehicleId'
     | '/portal/'
     | '/staff/'
+    | '/portal/bookings/$reservationId'
+    | '/portal/payments/$invoiceId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -350,6 +393,7 @@ export interface FileRouteTypes {
     | '/portal/bookings'
     | '/portal/payments'
     | '/portal/profile'
+    | '/portal/rentals'
     | '/staff/audit'
     | '/staff/customers'
     | '/staff/fleet'
@@ -363,8 +407,11 @@ export interface FileRouteTypes {
     | '/staff/settings'
     | '/staff/system-check'
     | '/staff/users'
+    | '/vehicles/$vehicleId'
     | '/portal'
     | '/staff'
+    | '/portal/bookings/$reservationId'
+    | '/portal/payments/$invoiceId'
   id:
     | '__root__'
     | '/_authenticated'
@@ -383,6 +430,7 @@ export interface FileRouteTypes {
     | '/_authenticated/portal/bookings'
     | '/_authenticated/portal/payments'
     | '/_authenticated/portal/profile'
+    | '/_authenticated/portal/rentals'
     | '/_authenticated/staff/audit'
     | '/_authenticated/staff/customers'
     | '/_authenticated/staff/fleet'
@@ -396,8 +444,11 @@ export interface FileRouteTypes {
     | '/_authenticated/staff/settings'
     | '/_authenticated/staff/system-check'
     | '/_authenticated/staff/users'
+    | '/_public/vehicles_/$vehicleId'
     | '/_authenticated/portal/'
     | '/_authenticated/staff/'
+    | '/_authenticated/portal/bookings_/$reservationId'
+    | '/_authenticated/portal/payments_/$invoiceId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -530,6 +581,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortalProfileRouteImport
       parentRoute: typeof AuthenticatedPortalRoute
     }
+    '/_authenticated/portal/rentals': {
+      id: '/_authenticated/portal/rentals'
+      path: '/rentals'
+      fullPath: '/portal/rentals'
+      preLoaderRoute: typeof AuthenticatedPortalRentalsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
     '/_authenticated/staff/': {
       id: '/_authenticated/staff/'
       path: '/'
@@ -628,6 +686,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffUsersRouteImport
       parentRoute: typeof AuthenticatedStaffRoute
     }
+    '/_public/vehicles_/$vehicleId': {
+      id: '/_public/vehicles_/$vehicleId'
+      path: '/vehicles/$vehicleId'
+      fullPath: '/vehicles/$vehicleId'
+      preLoaderRoute: typeof PublicVehiclesVehicleIdRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_authenticated/portal/bookings_/$reservationId': {
+      id: '/_authenticated/portal/bookings_/$reservationId'
+      path: '/bookings/$reservationId'
+      fullPath: '/portal/bookings/$reservationId'
+      preLoaderRoute: typeof AuthenticatedPortalBookingsReservationIdRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/payments_/$invoiceId': {
+      id: '/_authenticated/portal/payments_/$invoiceId'
+      path: '/payments/$invoiceId'
+      fullPath: '/portal/payments/$invoiceId'
+      preLoaderRoute: typeof AuthenticatedPortalPaymentsInvoiceIdRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
   }
 }
 
@@ -635,14 +714,22 @@ interface AuthenticatedPortalRouteChildren {
   AuthenticatedPortalBookingsRoute: typeof AuthenticatedPortalBookingsRoute
   AuthenticatedPortalPaymentsRoute: typeof AuthenticatedPortalPaymentsRoute
   AuthenticatedPortalProfileRoute: typeof AuthenticatedPortalProfileRoute
+  AuthenticatedPortalRentalsRoute: typeof AuthenticatedPortalRentalsRoute
   AuthenticatedPortalIndexRoute: typeof AuthenticatedPortalIndexRoute
+  AuthenticatedPortalBookingsReservationIdRoute: typeof AuthenticatedPortalBookingsReservationIdRoute
+  AuthenticatedPortalPaymentsInvoiceIdRoute: typeof AuthenticatedPortalPaymentsInvoiceIdRoute
 }
 
 const AuthenticatedPortalRouteChildren: AuthenticatedPortalRouteChildren = {
   AuthenticatedPortalBookingsRoute: AuthenticatedPortalBookingsRoute,
   AuthenticatedPortalPaymentsRoute: AuthenticatedPortalPaymentsRoute,
   AuthenticatedPortalProfileRoute: AuthenticatedPortalProfileRoute,
+  AuthenticatedPortalRentalsRoute: AuthenticatedPortalRentalsRoute,
   AuthenticatedPortalIndexRoute: AuthenticatedPortalIndexRoute,
+  AuthenticatedPortalBookingsReservationIdRoute:
+    AuthenticatedPortalBookingsReservationIdRoute,
+  AuthenticatedPortalPaymentsInvoiceIdRoute:
+    AuthenticatedPortalPaymentsInvoiceIdRoute,
 }
 
 const AuthenticatedPortalRouteWithChildren =
@@ -705,6 +792,7 @@ interface PublicRouteChildren {
   PublicLoginRoute: typeof PublicLoginRoute
   PublicVehiclesRoute: typeof PublicVehiclesRoute
   PublicIndexRoute: typeof PublicIndexRoute
+  PublicVehiclesVehicleIdRoute: typeof PublicVehiclesVehicleIdRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
@@ -712,6 +800,7 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicLoginRoute: PublicLoginRoute,
   PublicVehiclesRoute: PublicVehiclesRoute,
   PublicIndexRoute: PublicIndexRoute,
+  PublicVehiclesVehicleIdRoute: PublicVehiclesVehicleIdRoute,
 }
 
 const PublicRouteWithChildren =
