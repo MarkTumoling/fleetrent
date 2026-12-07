@@ -1,16 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/components/common/PlaceholderPage";
-
+import { zodValidator } from "@tanstack/zod-adapter";
+import { CatalogPage, CustomerPageError } from "@/components/common/CatalogPages";
+import { catalogOptions } from "@/services/customer-query";
+import { catalogSchema, pageMeta } from "@/lib/customer-schemas";
+import { LoadingSkeleton } from "@/components/common/LoadingSkeleton";
+import { NotFoundContent } from "@/components/common/NotFound";
 export const Route = createFileRoute("/_public/vehicles")({
-  head: () => ({
-    meta: [
-      { title: "Vehicles \u00b7 FleetRent" },
-      { name: "description", content: "Browse our fleet." },
-      { property: "og:title", content: "Vehicles \u00b7 FleetRent" },
-      { property: "og:description", content: "Browse our fleet." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  component: () => <PlaceholderPage title="Vehicles" description="Browse our fleet." kind="list" columns={["Vehicle", "Type", "Daily rate", "Status"]} statuses={["available", "rented", "maintenance", "unavailable"]} />,
+  validateSearch: zodValidator(catalogSchema),
+  loaderDeps: ({ search }) => search,
+  loader: ({ context, deps }) => context.queryClient.ensureQueryData(catalogOptions(deps)),
+  head: () =>
+    pageMeta(
+      "Vehicle catalog",
+      "Find your next FleetRent vehicle. Compare specifications, availability and daily rental rates.",
+    ),
+  pendingComponent: LoadingSkeleton,
+  errorComponent: CustomerPageError,
+  notFoundComponent: NotFoundContent,
+  component: Page,
 });
+function Page() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  return (
+    <CatalogPage
+      search={search}
+      onChange={(patch) => void navigate({ search: (prev) => ({ ...prev, ...patch }) })}
+    />
+  );
+}

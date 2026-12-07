@@ -34,8 +34,11 @@
 - [ ] Signed-in readback and six-role behavior: no accounts or test records authorized
 
 ## Customer-facing website
-- [ ] Public homepage, catalog, vehicle details and contact
-- [ ] Customer overview, reservations/details, rental history, invoices/payments, profile
-- [ ] Existing auth preserved, reservation RPC integration and safe verification
+- [x] Public homepage, catalog, vehicle details and contact
+- [x] Customer overview, reservations/details, rental history, invoices/payments, read-only profile
+- [x] Existing auth preserved, reservation RPC integration; 48 tests and signed-out browser flows passed
 - [ ] Anonymous inventory access: blocked by current vehicles/vehicle_images authenticated-only policies; no security changes authorized
 - [ ] Profile editing: blocked by missing approved profile/customer mutation RPC
+- [x] Display supplied public email, phone and San Pedro, Laguna location
+
+- [ ] Signed-in customer readback, reservation creation/cancellation, invoice/gallery flows: no existing session available; no test accounts/records authorized

@@ -1,16 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/components/common/PlaceholderPage";
-
+import { CustomerProfile } from "@/components/common/CustomerPages";
+import { CustomerPageError } from "@/components/common/CatalogPages";
+import { profileOptions } from "@/services/customer-query";
+import { pageMeta } from "@/lib/customer-schemas";
+import { LoadingSkeleton } from "@/components/common/LoadingSkeleton";
+import { NotFoundContent } from "@/components/common/NotFound";
 export const Route = createFileRoute("/_authenticated/portal/profile")({
-  head: () => ({
-    meta: [
-      { title: "Profile \u00b7 FleetRent" },
-      { name: "description", content: "Your personal details and documents." },
-      { property: "og:title", content: "Profile \u00b7 FleetRent" },
-      { property: "og:description", content: "Your personal details and documents." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  component: () => <PlaceholderPage title="Profile" description="Your personal details and documents." kind="simple" />,
+  loader: ({ context }) => context.queryClient.ensureQueryData(profileOptions),
+  head: () => pageMeta("Customer profile", "Your personal details and customer verification."),
+  pendingComponent: LoadingSkeleton,
+  errorComponent: CustomerPageError,
+  notFoundComponent: NotFoundContent,
+  component: CustomerProfile,
 });

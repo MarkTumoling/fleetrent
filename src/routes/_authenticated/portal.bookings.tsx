@@ -1,16 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/components/common/PlaceholderPage";
-
+import { zodValidator } from "@tanstack/zod-adapter";
+import { CustomerReservations } from "@/components/common/CustomerPages";
+import { CustomerPageError } from "@/components/common/CatalogPages";
+import { reservationsOptions } from "@/services/customer-query";
+import { customerListSchema, pageMeta } from "@/lib/customer-schemas";
+import { LoadingSkeleton } from "@/components/common/LoadingSkeleton";
+import { NotFoundContent } from "@/components/common/NotFound";
 export const Route = createFileRoute("/_authenticated/portal/bookings")({
-  head: () => ({
-    meta: [
-      { title: "My bookings \u00b7 FleetRent" },
-      { name: "description", content: "Track your reservations and rentals." },
-      { property: "og:title", content: "My bookings \u00b7 FleetRent" },
-      { property: "og:description", content: "Track your reservations and rentals." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  component: () => <PlaceholderPage title="My bookings" description="Track your reservations and rentals." kind="list" columns={["Reference", "Vehicle", "Pick-up", "Return", "Status"]} statuses={["pending", "approved", "rejected", "cancelled", "active", "completed"]} />,
+  validateSearch: zodValidator(customerListSchema),
+  loaderDeps: ({ search }) => search,
+  loader: ({ context, deps }) => context.queryClient.ensureQueryData(reservationsOptions(deps)),
+  head: () => pageMeta("My reservations", "Review your FleetRent bookings and account records."),
+  pendingComponent: LoadingSkeleton,
+  errorComponent: CustomerPageError,
+  notFoundComponent: NotFoundContent,
+  component: Page,
 });
+function Page() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  return (
+    <CustomerReservations
+      search={search}
+      onChange={(patch) => void navigate({ search: (prev) => ({ ...prev, ...patch }) })}
+    />
+  );
+}

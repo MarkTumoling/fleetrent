@@ -147,3 +147,11 @@
     -webkit-font-smoothing: antialiased;
   }
 }
+
+.fleet-hero-shade { background: linear-gradient(90deg, var(--navy) 0%, color-mix(in oklab, var(--navy) 88%, transparent) 25%, color-mix(in oklab, var(--navy) 25%, transparent) 65%, transparent 100%); }
+.fleet-hero > img { object-position: 70% 70%; }
+@media (max-width: 639px) {
+ .fleet-hero { min-height: 590px; }
+ .fleet-hero > img { object-position: 64% center; }
+ .fleet-hero-shade { background: linear-gradient(90deg, color-mix(in oklab, var(--navy) 90%, transparent), color-mix(in oklab, var(--navy) 45%, transparent)); }
+}

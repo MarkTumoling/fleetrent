@@ -1,13 +1,71 @@
-import { queryOptions } from '@tanstack/react-query';
-import { getPublicCatalog,getCustomerCatalog,getPublicVehicle,getCustomerVehicle } from './catalog.functions';
-import { getCustomerProfile,getCustomerOverview,listCustomerReservations,getCustomerReservation,listCustomerRentals,listCustomerInvoices,getCustomerInvoice } from './customer.functions';
-import type { CatalogSearch,CustomerSearch } from '@/lib/customer-schemas';
-export const catalogOptions=(search:CatalogSearch,customer=false)=>queryOptions({queryKey:['catalog',customer,search],queryFn:()=>customer?getCustomerCatalog({data:search}):getPublicCatalog({data:search}),staleTime:0});
-export const vehicleOptions=(id:string,customer=false)=>queryOptions({queryKey:['vehicle',customer,id],queryFn:()=>customer?getCustomerVehicle({data:{id}}):getPublicVehicle({data:{id}}),staleTime:0});
-export const profileOptions=queryOptions({queryKey:['customer-profile'],queryFn:()=>getCustomerProfile(),staleTime:0});
-export const overviewOptions=queryOptions({queryKey:['customer-overview'],queryFn:()=>getCustomerOverview(),staleTime:0});
-export const reservationsOptions=(s:CustomerSearch)=>queryOptions({queryKey:['customer-reservations',s],queryFn:()=>listCustomerReservations({data:s}),staleTime:0});
-export const reservationOptions=(id:string)=>queryOptions({queryKey:['customer-reservation',id],queryFn:()=>getCustomerReservation({data:{id}}),staleTime:0});
-export const rentalsOptions=(s:CustomerSearch)=>queryOptions({queryKey:['customer-rentals',s],queryFn:()=>listCustomerRentals({data:s}),staleTime:0});
-export const invoicesOptions=(s:CustomerSearch)=>queryOptions({queryKey:['customer-invoices',s],queryFn:()=>listCustomerInvoices({data:s}),staleTime:0});
-export const invoiceOptions=(id:string,page:number)=>queryOptions({queryKey:['customer-invoice',id,page],queryFn:()=>getCustomerInvoice({data:{id,page}}),staleTime:0});
+import { queryOptions } from "@tanstack/react-query";
+import {
+  getPublicCatalog,
+  getCustomerCatalog,
+  getPublicVehicle,
+  getCustomerVehicle,
+} from "./catalog.functions";
+import {
+  getCustomerProfile,
+  getCustomerOverview,
+  listCustomerReservations,
+  getCustomerReservation,
+  listCustomerRentals,
+  listCustomerInvoices,
+  getCustomerInvoice,
+} from "./customer.functions";
+import type { CatalogSearch, CustomerSearch } from "@/lib/customer-schemas";
+export const catalogOptions = (search: CatalogSearch, customer = false) =>
+  queryOptions({
+    queryKey: ["catalog", customer, search],
+    queryFn: () =>
+      customer ? getCustomerCatalog({ data: search }) : getPublicCatalog({ data: search }),
+    staleTime: 0,
+  });
+export const vehicleOptions = (id: string, customer = false) =>
+  queryOptions({
+    queryKey: ["vehicle", customer, id],
+    queryFn: () =>
+      customer ? getCustomerVehicle({ data: { id } }) : getPublicVehicle({ data: { id } }),
+    staleTime: 0,
+  });
+export const profileOptions = queryOptions({
+  queryKey: ["customer-profile"],
+  queryFn: () => getCustomerProfile(),
+  staleTime: 0,
+});
+export const overviewOptions = queryOptions({
+  queryKey: ["customer-overview"],
+  queryFn: () => getCustomerOverview(),
+  staleTime: 0,
+});
+export const reservationsOptions = (s: CustomerSearch) =>
+  queryOptions({
+    queryKey: ["customer-reservations", s],
+    queryFn: () => listCustomerReservations({ data: s }),
+    staleTime: 0,
+  });
+export const reservationOptions = (id: string) =>
+  queryOptions({
+    queryKey: ["customer-reservation", id],
+    queryFn: () => getCustomerReservation({ data: { id } }),
+    staleTime: 0,
+  });
+export const rentalsOptions = (s: CustomerSearch) =>
+  queryOptions({
+    queryKey: ["customer-rentals", s],
+    queryFn: () => listCustomerRentals({ data: s }),
+    staleTime: 0,
+  });
+export const invoicesOptions = (s: CustomerSearch) =>
+  queryOptions({
+    queryKey: ["customer-invoices", s],
+    queryFn: () => listCustomerInvoices({ data: s }),
+    staleTime: 0,
+  });
+export const invoiceOptions = (id: string, page: number) =>
+  queryOptions({
+    queryKey: ["customer-invoice", id, page],
+    queryFn: () => getCustomerInvoice({ data: { id, page } }),
+    staleTime: 0,
+  });
