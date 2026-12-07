@@ -42,3 +42,9 @@
 - [x] Display supplied public email, phone and San Pedro, Laguna location
 
 - [ ] Signed-in customer readback, reservation creation/cancellation, invoice/gallery flows: no existing session available; no test accounts/records authorized
+
+## Approved public catalog projection
+- [ ] Published-only tables, secure Fleet Manager publication RPC and safe synchronization
+- [ ] Public catalog services and empty/error states; staff publication/photo approval control
+- [ ] Read-only grants/RLS checks, anonymous reads, regression tests and report
+- [ ] Populated publication/withdrawal and authenticated behavior: no accounts or records authorized
