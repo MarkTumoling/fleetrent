@@ -45,5 +45,7 @@ use the editor.
 - Staff review modules keep write actions unavailable when no approved mutation RPC exists; customer summaries use masked identifiers and the existing masked RPC for restricted roles. Why: frontend integration must not invent privileged write paths.
 - Staff review list state lives in validated URL search parameters and Query-backed route loaders. Why: navigation preserves filters without duplicate pages or session-independent caches.
 
-- Customer reads use owner-scoped services and existing reservation RPCs; public inventory uses a publishable client with no privileged fallback. Why: public catalog presentation must not bypass authenticated-only inventory policies.
+- Customer reads use owner-scoped services and existing reservation RPCs; public inventory uses a publishable client reading published-only projection tables with no privileged fallback. Why: operational inventory permissions must stay separate from publication.
 - Customer URL filters use Zod-validated search and Query loaders; detail pages unnest from list routes. Why: filter history is preserved and list pages need not render child outlets.
+
+- Vehicle publication is managed only through the authorized publication RPC; safe vehicle fields synchronize, retirement withdraws, and changed photo paths/captions require reapproval. Why: new or changed media must not silently become public catalog content.

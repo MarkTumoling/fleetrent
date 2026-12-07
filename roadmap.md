@@ -37,14 +37,14 @@
 - [x] Public homepage, catalog, vehicle details and contact
 - [x] Customer overview, reservations/details, rental history, invoices/payments, read-only profile
 - [x] Existing auth preserved, reservation RPC integration; 48 tests and signed-out browser flows passed
-- [ ] Anonymous inventory access: blocked by current vehicles/vehicle_images authenticated-only policies; no security changes authorized
+- [x] Anonymous inventory access through approved published-only projections; operational tables remain private
 - [ ] Profile editing: blocked by missing approved profile/customer mutation RPC
 - [x] Display supplied public email, phone and San Pedro, Laguna location
 
 - [ ] Signed-in customer readback, reservation creation/cancellation, invoice/gallery flows: no existing session available; no test accounts/records authorized
 
 ## Approved public catalog projection
-- [ ] Published-only tables, secure Fleet Manager publication RPC and safe synchronization
-- [ ] Public catalog services and empty/error states; staff publication/photo approval control
-- [ ] Read-only grants/RLS checks, anonymous reads, regression tests and report
+- [x] Published-only tables, secure Fleet Manager publication RPC and safe synchronization
+- [x] Public catalog services and empty/error states; staff publication/photo approval control
+- [x] Read-only grants/RLS checks, anonymous reads, 57 tests and desktop/mobile checks; report saved
 - [ ] Populated publication/withdrawal and authenticated behavior: no accounts or records authorized

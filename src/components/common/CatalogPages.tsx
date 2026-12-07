@@ -38,9 +38,7 @@ import { quoteReservation, createCustomerReservation } from "@/services/customer
 import { catalogSchema, manilaInputToISO, type CatalogSearch } from "@/lib/customer-schemas";
 import hero from "@/assets/fleet-road-trip.jpg.asset.json";
 
-type Vehicle = Awaited<
-  ReturnType<typeof import("@/services/catalog.functions").getPublicCatalog>
->["rows"][number];
+type Vehicle = import("@/lib/public-catalog").CatalogVehicle;
 export function CustomerPageError({ error }: ErrorComponentProps) {
   const router = useRouter();
   return (
@@ -458,18 +456,9 @@ function CatalogResults({
             description={
               customer
                 ? "No vehicles match your selection. Try changing the filters."
-                : "Vehicle listings are not currently available to visitors."
+                : "No published vehicles match your selection. Try changing the filters."
             }
           />
-          {!customer && (
-            <div className="text-center">
-              <Button asChild variant="outline">
-                <Link to="/login">
-                  Sign in to check the fleet <ArrowRight />
-                </Link>
-              </Button>
-            </div>
-          )}
         </div>
       )}
       <div className="mt-6 flex items-center justify-between border-t pt-5 text-sm text-muted-foreground">

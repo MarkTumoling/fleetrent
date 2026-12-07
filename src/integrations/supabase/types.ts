@@ -980,6 +980,123 @@ export type Database = {
           },
         ]
       }
+      public_vehicle_catalog: {
+        Row: {
+          availability_label: string
+          brand: string
+          created_at: string
+          daily_rate: number
+          fuel_type: string
+          id: string
+          is_published: boolean
+          model: string
+          seating_capacity: number
+          transmission: string
+          updated_at: string
+          vehicle_type: string
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          availability_label: string
+          brand: string
+          created_at?: string
+          daily_rate: number
+          fuel_type: string
+          id: string
+          is_published?: boolean
+          model: string
+          seating_capacity: number
+          transmission: string
+          updated_at?: string
+          vehicle_type: string
+          year: number
+        }
+        Update: {
+          availability_label?: string
+          brand?: string
+          created_at?: string
+          daily_rate?: number
+          fuel_type?: string
+          id?: string
+          is_published?: boolean
+          model?: string
+          seating_capacity?: number
+          transmission?: string
+          updated_at?: string
+          vehicle_type?: string
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "public_vehicle_catalog_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "v_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "public_vehicle_catalog_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "v_vehicle_utilization"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "public_vehicle_catalog_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      public_vehicle_catalog_photos: {
+        Row: {
+          caption: string | null
+          catalog_id: string
+          created_at: string
+          id: string
+          sort_order: number
+          storage_path: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          caption?: string | null
+          catalog_id: string
+          created_at?: string
+          id: string
+          sort_order?: number
+          storage_path: string
+          updated_at?: string
+        }
+        Update: {
+          caption?: string | null
+          catalog_id?: string
+          created_at?: string
+          id?: string
+          sort_order?: number
+          storage_path?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "public_vehicle_catalog_photos_catalog_id_fkey"
+            columns: ["catalog_id"]
+            isOneToOne: false
+            referencedRelation: "public_vehicle_catalog"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "public_vehicle_catalog_photos_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "vehicle_images"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       rental_agreements: {
         Row: {
           agreed_daily_rate: number
@@ -2168,6 +2285,10 @@ export type Database = {
       }
       set_vehicle_availability: {
         Args: { p_reason: string; p_status: string; p_vehicle: string }
+        Returns: undefined
+      }
+      set_vehicle_publication: {
+        Args: { p_photo_ids?: string[]; p_publish: boolean; p_vehicle: string }
         Returns: undefined
       }
       system_check: { Args: Record<PropertyKey, never>; Returns: Json }
