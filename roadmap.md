@@ -32,3 +32,10 @@
 - [x] Verify focused tests, route gates, and automatic build signal
 - [ ] Customer verification/account edits, user/role edits, settings saves: blocked by missing approved mutation RPCs; no database changes authorized
 - [ ] Signed-in readback and six-role behavior: no accounts or test records authorized
+
+## Customer-facing website
+- [ ] Public homepage, catalog, vehicle details and contact
+- [ ] Customer overview, reservations/details, rental history, invoices/payments, profile
+- [ ] Existing auth preserved, reservation RPC integration and safe verification
+- [ ] Anonymous inventory access: blocked by current vehicles/vehicle_images authenticated-only policies; no security changes authorized
+- [ ] Profile editing: blocked by missing approved profile/customer mutation RPC
