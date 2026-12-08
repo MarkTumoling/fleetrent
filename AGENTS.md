@@ -46,6 +46,7 @@ use the editor.
 - Staff review list state lives in validated URL search parameters and Query-backed route loaders. Why: navigation preserves filters without duplicate pages or session-independent caches.
 
 - Customer reads use owner-scoped services and existing reservation RPCs; public inventory uses a publishable client reading published-only projection tables with no privileged fallback. Why: operational inventory permissions must stay separate from publication.
+- Customer browsing shares published projections; customer booking RPCs enforce publication, while own historical vehicle labels use a bounded ownership-checked identity RPC. Why: operational RLS must not expose fleet fields or erase legitimate booking history.
 - Customer URL filters use Zod-validated search and Query loaders; detail pages unnest from list routes. Why: filter history is preserved and list pages need not render child outlets.
 
 - Vehicle publication is managed only through the authorized publication RPC; safe vehicle fields synchronize, retirement withdraws, and changed photo paths/captions require reapproval. Why: new or changed media must not silently become public catalog content.

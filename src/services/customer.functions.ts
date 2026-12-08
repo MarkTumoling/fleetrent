@@ -4,7 +4,16 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { customerListSchema, reservationInputSchema } from "@/lib/customer-schemas";
+import { attachBookingVehicles } from "@/lib/booking-vehicle";
 type Client = SupabaseClient<Database>;
+async function bookingVehicles<T extends { vehicle_id: string }>(db: Client, rows: T[]) {
+  if (rows.length === 0) return attachBookingVehicles(rows, []);
+  const result = await db.rpc("get_my_booking_vehicles", {
+    p_ids: [...new Set(rows.map((row) => row.vehicle_id))],
+  });
+  if (result.error) throw new Error("Your booking vehicle information could not be loaded.");
+  return attachBookingVehicles(rows, result.data ?? []);
+}
 async function owner(db: Client) {
   const role = await db.rpc("has_role", { _role: "customer" });
   if (role.error || !role.data) throw new Error("An active customer account is required.");
@@ -79,10 +88,9 @@ export const listCustomerReservations = createServerFn({ method: "GET" })
     if (!id) return { rows: [], total: 0 };
     let q = context.supabase
       .from("reservations")
-      .select(
-        "id,reservation_code,pickup_at,return_at,estimated_total,status,vehicles(brand,model)",
-        { count: "exact" },
-      )
+      .select("id,reservation_code,vehicle_id,pickup_at,return_at,estimated_total,status", {
+        count: "exact",
+      })
       .eq("customer_id", id);
     if (data.search) q = q.ilike("reservation_code", `%${data.search.replace(/[%_]/g, "")}%`);
     if (data.status) q = q.eq("status", data.status);
@@ -91,7 +99,7 @@ export const listCustomerReservations = createServerFn({ method: "GET" })
       .order("id")
       .range((data.page - 1) * 20, data.page * 20 - 1);
     if (r.error) throw new Error("Your reservations could not be loaded.");
-    return { rows: r.data ?? [], total: r.count ?? 0 };
+    return { rows: await bookingVehicles(context.supabase, r.data ?? []), total: r.count ?? 0 };
   });
 export const getCustomerReservation = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -102,13 +110,15 @@ export const getCustomerReservation = createServerFn({ method: "GET" })
     const r = await context.supabase
       .from("reservations")
       .select(
-        "id,reservation_code,vehicle_id,pickup_at,return_at,rental_days,daily_rate_snapshot,estimated_total,status,decision_reason,notes,vehicles(brand,model)",
+        "id,reservation_code,vehicle_id,pickup_at,return_at,rental_days,daily_rate_snapshot,estimated_total,status,decision_reason,notes",
       )
       .eq("customer_id", id)
       .eq("id", data.id)
       .maybeSingle();
     if (r.error) throw new Error("Your reservation could not be loaded.");
-    return r.data;
+    if (!r.data) return null;
+    const rows = await bookingVehicles(context.supabase, [r.data]);
+    return rows[0] ?? null;
   });
 export const listCustomerRentals = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -118,10 +128,9 @@ export const listCustomerRentals = createServerFn({ method: "GET" })
     if (!id) return { rows: [], total: 0 };
     let q = context.supabase
       .from("rentals")
-      .select(
-        "id,rental_code,status,expected_return_at,actual_return_at,created_at,vehicles(brand,model)",
-        { count: "exact" },
-      )
+      .select("id,rental_code,vehicle_id,status,expected_return_at,actual_return_at,created_at", {
+        count: "exact",
+      })
       .eq("customer_id", id);
     if (data.search) q = q.ilike("rental_code", `%${data.search.replace(/[%_]/g, "")}%`);
     if (data.status) q = q.eq("status", data.status);
@@ -130,7 +139,7 @@ export const listCustomerRentals = createServerFn({ method: "GET" })
       .order("id")
       .range((data.page - 1) * 20, data.page * 20 - 1);
     if (r.error) throw new Error("Your rental history could not be loaded.");
-    return { rows: r.data ?? [], total: r.count ?? 0 };
+    return { rows: await bookingVehicles(context.supabase, r.data ?? []), total: r.count ?? 0 };
   });
 export const listCustomerInvoices = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -199,21 +208,23 @@ export const quoteReservation = createServerFn({ method: "GET" })
   .inputValidator(reservationInputSchema)
   .handler(async ({ context, data }) => {
     await owner(context.supabase);
-    const [a, q] = await Promise.all([
-      context.supabase.rpc("is_vehicle_available", {
-        p_vehicle: data.vehicle,
-        p_pickup: data.pickup,
-        p_return: data.returnAt,
-      }),
-      context.supabase.rpc("calculate_quote", {
-        p_vehicle: data.vehicle,
-        p_pickup: data.pickup,
-        p_return: data.returnAt,
-      }),
-    ]);
-    if (a.error || q.error)
-      throw new Error("Check your rental dates. A quote could not be calculated.");
-    return { available: a.data, quote: q.data?.[0] ?? null };
+    const result = await context.supabase.rpc("quote_customer_reservation", {
+      p_vehicle: data.vehicle,
+      p_pickup: data.pickup,
+      p_return: data.returnAt,
+    });
+    if (result.error) throw new Error("Check your rental dates. A quote could not be calculated.");
+    const quote = result.data?.[0];
+    return {
+      available: quote?.available ?? false,
+      quote: quote
+        ? {
+            rental_days: quote.rental_days,
+            daily_rate: quote.daily_rate,
+            subtotal: quote.subtotal,
+          }
+        : null,
+    };
   });
 export const createCustomerReservation = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -222,8 +233,7 @@ export const createCustomerReservation = createServerFn({ method: "POST" })
     const id = await owner(context.supabase);
     if (!id)
       throw new Error("Your customer details must be completed and verified before reserving.");
-    const r = await context.supabase.rpc("create_reservation", {
-      p_customer: id,
+    const r = await context.supabase.rpc("create_customer_reservation", {
       p_vehicle: data.vehicle,
       p_pickup: data.pickup,
       p_return: data.returnAt,

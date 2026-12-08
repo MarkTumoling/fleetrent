@@ -18,14 +18,14 @@ import type { CatalogSearch, CustomerSearch } from "@/lib/customer-schemas";
 import type { CatalogResult, VehicleResult } from "@/lib/public-catalog";
 export const catalogOptions = (search: CatalogSearch, customer = false) =>
   queryOptions<CatalogResult>({
-    queryKey: ["catalog", customer, search],
+    queryKey: ["catalog", "published-only", customer, search],
     queryFn: () =>
       customer ? getCustomerCatalog({ data: search }) : getPublicCatalog({ data: search }),
     staleTime: 0,
   });
 export const vehicleOptions = (id: string, customer = false) =>
   queryOptions<VehicleResult>({
-    queryKey: ["vehicle", customer, id],
+    queryKey: ["vehicle", "published-only", customer, id],
     queryFn: () =>
       customer ? getCustomerVehicle({ data: { id } }) : getPublicVehicle({ data: { id } }),
     staleTime: 0,

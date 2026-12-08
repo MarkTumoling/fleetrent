@@ -2217,6 +2217,15 @@ export type Database = {
         Args: { p_changes: Json; p_id: string; p_reason: string }
         Returns: undefined
       }
+      create_customer_reservation: {
+        Args: {
+          p_notes?: string
+          p_pickup: string
+          p_return: string
+          p_vehicle: string
+        }
+        Returns: string
+      }
       create_reservation: {
         Args: {
           p_customer: string
@@ -2232,6 +2241,14 @@ export type Database = {
         Returns: number
       }
       fn_check_login_allowed: { Args: { p_email: string }; Returns: boolean }
+      get_my_booking_vehicles: {
+        Args: { p_ids: string[] }
+        Returns: {
+          brand: string
+          id: string
+          model: string
+        }[]
+      }
       has_any_role: { Args: { _roles: string[] }; Returns: boolean }
       has_role: { Args: { _role: string }; Returns: boolean }
       is_vehicle_available: {
@@ -2264,6 +2281,15 @@ export type Database = {
         Returns: number
       }
       my_customer_id: { Args: Record<PropertyKey, never>; Returns: string }
+      quote_customer_reservation: {
+        Args: { p_pickup: string; p_return: string; p_vehicle: string }
+        Returns: {
+          available: boolean
+          daily_rate: number
+          rental_days: number
+          subtotal: number
+        }[]
+      }
       recalc_invoice: { Args: { p_invoice: string }; Returns: undefined }
       record_login_outcome: {
         Args: { p_email: string; p_success: boolean }

@@ -1,4 +1,9 @@
 # Roadmap
+## Approved customer publication-boundary correction
+- [x] Recheck live signatures, owners, grants and publication policy; apply guarded transaction
+- [x] Switch customer browsing/quotes/reservations/history to safe database paths
+- [x] Verify metadata, 64 tests and signed-out desktop/mobile flows; document remaining limitations
+- [ ] Populated six-role/history/concurrency/photo verification: no authorized existing accounts or records
 ## Next phase – Controlled live integration
 - [x] Verify correction-role schema/ownership privileges and persist exact before/after audit rows
 - [x] Review ten business functions without writes or fixtures
