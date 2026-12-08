@@ -6,11 +6,9 @@ No application files, database objects, permissions, policies or migrations chan
 ## Verified findings
 - Active customer-only accounts can directly retrieve all 18 `vehicles` columns for every non-retired vehicle: id, plate_number, vin, brand, model, year, vehicle_type, transmission, fuel_type, seating_capacity, daily_rate, odometer_km, status, primary_image_path, notes, created_by, created_at, updated_at.
 - They can also retrieve related `vehicle_images` columns: id, vehicle_id, storage_path, caption, sort_order, is_primary, uploaded_by, created_at.
-- Table-wide SELECT grants plus customer RLS permit this; frontend column selection is not a security boundary.
 - General quote/availability and new reservation RPCs do not require publication. They are SECURITY DEFINER, so narrowing table RLS alone would not fix them.
 - Anonymous operational reads remain denied. Published projections already provide the safe browsing boundary.
 - Reservation lists/details and rental history currently embed `vehicles(brand,model)`. Removing customer vehicle visibility without replacing these reads would remove labels.
-- All eight existing views are security-invoker; they cannot bypass narrowed source RLS.
 - Live reservation, rental and agreement counts are zero. No populated-data or signed-in behavior was verified.
 
 ## Ordered implementation after explicit approval
@@ -48,30 +46,20 @@ Active single-role accounts; keep authenticated grants because all six roles sha
 Anonymous visitors remain published-projection-only with no operational access or business RPC execution. Multi-role staff access remains the union of actual active roles. Dedicated customer-context RPCs require publication even for multi-role accounts; legitimate general staff operations remain allowed. Customer + Officer retains existing employee-assisted classification when existing creation logic runs.
 
 ## Customer and staff impact
-- Customer and public browsing use only published specifications/rates and approved photo metadata, with no operational fallback.
-- Preserve rate snapshots, totals, dates, invoices/payments, cancellation and return rules. Own historical identity is available without publication and without another customer's records or internal vehicle fields.
-- Replace three history vehicle embeds with IDs and one bounded identity RPC per page, retaining existing presentation shape and owner filters.
-- Historical identity gives current brand/model, not an immutable booking-time snapshot; agreements remain the contract record.
-- Withdrawal and creation serialize on the vehicle lock. A booking admitted before withdrawal remains valid and readable; withdrawal is not automatic cancellation. A quote alone is not a booking guarantee.
-- Rental Officers retain unpublished assisted bookings, approvals and pickup/return. Fleet Managers retain inventory, photo and publication authority.
+Preserve stored rates/totals, invoices/payments, dates, cancellations and returns. Replace three history vehicle embeds with IDs and one bounded identity RPC per page, preserving owner filters and presentation. Current brand/model is not an immutable booking snapshot; agreements remain the contract record.
 
-## Application files affected after approval
-- `src/services/catalog.functions.ts`: published-only public/customer catalog and detail paths.
-- `src/services/customer.functions.ts`: customer quote/create RPCs and safe booking identity reads.
-- `src/services/customer-query.ts`: affected cache invalidation and preserved URL/list state.
-- `src/components/common/CatalogPages.tsx`: only necessary history labels/unavailable-detail handling.
-- `src/lib/public-catalog.ts`, focused existing/new tests: types and concrete decision rules as needed.
-- Integration-generated Supabase types, verification report and architecture rule; no manual generated-type edits.
-No staff page/service rewrite.
+Creation and withdrawal serialize on the vehicle lock. A booking admitted before withdrawal remains valid and readable; withdrawal is not cancellation. Quotes are not booking guarantees. Rental Officers retain unpublished assisted bookings, approval and pickup/return; Fleet Managers retain inventory/photo/publication authority.
 
-## Exact SQL and migration safeguards
-The attached SQL contains the complete proposed transaction. It pins the three reviewed function hashes, owners, ACLs, hardened paths and current SELECT policy, and refuses overlapping policies/conflicting new signatures. Guarded body insertions preserve other original business logic, defaults, ownership and execution grants. Postconditions verify all six RPCs are postgres-owned SECURITY DEFINER functions with authenticated-only application execution and fixed search paths. The three new callable definers will add expected advisories that require review, not automatic clearance.
+## Application files and SQL
+After approval, change `catalog.functions.ts` to published-only customer browsing; `customer.functions.ts` to dedicated quote/create RPCs and safe booking identity reads; `customer-query.ts` for affected caches. Adjust `CatalogPages.tsx`, public DTO types and focused tests only as required. Regenerate Supabase types through the integration; update verification documentation and the architecture rule. No staff service/page rewrite.
+
+The attached SQL is the exact proposed transaction. It checks live definition hashes, owners, ACLs, hardened paths and the current SELECT policy, and refuses overlapping policies/conflicting signatures. Guarded insertions preserve other original business logic/defaults/grants; postconditions verify ownership and hardening. Three new authenticated SECURITY DEFINER advisories are expected and require review, not automatic clearance.
 
 ## Photo replacement recommendation
-Upload only public-safe content at a new unique path with overwrite/upsert disabled; create new image metadata; Fleet Manager explicitly approves the replacement and removes the old photo from the approved set. Known old URLs remain public, even after withdrawal, and downloaded/cached copies cannot be recalled. Deleting an obsolete object is not a guarantee of retroactive revocation. This is a recommended process, not database-enforced path immutability; no storage changes are proposed.
+Upload only public-safe content at a new unique path with overwrite/upsert disabled; create new image metadata; Fleet Manager explicitly approves the replacement and removes the old photo from the approved set. Known old URLs remain public, even after withdrawal, and downloaded/cached copies cannot be recalled. This is a recommended process, not database-enforced path immutability; no storage changes are proposed.
 
 ## Rollback and remaining risks
-- A migration failure aborts the whole transaction. Capture exact old definitions/owners/ACLs/policies before implementation and recheck before retrying.
+- A migration failure aborts the whole transaction. Capture the live baseline before implementation.
 - Coordinate migration/service rollout: old history joins may lose labels after RLS tightening. Do not report that mismatch as complete.
 - Prefer a forward compatibility fix retaining protections. Restoring customer operational reads or removing publication guards would recreate exposure and needs explicit approval plus a new compensating migration. Never drop RPCs still used by deployed services. No record restoration is needed.
 - **Medium:** own agreement `vehicle_snapshot` is unrestricted JSON. No agreements or application issuer/reader exist. Future issuance must whitelist legitimate contract fields, not copy a full vehicle row; this proposal does not claim snapshots are sanitized or change agreement access.
@@ -80,6 +68,6 @@ Upload only public-safe content at a new unique path with overwrite/upsert disab
 - **Informational:** no actual customer/staff records or sessions exist for full behavioral tests.
 
 ## Verification criteria
-Customer-only direct operational reads return no rows; unpublished quote/create calls denied; unpublished availability false; public published reads work; arbitrary historical IDs cannot return unrelated identities; own history survives withdrawal/retirement. Verify all five staff roles retain prior visibility/writes, Officer operational workflows ignore publication as before, and FM publication remains database-enforced. Verify unchanged M1/M2 ownership/grants/paths and all four buckets/ten storage policies. Unit/static checks are not proof of RLS or concurrent behavior; those tests remain pending without authorized existing records/sessions.
+Customer-only direct operational reads return no rows; unpublished quote/create calls denied; unpublished availability false; public published reads work; arbitrary historical IDs cannot return unrelated identities; own history survives withdrawal/retirement. Verify all five staff roles retain prior visibility/writes, Officer operational workflows ignore publication as before, and FM publication remains database-enforced. Verify unchanged M1/M2 ownership/grants/paths and all four buckets/ten storage policies. Data-dependent authorization and concurrency tests remain unverified.
 
 **Approval requested:** implementation of this correction only, not inventory/photo setup. No SQL or application changes until explicit approval.
