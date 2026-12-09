@@ -17,6 +17,7 @@ export const OPERATION_CONFIG: Record<OperationKind, {
   rentals: { title: "Rentals", roles: ["rental_officer", "administrator"], statuses: ["active", "overdue", "returned", "completed"], amount: "Amount" },
   payments: { title: "Payments", roles: ["finance_officer", "administrator"], statuses: ["recorded", "voided"], amount: "Amount" },
   penalties: { title: "Penalties", roles: ["finance_officer", "administrator"], statuses: ["assessed", "billed", "waived"], amount: "Amount" },
+  invoices: { title: "Invoices", roles: ["finance_officer", "administrator"], statuses: ["draft", "issued", "partially_paid", "paid", "void"], amount: "Balance due" },
   audit: { title: "Audit Log", roles: ["administrator"], statuses: ["INSERT", "UPDATE", "DELETE", "LOGIN"], amount: "Amount" },
 };
 

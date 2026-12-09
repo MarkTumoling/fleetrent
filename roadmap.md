@@ -1,4 +1,15 @@
 # Roadmap
+## Final development phase
+- [ ] Audit all routes, shared UI, services, live authorization and notification capabilities
+- [ ] Replace staff placeholder dashboard with role-scoped real summaries
+- [ ] Connect existing pickup/return and finance RPCs to validated, confirmed forms
+- [ ] Finish safe customer account settings, staff invoices and notifications
+- [ ] Improve catalog filters and operational URL-backed loading/navigation
+- [ ] Verify tests, signed-out desktop/tablet/mobile flows and build diagnostics
+- [ ] Write comprehensive completion report with security classification and deployment limitations
+- [ ] Inventory/profile/user/settings writes without approved RPCs: blocked pending explicit database design approval
+- [ ] Signed-in/populated lifecycle, publication and storage verification: no existing accounts or records; no test data authorized
+- [ ] App email delivery: no configured sender domain
 ## Approved customer publication-boundary correction
 - [x] Recheck live signatures, owners, grants and publication policy; apply guarded transaction
 - [x] Switch customer browsing/quotes/reservations/history to safe database paths

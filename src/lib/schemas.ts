@@ -31,7 +31,7 @@ export const dateRangeSchema = z
   .object({ start: z.coerce.date({ message: "Start date is required" }), end: z.coerce.date({ message: "End date is required" }) })
   .refine((r) => r.end.getTime() > r.start.getTime(), { message: "End must be after start", path: ["end"] });
 
-export const OPERATION_KINDS = ["maintenance", "fleet", "reservations", "rentals", "payments", "penalties", "audit"] as const;
+export const OPERATION_KINDS = ["maintenance", "fleet", "reservations", "rentals", "payments", "penalties", "audit", "invoices"] as const;
 export const operationListSchema = z.object({
   kind: z.enum(OPERATION_KINDS), search: z.string().trim().max(100).default(""),
   status: z.string().max(40).default(""), page: z.number().int().min(1).max(100_000).default(1),
@@ -67,3 +67,21 @@ export const INSPECTION_TYPES = ["pre_rental", "post_rental"] as const;
 export const customerListSchema = z.object({ ...listBase, sort: z.enum(["name", "code", "created"]).default("name") });
 export const inspectionListSchema = z.object({ ...listBase, sort: z.enum(["date", "odometer"]).default("date") });
 export const userListSchema = z.object({ ...listBase, sort: z.enum(["name", "email", "created", "status"]).default("created") });
+
+/** URL-backed operational lists retain filter history without exposing a module selector. */
+export const operationSearchSchema = operationListSchema.omit({ kind: true }).extend({
+  page: z.coerce.number().int().min(1).max(100_000).default(1),
+});
+export const INSPECTION_ITEMS = ["exterior", "interior", "tires", "lights", "windshield", "engine", "accessories", "documents"] as const;
+export const inspectionItemsSchema = z.array(z.object({
+  item: z.enum(INSPECTION_ITEMS), condition: z.enum(["ok", "minor_issue", "damaged"]),
+  remarks: z.string().max(1000).optional(),
+})).length(8).refine(items => new Set(items.map(item => item.item)).size === 8, "Complete eight distinct inspection items");
+export const fuelLevelSchema = z.enum(["empty", "quarter", "half", "three_quarter", "full"]);
+export const pickupInputSchema = z.object({ reservation: z.uuid(), odometer: z.number().int().nonnegative(), fuel: fuelLevelSchema,
+  checklist: z.object({ customer_acknowledged: z.literal(true), items: inspectionItemsSchema }) });
+export const returnInputSchema = z.object({ rental: z.uuid(), odometer: z.number().int().nonnegative(), fuel: fuelLevelSchema,
+  returnedAt: z.iso.datetime({ offset: true }), checklist: z.object({ items: inspectionItemsSchema, notes: z.string().max(2000).optional() }),
+  damage: z.array(z.object({ description: z.string().trim().min(1).max(2000), severity: z.enum(["minor", "moderate", "major"]), assessed_cost: moneySchema.optional() })).max(20) });
+export const paymentInputSchema = z.object({ invoice: z.uuid(), amount: moneySchema.refine(value => value > 0, "Enter a positive amount"),
+  method: z.enum(["cash", "gcash", "bank_transfer", "credit_card", "other"]), reference: z.string().trim().max(200).default(""), paidAt: z.iso.datetime({ offset: true }) });
