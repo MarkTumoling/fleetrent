@@ -84,4 +84,4 @@ export const returnInputSchema = z.object({ rental: z.uuid(), odometer: z.number
   returnedAt: z.iso.datetime({ offset: true }), checklist: z.object({ items: inspectionItemsSchema, notes: z.string().max(2000).optional() }),
   damage: z.array(z.object({ description: z.string().trim().min(1).max(2000), severity: z.enum(["minor", "moderate", "major"]), assessed_cost: moneySchema.optional() })).max(20) });
 export const paymentInputSchema = z.object({ invoice: z.uuid(), amount: moneySchema.refine(value => value > 0, "Enter a positive amount"),
-  method: z.enum(["cash", "gcash", "bank_transfer", "credit_card", "other"]), reference: z.string().trim().max(200).default(""), paidAt: z.iso.datetime({ offset: true }) });
+  method: z.enum(["cash", "bank_transfer", "e_wallet", "card_terminal", "other"]), reference: z.string().trim().max(200).default(""), paidAt: z.iso.datetime({ offset: true }) }).refine(value => value.method === "cash" || value.reference.length > 0, { message: "A reference is required for non-cash payments", path: ["reference"] });

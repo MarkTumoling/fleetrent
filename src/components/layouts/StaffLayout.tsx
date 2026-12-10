@@ -8,11 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { ROLE_LABELS, canAccessAny, navForRoles, type AppRole } from "@/lib/permissions";
-import { EmptyState } from "@/components/common/EmptyState";
 import { ForbiddenContent } from "@/components/common/Forbidden";
 import { Brand } from "./Brand";
 
@@ -45,6 +43,7 @@ export function StaffLayout() {
   const roles = access.roles;
   const signOut = useSignOut();
   const [collapsed, setCollapsed] = useState(false);
+  const [navigationSearch, setNavigationSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
   const allowed = canAccessAny(roles, pathname);
@@ -56,9 +55,9 @@ export function StaffLayout() {
           {collapsed ? <span className="h-8 w-8 rounded-md bg-primary" aria-hidden /> : <Brand to="/staff" inverted />}
         </div>
         <SidebarNav roles={roles} collapsed={collapsed} />
-        <button type="button" onClick={() => setCollapsed((c) => !c)} className="flex h-12 items-center justify-center gap-2 border-t border-sidebar-border text-sm hover:bg-sidebar-accent" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
+        <Button type="button" variant="ghost" onClick={() => setCollapsed((c) => !c)} className="flex h-12 rounded-none items-center justify-center gap-2 border-t border-sidebar-border text-sm hover:bg-sidebar-accent" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
           {collapsed ? <ChevronsRight className="h-4 w-4" /> : <><ChevronsLeft className="h-4 w-4" />Collapse</>}
-        </button>
+        </Button>
       </aside>
 
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -74,13 +73,11 @@ export function StaffLayout() {
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu className="h-5 w-5" /></Button>
           <div className="relative hidden max-w-md flex-1 sm:block">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input placeholder="Search reservations, vehicles, customers…" className="bg-background pl-9" aria-label="Global search" />
+            <Input placeholder="Find a staff page…" value={navigationSearch} onChange={e => setNavigationSearch(e.target.value)} className="bg-background pl-9" aria-label="Find a staff page" />
+            {navigationSearch && <div className="absolute inset-x-0 top-full mt-2 max-h-80 overflow-y-auto rounded-lg border bg-card p-2 shadow-elevated">{navForRoles(roles).filter(n => n.label.toLowerCase().includes(navigationSearch.toLowerCase())).map(n => <Link key={n.to} to={n.to} onClick={() => setNavigationSearch("")} className="block rounded-md px-3 py-2 text-sm hover:bg-accent">{n.label}</Link>)}{!navForRoles(roles).some(n => n.label.toLowerCase().includes(navigationSearch.toLowerCase())) && <p className="px-3 py-2 text-sm text-muted-foreground">No matching pages.</p>}</div>}
           </div>
           <div className="ml-auto flex items-center gap-2">
-            <Popover>
-              <PopoverTrigger asChild><Button variant="ghost" size="icon" aria-label="Notifications"><Bell className="h-5 w-5" /></Button></PopoverTrigger>
-              <PopoverContent align="end" className="w-80 p-0"><EmptyState icon={Bell} title="No notifications" description="You're all caught up." /></PopoverContent>
-            </Popover>
+            <Button asChild variant="ghost" size="icon" aria-label="Notifications"><Link to="/notifications"><Bell className="h-5 w-5" /></Link></Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" className="rounded-full" aria-label="User menu"><Avatar className="h-8 w-8"><AvatarFallback className="bg-secondary text-navy"><User className="h-4 w-4" /></AvatarFallback></Avatar></Button>
@@ -88,13 +85,14 @@ export function StaffLayout() {
               <DropdownMenuContent align="end" className="w-52">
                 <DropdownMenuLabel>{roles.map(role => ROLE_LABELS[role]).join(" · ")}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem asChild><Link to="/staff/settings">Settings</Link></DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/account-settings">Account settings</Link></DropdownMenuItem>
+                {canAccessAny(roles, "/staff/settings") && <DropdownMenuItem asChild><Link to="/staff/settings">System settings</Link></DropdownMenuItem>}
                 <DropdownMenuItem onClick={() => void signOut()}>Sign out</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
         </header>
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">{allowed ? <Outlet /> : <ForbiddenContent />}</main>
+        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">{allowed ? <Outlet /> : <ForbiddenContent />}</main>
       </div>
     </div>
   );

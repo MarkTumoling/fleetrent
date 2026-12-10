@@ -5,6 +5,7 @@ export const catalogSchema = z.object({
   transmission: z.string().max(30).default(""),
   fuel: z.string().max(30).default(""),
   seats: z.coerce.number().int().min(0).max(50).default(0),
+  minPrice: z.coerce.number().min(0).max(99999999).default(0),
   maxPrice: z.coerce.number().min(0).max(99999999).default(0),
   sort: z.enum(["name", "price_asc", "price_desc", "seats"]).default("name"),
   page: z.coerce.number().int().min(1).max(100000).default(1),

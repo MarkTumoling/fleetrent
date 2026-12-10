@@ -54,11 +54,11 @@ export const getHandoverContext = createServerFn({ method: "GET" }).middleware([
   if (data.mode === "pickup") {
     const r = await db.from("reservations").select("id,status,return_at,vehicles(odometer_km),rental_agreements(agreement_number,status)").eq("id", data.id).single();
     if (r.error) throw new Error("Pickup eligibility could not be loaded.");
-    return { odometer: r.data.vehicles?.odometer_km ?? 0, eligible: r.data.status === "approved" && r.data.rental_agreements.some(a => ["issued", "signed"].includes(a.status)), agreement: r.data.rental_agreements[0]?.agreement_number ?? null };
+    return { odometer: r.data.vehicles?.odometer_km ?? 0, eligible: r.data.status === "approved" && Boolean(r.data.rental_agreements && ["issued", "signed"].includes(r.data.rental_agreements.status)), agreement: r.data.rental_agreements?.agreement_number ?? null };
   }
   const r = await db.from("rentals").select("id,status,rental_pickups(odometer_start,picked_up_at)").eq("id", data.id).single();
   if (r.error) throw new Error("Return eligibility could not be loaded.");
-  return { odometer: r.data.rental_pickups[0]?.odometer_start ?? 0, eligible: ["active", "overdue"].includes(r.data.status) && r.data.rental_pickups.length > 0, agreement: null };
+  return { odometer: r.data.rental_pickups?.odometer_start ?? 0, eligible: ["active", "overdue"].includes(r.data.status) && Boolean(r.data.rental_pickups), agreement: null };
 });
 export const notificationSearchSchema = z.object({ page: z.coerce.number().int().min(1).max(100000).default(1), search: z.string().trim().max(100).default(""), status: z.enum(["all", "read", "unread"]).default("all") });
 export const getNotifications = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).inputValidator(notificationSearchSchema).handler(async ({ data, context }) => {

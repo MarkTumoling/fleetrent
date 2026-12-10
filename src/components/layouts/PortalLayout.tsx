@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, Outlet } from "@tanstack/react-router";
-import { Menu, User, LogOut } from "lucide-react";
+import { Menu, User, LogOut, Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -35,7 +35,7 @@ export function PortalLayout() {
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+              <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Open menu">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
@@ -58,7 +58,7 @@ export function PortalLayout() {
             </SheetContent>
           </Sheet>
           <Brand to="/portal" />
-          <nav className="ml-1 hidden items-center gap-1 md:flex">
+          <nav className="ml-1 hidden items-center gap-1 xl:flex">
             {LINKS.map((l) => (
               <Link
                 key={l.to}
@@ -71,7 +71,8 @@ export function PortalLayout() {
               </Link>
             ))}
           </nav>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-2">
+            <Button asChild variant="ghost" size="icon" aria-label="Notifications"><Link to="/notifications"><Bell className="size-5"/></Link></Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -96,6 +97,7 @@ export function PortalLayout() {
                 <DropdownMenuItem asChild>
                   <Link to="/portal/bookings">My bookings</Link>
                 </DropdownMenuItem>
+                <DropdownMenuItem asChild><Link to="/account-settings">Account settings</Link></DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => void signOut()}>
                   <LogOut className="h-4 w-4" />

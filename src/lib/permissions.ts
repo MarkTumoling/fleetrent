@@ -23,7 +23,7 @@ export const ROLE_LABELS: Record<AppRole, string> = {
 export type StaffPath =
   | "/staff" | "/staff/reservations" | "/staff/rentals" | "/staff/fleet" | "/staff/maintenance"
   | "/staff/inspections" | "/staff/customers" | "/staff/payments" | "/staff/penalties"
-  | "/staff/reports" | "/staff/users" | "/staff/audit" | "/staff/settings" | "/staff/system-check";
+  | "/staff/invoices" | "/staff/reports" | "/staff/users" | "/staff/audit" | "/staff/settings" | "/staff/system-check";
 
 export interface NavItem { label: string; to: StaffPath; icon: LucideIcon; group: string }
 
@@ -36,6 +36,7 @@ export const STAFF_NAV: NavItem[] = [
   { label: "Maintenance", to: "/staff/maintenance", icon: Wrench, group: "Fleet" },
   { label: "Inspections", to: "/staff/inspections", icon: ClipboardCheck, group: "Fleet" },
   { label: "Payments", to: "/staff/payments", icon: Wallet, group: "Finance" },
+  { label: "Invoices", to: "/staff/invoices", icon: Wallet, group: "Finance" },
   { label: "Penalties", to: "/staff/penalties", icon: AlertTriangle, group: "Finance" },
   { label: "Reports", to: "/staff/reports", icon: BarChart3, group: "Finance" },
   { label: "Users & Roles", to: "/staff/users", icon: UserCog, group: "Administration" },
@@ -50,7 +51,7 @@ export const ROLE_NAV: Record<AppRole, StaffPath[]> = {
   rental_officer: ["/staff", "/staff/reservations", "/staff/rentals", "/staff/customers", "/staff/inspections"],
   fleet_manager: ["/staff", "/staff/fleet", "/staff/maintenance", "/staff/inspections", "/staff/reports"],
   mechanic: ["/staff", "/staff/maintenance", "/staff/inspections"],
-  finance_officer: ["/staff", "/staff/payments", "/staff/penalties", "/staff/reports", "/staff/customers"],
+  finance_officer: ["/staff", "/staff/invoices", "/staff/payments", "/staff/penalties", "/staff/reports", "/staff/customers"],
   administrator: STAFF_NAV.map((n) => n.to),
 };
 

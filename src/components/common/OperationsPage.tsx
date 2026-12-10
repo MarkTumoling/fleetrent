@@ -1,5 +1,9 @@
 import { Suspense, useState } from "react";
-import { useQuery, useSuspenseQuery, keepPreviousData } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { z } from "zod";
+import { operationSearchSchema } from "@/lib/schemas";
+import { HandoverDialog } from "./HandoverDialog";
+import { InvoiceDialog } from "./InvoiceDialog";
 import { Button } from "@/components/ui/button";
 import { accessQueryOptions } from "@/services/access-query";
 import { operationsQueryOptions } from "@/services/operations-query";
@@ -19,37 +23,34 @@ import { OperationActionDialog, type OperationAction } from "./OperationActionDi
 import { PublicationDialog } from "./PublicationDialog";
 import { LoadingSkeleton } from "./LoadingSkeleton";
 
-type SortKey = "reference" | "date" | "status" | "amount";
 export function OperationsPage({
   kind,
-  description,
+  description, search, onChange,
 }: {
   kind: OperationKind;
   description: string;
+  search: z.infer<typeof operationSearchSchema>;
+  onChange: (patch: Partial<z.infer<typeof operationSearchSchema>>) => void;
 }) {
   const config = OPERATION_CONFIG[kind];
   const { data: access } = useSuspenseQuery(accessQueryOptions);
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<string | undefined>();
-  const [page, setPage] = useState(1);
-  const [sort, setSort] = useState<SortState>({ key: "date", dir: "desc" });
+  const status = search.status;
+  const page = search.page;
+  const sort: SortState = { key: search.sort, dir: search.direction };
+  const setPage = (page: number) => onChange({ page });
+  const [invoiceId, setInvoiceId] = useState<string | null>(null);
+  const [handover, setHandover] = useState<{ row: OperationRow; mode: "pickup" | "return" } | null>(null);
   const [publicationId, setPublicationId] = useState<string | null>(null);
   const [maintenanceId, setMaintenanceId] = useState<string | null>(null);
   const [action, setAction] = useState<{ row: OperationRow; action: OperationAction } | null>(null);
-  const query = useQuery({
-    ...operationsQueryOptions(kind, {
-      search,
-      status: status ?? "",
-      page,
-      sort: sort.key as SortKey,
-      direction: sort.dir,
-    }),
-    placeholderData: keepPreviousData,
-  });
+  const query = useSuspenseQuery(operationsQueryOptions(kind, search));
   const has = (role: Parameters<typeof access.roles.includes>[0]) => access.roles.includes(role);
 
   function actions(row: OperationRow) {
     const buttons: { label: string; onClick: () => void }[] = [];
+    if (kind === "invoices") buttons.push({ label: "Open", onClick: () => setInvoiceId(row.id) });
+    if (kind === "reservations" && has("rental_officer") && row.status === "approved") buttons.push({ label: "Pickup", onClick: () => setHandover({ row, mode: "pickup" }) });
+    if (kind === "rentals" && has("rental_officer") && ["active", "overdue"].includes(row.status)) buttons.push({ label: "Return", onClick: () => setHandover({ row, mode: "return" }) });
     if (kind === "maintenance")
       buttons.push({ label: "Open", onClick: () => setMaintenanceId(row.id) });
     if (kind === "reservations" && has("rental_officer") && row.status === "pending")
@@ -154,8 +155,7 @@ export function OperationsPage({
         onPageChange={setPage}
         sort={sort}
         onSortChange={(s) => {
-          setSort(s);
-          setPage(1);
+          onChange({ sort: z.enum(["reference", "date", "status", "amount"]).parse(s.key), direction: s.dir, page: 1 });
         }}
         isLoading={query.isPending}
         error={query.error ?? undefined}
@@ -165,10 +165,9 @@ export function OperationsPage({
           <FilterBar
             search={
               <SearchInput
-                value={search}
+                value={search.search}
                 onChange={(v) => {
-                  setSearch(v);
-                  setPage(1);
+                  onChange({ search: v, page: 1 });
                 }}
                 placeholder={kind === "audit" ? "Search table" : "Search reference"}
               />
@@ -182,16 +181,16 @@ export function OperationsPage({
             ]}
             values={{ status }}
             onChange={(_, v) => {
-              setStatus(v);
-              setPage(1);
+              onChange({ status: v ?? "", page: 1 });
             }}
             onReset={() => {
-              setStatus(undefined);
-              setPage(1);
+              onChange({ search: "", status: "", page: 1 });
             }}
           />
         }
       />
+      {invoiceId && <InvoiceDialog id={invoiceId} onClose={() => setInvoiceId(null)} />}
+      {handover && <HandoverDialog id={handover.row.id} reference={handover.row.reference} mode={handover.mode} onClose={() => setHandover(null)} />}
       {publicationId && (
         <PublicationDialog id={publicationId} onClose={() => setPublicationId(null)} />
       )}
@@ -208,7 +207,7 @@ export function OperationsPage({
     </>
   );
 }
-export function OperationsRoute(props: { kind: OperationKind; description: string }) {
+export function OperationsRoute(props: { kind: OperationKind; description: string; search: z.infer<typeof operationSearchSchema>; onChange: (patch: Partial<z.infer<typeof operationSearchSchema>>) => void }) {
   return (
     <Suspense fallback={<LoadingSkeleton rows={6} />}>
       <OperationsPage {...props} />

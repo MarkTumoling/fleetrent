@@ -50,3 +50,6 @@ use the editor.
 - Customer URL filters use Zod-validated search and Query loaders; detail pages unnest from list routes. Why: filter history is preserved and list pages need not render child outlets.
 
 - Vehicle publication is managed only through the authorized publication RPC; safe vehicle fields synchronize, retirement withdraws, and changed photo paths/captions require reapproval. Why: new or changed media must not silently become public catalog content.
+
+- Workspace summaries and secondary dialog reads live in authenticated workspace services; counts use exact head reads and handovers/payments call existing RPCs. Why: empty production data must never become fake metrics or a privileged write fallback.
+- Operational list routes own Zod-validated URL search and prime Query caches; dialogs use a local error boundary. Why: filters survive navigation and secondary read failures do not trap users.

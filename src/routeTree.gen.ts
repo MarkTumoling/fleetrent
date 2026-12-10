@@ -15,7 +15,9 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAccountSettingsRouteImport } from './routes/_authenticated/account-settings'
 import { Route as AuthenticatedAccountStatusRouteImport } from './routes/_authenticated/account-status'
+import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
 import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as PublicIndexRouteImport } from './routes/_public.index'
@@ -32,6 +34,7 @@ import { Route as AuthenticatedStaffAuditRouteImport } from './routes/_authentic
 import { Route as AuthenticatedStaffCustomersRouteImport } from './routes/_authenticated/staff.customers'
 import { Route as AuthenticatedStaffFleetRouteImport } from './routes/_authenticated/staff.fleet'
 import { Route as AuthenticatedStaffInspectionsRouteImport } from './routes/_authenticated/staff.inspections'
+import { Route as AuthenticatedStaffInvoicesRouteImport } from './routes/_authenticated/staff.invoices'
 import { Route as AuthenticatedStaffMaintenanceRouteImport } from './routes/_authenticated/staff.maintenance'
 import { Route as AuthenticatedStaffPaymentsRouteImport } from './routes/_authenticated/staff.payments'
 import { Route as AuthenticatedStaffPenaltiesRouteImport } from './routes/_authenticated/staff.penalties'
@@ -73,10 +76,22 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAccountSettingsRoute =
+  AuthenticatedAccountSettingsRouteImport.update({
+    id: '/account-settings',
+    path: '/account-settings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAccountStatusRoute =
   AuthenticatedAccountStatusRouteImport.update({
     id: '/account-status',
     path: '/account-status',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedNotificationsRoute =
+  AuthenticatedNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
@@ -166,6 +181,12 @@ const AuthenticatedStaffInspectionsRoute =
     path: '/inspections',
     getParentRoute: () => AuthenticatedStaffRoute,
   } as any)
+const AuthenticatedStaffInvoicesRoute =
+  AuthenticatedStaffInvoicesRouteImport.update({
+    id: '/invoices',
+    path: '/invoices',
+    getParentRoute: () => AuthenticatedStaffRoute,
+  } as any)
 const AuthenticatedStaffMaintenanceRoute =
   AuthenticatedStaffMaintenanceRouteImport.update({
     id: '/maintenance',
@@ -243,7 +264,9 @@ export interface FileRoutesByFullPath {
   '/404': typeof R404Route
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/account-settings': typeof AuthenticatedAccountSettingsRoute
   '/account-status': typeof AuthenticatedAccountStatusRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
   '/portal': typeof AuthenticatedPortalRouteWithChildren
   '/staff': typeof AuthenticatedStaffRouteWithChildren
   '/contact': typeof PublicContactRoute
@@ -257,6 +280,7 @@ export interface FileRoutesByFullPath {
   '/staff/customers': typeof AuthenticatedStaffCustomersRoute
   '/staff/fleet': typeof AuthenticatedStaffFleetRoute
   '/staff/inspections': typeof AuthenticatedStaffInspectionsRoute
+  '/staff/invoices': typeof AuthenticatedStaffInvoicesRoute
   '/staff/maintenance': typeof AuthenticatedStaffMaintenanceRoute
   '/staff/payments': typeof AuthenticatedStaffPaymentsRoute
   '/staff/penalties': typeof AuthenticatedStaffPenaltiesRoute
@@ -278,7 +302,9 @@ export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/account-settings': typeof AuthenticatedAccountSettingsRoute
   '/account-status': typeof AuthenticatedAccountStatusRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
   '/contact': typeof PublicContactRoute
   '/login': typeof PublicLoginRoute
   '/vehicles': typeof PublicVehiclesRoute
@@ -290,6 +316,7 @@ export interface FileRoutesByTo {
   '/staff/customers': typeof AuthenticatedStaffCustomersRoute
   '/staff/fleet': typeof AuthenticatedStaffFleetRoute
   '/staff/inspections': typeof AuthenticatedStaffInspectionsRoute
+  '/staff/invoices': typeof AuthenticatedStaffInvoicesRoute
   '/staff/maintenance': typeof AuthenticatedStaffMaintenanceRoute
   '/staff/payments': typeof AuthenticatedStaffPaymentsRoute
   '/staff/penalties': typeof AuthenticatedStaffPenaltiesRoute
@@ -313,7 +340,9 @@ export interface FileRoutesById {
   '/_public': typeof PublicRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/account-settings': typeof AuthenticatedAccountSettingsRoute
   '/_authenticated/account-status': typeof AuthenticatedAccountStatusRoute
+  '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
   '/_authenticated/staff': typeof AuthenticatedStaffRouteWithChildren
   '/_public/contact': typeof PublicContactRoute
@@ -328,6 +357,7 @@ export interface FileRoutesById {
   '/_authenticated/staff/customers': typeof AuthenticatedStaffCustomersRoute
   '/_authenticated/staff/fleet': typeof AuthenticatedStaffFleetRoute
   '/_authenticated/staff/inspections': typeof AuthenticatedStaffInspectionsRoute
+  '/_authenticated/staff/invoices': typeof AuthenticatedStaffInvoicesRoute
   '/_authenticated/staff/maintenance': typeof AuthenticatedStaffMaintenanceRoute
   '/_authenticated/staff/payments': typeof AuthenticatedStaffPaymentsRoute
   '/_authenticated/staff/penalties': typeof AuthenticatedStaffPenaltiesRoute
@@ -351,7 +381,9 @@ export interface FileRouteTypes {
     | '/404'
     | '/auth'
     | '/reset-password'
+    | '/account-settings'
     | '/account-status'
+    | '/notifications'
     | '/portal'
     | '/staff'
     | '/contact'
@@ -365,6 +397,7 @@ export interface FileRouteTypes {
     | '/staff/customers'
     | '/staff/fleet'
     | '/staff/inspections'
+    | '/staff/invoices'
     | '/staff/maintenance'
     | '/staff/payments'
     | '/staff/penalties'
@@ -386,7 +419,9 @@ export interface FileRouteTypes {
     | '/404'
     | '/auth'
     | '/reset-password'
+    | '/account-settings'
     | '/account-status'
+    | '/notifications'
     | '/contact'
     | '/login'
     | '/vehicles'
@@ -398,6 +433,7 @@ export interface FileRouteTypes {
     | '/staff/customers'
     | '/staff/fleet'
     | '/staff/inspections'
+    | '/staff/invoices'
     | '/staff/maintenance'
     | '/staff/payments'
     | '/staff/penalties'
@@ -420,7 +456,9 @@ export interface FileRouteTypes {
     | '/_public'
     | '/auth'
     | '/reset-password'
+    | '/_authenticated/account-settings'
     | '/_authenticated/account-status'
+    | '/_authenticated/notifications'
     | '/_authenticated/portal'
     | '/_authenticated/staff'
     | '/_public/contact'
@@ -435,6 +473,7 @@ export interface FileRouteTypes {
     | '/_authenticated/staff/customers'
     | '/_authenticated/staff/fleet'
     | '/_authenticated/staff/inspections'
+    | '/_authenticated/staff/invoices'
     | '/_authenticated/staff/maintenance'
     | '/_authenticated/staff/payments'
     | '/_authenticated/staff/penalties'
@@ -504,11 +543,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account-settings': {
+      id: '/_authenticated/account-settings'
+      path: '/account-settings'
+      fullPath: '/account-settings'
+      preLoaderRoute: typeof AuthenticatedAccountSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/account-status': {
       id: '/_authenticated/account-status'
       path: '/account-status'
       fullPath: '/account-status'
       preLoaderRoute: typeof AuthenticatedAccountStatusRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/notifications': {
+      id: '/_authenticated/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AuthenticatedNotificationsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/portal': {
@@ -621,6 +674,13 @@ declare module '@tanstack/react-router' {
       path: '/inspections'
       fullPath: '/staff/inspections'
       preLoaderRoute: typeof AuthenticatedStaffInspectionsRouteImport
+      parentRoute: typeof AuthenticatedStaffRoute
+    }
+    '/_authenticated/staff/invoices': {
+      id: '/_authenticated/staff/invoices'
+      path: '/invoices'
+      fullPath: '/staff/invoices'
+      preLoaderRoute: typeof AuthenticatedStaffInvoicesRouteImport
       parentRoute: typeof AuthenticatedStaffRoute
     }
     '/_authenticated/staff/maintenance': {
@@ -740,6 +800,7 @@ interface AuthenticatedStaffRouteChildren {
   AuthenticatedStaffCustomersRoute: typeof AuthenticatedStaffCustomersRoute
   AuthenticatedStaffFleetRoute: typeof AuthenticatedStaffFleetRoute
   AuthenticatedStaffInspectionsRoute: typeof AuthenticatedStaffInspectionsRoute
+  AuthenticatedStaffInvoicesRoute: typeof AuthenticatedStaffInvoicesRoute
   AuthenticatedStaffMaintenanceRoute: typeof AuthenticatedStaffMaintenanceRoute
   AuthenticatedStaffPaymentsRoute: typeof AuthenticatedStaffPaymentsRoute
   AuthenticatedStaffPenaltiesRoute: typeof AuthenticatedStaffPenaltiesRoute
@@ -757,6 +818,7 @@ const AuthenticatedStaffRouteChildren: AuthenticatedStaffRouteChildren = {
   AuthenticatedStaffCustomersRoute: AuthenticatedStaffCustomersRoute,
   AuthenticatedStaffFleetRoute: AuthenticatedStaffFleetRoute,
   AuthenticatedStaffInspectionsRoute: AuthenticatedStaffInspectionsRoute,
+  AuthenticatedStaffInvoicesRoute: AuthenticatedStaffInvoicesRoute,
   AuthenticatedStaffMaintenanceRoute: AuthenticatedStaffMaintenanceRoute,
   AuthenticatedStaffPaymentsRoute: AuthenticatedStaffPaymentsRoute,
   AuthenticatedStaffPenaltiesRoute: AuthenticatedStaffPenaltiesRoute,
@@ -773,13 +835,17 @@ const AuthenticatedStaffRouteWithChildren =
   AuthenticatedStaffRoute._addFileChildren(AuthenticatedStaffRouteChildren)
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountSettingsRoute: typeof AuthenticatedAccountSettingsRoute
   AuthenticatedAccountStatusRoute: typeof AuthenticatedAccountStatusRoute
+  AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedPortalRoute: typeof AuthenticatedPortalRouteWithChildren
   AuthenticatedStaffRoute: typeof AuthenticatedStaffRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountSettingsRoute: AuthenticatedAccountSettingsRoute,
   AuthenticatedAccountStatusRoute: AuthenticatedAccountStatusRoute,
+  AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedPortalRoute: AuthenticatedPortalRouteWithChildren,
   AuthenticatedStaffRoute: AuthenticatedStaffRouteWithChildren,
 }

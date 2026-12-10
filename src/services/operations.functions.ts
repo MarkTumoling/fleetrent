@@ -54,6 +54,15 @@ export const getOperations = createServerFn({ method: "GET" })
         rows = (result.data ?? []).map(r => ({ id: r.id, reference: r.rental_code, title: r.vehicles ? `${r.vehicles.plate_number} · ${r.vehicles.brand} ${r.vehicles.model}` : "Vehicle", status: r.status, date: r.expected_return_at, amount: null })); total = result.count ?? 0;
         break;
       }
+      case "invoices": {
+        const order = { reference: "invoice_number", date: "issued_at", status: "status", amount: "balance_due" }[data.sort];
+        let query = context.supabase.from("invoices").select("id,invoice_number,status,issued_at,balance_due,total_amount", { count: "exact" }).ilike("invoice_number", pattern);
+        if (data.status) query = query.eq("status", data.status);
+        const result = await query.order(order, { ascending }).order("id").range(from, to);
+        if (result.error) throw new Error("Invoices could not be loaded.");
+        rows = (result.data ?? []).map(r => ({ id: r.id, reference: r.invoice_number, title: `Total PHP ${r.total_amount}`, status: r.status, date: r.issued_at, amount: r.balance_due })); total = result.count ?? 0;
+        break;
+      }
       case "payments": {
         const order = { reference: "payment_code", date: "paid_at", status: "status", amount: "amount" }[data.sort];
         let query = context.supabase.from("payments").select("id,payment_code,status,paid_at,amount,method,invoices(invoice_number)", { count: "exact" }).ilike("payment_code", pattern);

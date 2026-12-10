@@ -43,6 +43,7 @@ async function publishedCatalog(data: CatalogSearch) {
   if (data.transmission) q = q.eq("transmission", data.transmission);
   if (data.fuel) q = q.eq("fuel_type", data.fuel);
   if (data.seats) q = q.gte("seating_capacity", data.seats);
+  if (data.minPrice) q = q.gte("daily_rate", data.minPrice);
   if (data.maxPrice) q = q.lte("daily_rate", data.maxPrice);
   q = data.sort.startsWith("price")
     ? q.order("daily_rate", { ascending: data.sort === "price_asc" })

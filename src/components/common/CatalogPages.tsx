@@ -378,8 +378,12 @@ export function CatalogPage({
               min="0"
               max="50"
               value={search.seats || ""}
-              onChange={(e) => onChange({ seats: Number(e.target.value), page: 1 })}
+              onChange={(e) => onChange({ seats: Math.max(0, Math.min(50, Math.floor(Number(e.target.value) || 0))), page: 1 })}
             />
+          </div>
+          <div>
+            <label htmlFor="min-price" className="mb-2 block text-xs font-medium text-muted-foreground">Minimum daily price (PHP)</label>
+            <Input id="min-price" type="number" min="0" max="99999999" value={search.minPrice || ""} onChange={e => onChange({ minPrice: Math.max(0, Math.min(99999999, Number(e.target.value) || 0)), page: 1 })} />
           </div>
           <div>
             <label
@@ -393,7 +397,7 @@ export function CatalogPage({
               type="number"
               min="0"
               value={search.maxPrice || ""}
-              onChange={(e) => onChange({ maxPrice: Number(e.target.value), page: 1 })}
+              onChange={(e) => onChange({ maxPrice: Math.max(0, Math.min(99999999, Number(e.target.value) || 0)), page: 1 })}
             />
           </div>
           <Button
