@@ -14,8 +14,8 @@ import { emailSchema } from "@/lib/schemas";
 import { useSession } from "./SessionContext";
 import { useSignOut } from "./useSignOut";
 
-export function AuthForm({ redirect }: { redirect?: string | undefined }) {
-  const [mode, setMode] = useState<"signin" | "signup" | "forgot">("signin");
+export function AuthForm({ redirect, initialMode }: { redirect?: string | undefined; initialMode?: "signin" | "signup" | "forgot" }) {
+  const [mode, setMode] = useState<"signin" | "signup" | "forgot">(initialMode ?? "signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");

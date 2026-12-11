@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { zodValidator } from "@tanstack/zod-adapter";
+import { zodValidator } from "@/lib/zod-validator";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { notificationsOptions } from "@/services/workspace-query";
 import { notificationSearchSchema } from "@/services/workspace.functions";

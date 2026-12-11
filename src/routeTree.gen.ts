@@ -21,8 +21,10 @@ import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authen
 import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as PublicIndexRouteImport } from './routes/_public.index'
+import { Route as PublicAboutRouteImport } from './routes/_public.about'
 import { Route as PublicContactRouteImport } from './routes/_public.contact'
 import { Route as PublicLoginRouteImport } from './routes/_public.login'
+import { Route as PublicRegisterRouteImport } from './routes/_public.register'
 import { Route as PublicVehiclesRouteImport } from './routes/_public.vehicles'
 import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
 import { Route as AuthenticatedPortalBookingsRouteImport } from './routes/_authenticated/portal.bookings'
@@ -109,6 +111,11 @@ const PublicIndexRoute = PublicIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PublicRoute,
 } as any)
+const PublicAboutRoute = PublicAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => PublicRoute,
+} as any)
 const PublicContactRoute = PublicContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -117,6 +124,11 @@ const PublicContactRoute = PublicContactRouteImport.update({
 const PublicLoginRoute = PublicLoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicRegisterRoute = PublicRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => PublicRoute,
 } as any)
 const PublicVehiclesRoute = PublicVehiclesRouteImport.update({
@@ -269,8 +281,10 @@ export interface FileRoutesByFullPath {
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/portal': typeof AuthenticatedPortalRouteWithChildren
   '/staff': typeof AuthenticatedStaffRouteWithChildren
+  '/about': typeof PublicAboutRoute
   '/contact': typeof PublicContactRoute
   '/login': typeof PublicLoginRoute
+  '/register': typeof PublicRegisterRoute
   '/vehicles': typeof PublicVehiclesRoute
   '/portal/bookings': typeof AuthenticatedPortalBookingsRoute
   '/portal/payments': typeof AuthenticatedPortalPaymentsRoute
@@ -305,8 +319,10 @@ export interface FileRoutesByTo {
   '/account-settings': typeof AuthenticatedAccountSettingsRoute
   '/account-status': typeof AuthenticatedAccountStatusRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
+  '/about': typeof PublicAboutRoute
   '/contact': typeof PublicContactRoute
   '/login': typeof PublicLoginRoute
+  '/register': typeof PublicRegisterRoute
   '/vehicles': typeof PublicVehiclesRoute
   '/portal/bookings': typeof AuthenticatedPortalBookingsRoute
   '/portal/payments': typeof AuthenticatedPortalPaymentsRoute
@@ -345,8 +361,10 @@ export interface FileRoutesById {
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
   '/_authenticated/staff': typeof AuthenticatedStaffRouteWithChildren
+  '/_public/about': typeof PublicAboutRoute
   '/_public/contact': typeof PublicContactRoute
   '/_public/login': typeof PublicLoginRoute
+  '/_public/register': typeof PublicRegisterRoute
   '/_public/vehicles': typeof PublicVehiclesRoute
   '/_public/': typeof PublicIndexRoute
   '/_authenticated/portal/bookings': typeof AuthenticatedPortalBookingsRoute
@@ -386,8 +404,10 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/portal'
     | '/staff'
+    | '/about'
     | '/contact'
     | '/login'
+    | '/register'
     | '/vehicles'
     | '/portal/bookings'
     | '/portal/payments'
@@ -422,8 +442,10 @@ export interface FileRouteTypes {
     | '/account-settings'
     | '/account-status'
     | '/notifications'
+    | '/about'
     | '/contact'
     | '/login'
+    | '/register'
     | '/vehicles'
     | '/portal/bookings'
     | '/portal/payments'
@@ -461,8 +483,10 @@ export interface FileRouteTypes {
     | '/_authenticated/notifications'
     | '/_authenticated/portal'
     | '/_authenticated/staff'
+    | '/_public/about'
     | '/_public/contact'
     | '/_public/login'
+    | '/_public/register'
     | '/_public/vehicles'
     | '/_public/'
     | '/_authenticated/portal/bookings'
@@ -585,6 +609,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicIndexRouteImport
       parentRoute: typeof PublicRoute
     }
+    '/_public/about': {
+      id: '/_public/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof PublicAboutRouteImport
+      parentRoute: typeof PublicRoute
+    }
     '/_public/contact': {
       id: '/_public/contact'
       path: '/contact'
@@ -597,6 +628,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof PublicLoginRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/register': {
+      id: '/_public/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof PublicRegisterRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/vehicles': {
@@ -854,16 +892,20 @@ const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface PublicRouteChildren {
+  PublicAboutRoute: typeof PublicAboutRoute
   PublicContactRoute: typeof PublicContactRoute
   PublicLoginRoute: typeof PublicLoginRoute
+  PublicRegisterRoute: typeof PublicRegisterRoute
   PublicVehiclesRoute: typeof PublicVehiclesRoute
   PublicIndexRoute: typeof PublicIndexRoute
   PublicVehiclesVehicleIdRoute: typeof PublicVehiclesVehicleIdRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
+  PublicAboutRoute: PublicAboutRoute,
   PublicContactRoute: PublicContactRoute,
   PublicLoginRoute: PublicLoginRoute,
+  PublicRegisterRoute: PublicRegisterRoute,
   PublicVehiclesRoute: PublicVehiclesRoute,
   PublicIndexRoute: PublicIndexRoute,
   PublicVehiclesVehicleIdRoute: PublicVehiclesVehicleIdRoute,

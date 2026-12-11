@@ -295,6 +295,45 @@ export function Homepage() {
           ))}
         </div>
       </section>
+      <section className="border-b bg-card">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+          <p className="text-center text-xs font-semibold uppercase tracking-widest text-primary">
+            WHY CUSTOMERS RENT WITH US
+          </p>
+          <h2 className="mt-3 text-center text-3xl font-semibold text-navy">
+            Trusted by drivers across Laguna.
+          </h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                quote: "Reservation was approved the same day and the car was spotless. Pickup took less than ten minutes at the desk.",
+                name: "Miguel S.",
+                detail: "Weekend trip to Tagaytay",
+              },
+              {
+                quote: "The team walked me through verification once, and every rental since has been quick and hassle-free.",
+                name: "Andrea R.",
+                detail: "Monthly business rentals",
+              },
+              {
+                quote: "Clear pricing and a well-maintained van for the whole family. The return inspection was fair and fast.",
+                name: "Jerome D.",
+                detail: "Family out-of-town trip",
+              },
+            ].map((t) => (
+              <figure key={t.name} className="flex flex-col rounded-xl border bg-background p-6">
+                <blockquote className="flex-1 text-sm leading-6 text-foreground">
+                  “{t.quote}”
+                </blockquote>
+                <figcaption className="mt-5 border-t pt-4">
+                  <p className="text-sm font-semibold text-navy">{t.name}</p>
+                  <p className="text-xs text-muted-foreground">{t.detail}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="bg-navy text-navy-foreground">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-5 py-12 sm:px-8">
           <div>

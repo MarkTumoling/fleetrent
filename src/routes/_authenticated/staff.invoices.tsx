@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { zodValidator } from "@tanstack/zod-adapter";
+import { zodValidator } from "@/lib/zod-validator";
 import { operationSearchSchema } from "@/lib/schemas";
 import { pageMeta } from "@/lib/customer-schemas";
 import { operationsQueryOptions } from "@/services/operations-query";

@@ -12,6 +12,7 @@ import { PUBLIC_CONTACT } from "@/lib/public-contact";
 const LINKS = [
   { to: "/", label: "Home" },
   { to: "/vehicles", label: "Vehicles" },
+  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
 const linkCls = "text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
@@ -45,6 +46,11 @@ export function PublicLayout() {
                 {user ? "My account" : "Sign in"}
               </Link>
             </Button>
+            {!user && (
+              <Button asChild variant="outline" size="sm">
+                <Link to="/register">Register</Link>
+              </Button>
+            )}
             {user && (
               <Button variant="ghost" size="sm" onClick={() => void signOut()}>
                 Sign out
@@ -77,6 +83,11 @@ export function PublicLayout() {
                 >
                   {user ? "My account" : "Sign in"}
                 </Link>
+                {!user && (
+                  <Link to="/register" onClick={() => setOpen(false)} className={linkCls}>
+                    Register
+                  </Link>
+                )}
                 {user && (
                   <Button variant="outline" onClick={() => void signOut()}>
                     Sign out
@@ -104,6 +115,7 @@ export function PublicLayout() {
             <p className="font-medium">Explore</p>
             <div className="mt-2 flex flex-col gap-1 opacity-70">
               <Link to="/vehicles">Vehicles</Link>
+              <Link to="/about">About</Link>
               <Link to="/contact">Contact</Link>
               <a href={`mailto:${PUBLIC_CONTACT.email}`} className="break-all">
                 {PUBLIC_CONTACT.email}
@@ -117,6 +129,7 @@ export function PublicLayout() {
               <Link to={user ? "/account-status" : "/login"}>
                 {user ? "My account" : "Sign in"}
               </Link>
+              {!user && <Link to="/register">Register</Link>}
               <Link to="/portal">My bookings</Link>
             </div>
           </div>

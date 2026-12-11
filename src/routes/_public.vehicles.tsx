@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { zodValidator } from "@tanstack/zod-adapter";
+import { zodValidator } from "@/lib/zod-validator";
 import { CatalogPage, CustomerPageError } from "@/components/common/CatalogPages";
 import { catalogOptions } from "@/services/customer-query";
 import { catalogSchema, pageMeta } from "@/lib/customer-schemas";
