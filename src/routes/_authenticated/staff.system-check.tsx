@@ -5,14 +5,16 @@ import { systemQueryOptions } from "@/services/system-query";
 import { PageHeader } from "@/components/common/PageHeader";
 import { KpiCard } from "@/components/common/KpiCard";
 import { Button } from "@/components/ui/button";
-import { ErrorState } from "@/components/common/ErrorState";
+import { CustomerPageError } from "@/components/common/CatalogPages";
+import { NotFoundContent } from "@/components/common/NotFound";
 import { LoadingSkeleton } from "@/components/common/LoadingSkeleton";
 import { formatDateTime } from "@/lib/format";
 export const Route = createFileRoute("/_authenticated/staff/system-check")({
   loader: ({ context }) => context.queryClient.ensureQueryData(systemQueryOptions),
   head: () => ({ meta: [{ title: "System Check · FleetRent" }, { name: "description", content: "Administrator-only FleetRent connection and database checks." }, { property: "og:title", content: "System Check · FleetRent" }, { property: "og:description", content: "Administrator-only FleetRent connection and database checks." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   pendingComponent: () => <LoadingSkeleton variant="cards" rows={4} />,
-  errorComponent: ({ reset }) => <ErrorState message="The connected backend could not be checked." onRetry={reset} />,
+  errorComponent: CustomerPageError,
+  notFoundComponent: NotFoundContent,
   component: SystemCheck,
 });
 function SystemCheck() {

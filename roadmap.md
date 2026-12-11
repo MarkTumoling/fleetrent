@@ -1,15 +1,16 @@
 # Roadmap
 ## Final development phase
-- [ ] Audit all routes, shared UI, services, live authorization and notification capabilities
-- [ ] Replace staff placeholder dashboard with role-scoped real summaries
-- [ ] Connect existing pickup/return and finance RPCs to validated, confirmed forms
-- [ ] Finish safe customer account settings, staff invoices and notifications
-- [ ] Improve catalog filters and operational URL-backed loading/navigation
-- [ ] Verify tests, signed-out desktop/tablet/mobile flows and build diagnostics
-- [ ] Write comprehensive completion report with security classification and deployment limitations
-- [ ] Inventory/profile/user/settings writes without approved RPCs: blocked pending explicit database design approval
+- [x] Audit routes, shared UI, services, live authorization and notification capabilities
+- [x] Replace staff placeholder dashboard with role-scoped real summaries
+- [x] Connect existing pickup/return and finance RPCs to validated, confirmed forms
+- [x] Finish safe customer account settings, staff invoices and notification reads
+- [x] Improve catalog price filters and operational URL-backed loading/navigation
+- [x] Verify 74 tests, signed-out desktop/tablet/mobile flows and build diagnostics
+- [x] Write comprehensive completion report with individual advisory classification and deployment limitations
+- [x] Keep marktumoling@gmail.com as public contact; explain Gmail cannot replace an owned app-email sender domain
+- [ ] Inventory/photos/profile/user/settings/maintenance writes and agreement preparation without approved RPCs: blocked pending explicit database design approval
 - [ ] Signed-in/populated lifecycle, publication and storage verification: no existing accounts or records; no test data authorized
-- [ ] App email delivery: no configured sender domain
+- [ ] App email sending and automatic event notifications: no owned sender domain or approved notification-generation RPC
 ## Approved customer publication-boundary correction
 - [x] Recheck live signatures, owners, grants and publication policy; apply guarded transaction
 - [x] Switch customer browsing/quotes/reservations/history to safe database paths
