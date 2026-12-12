@@ -1,4 +1,13 @@
 # Roadmap
+## Remaining-system implementation
+- [ ] Add constrained save RPCs for agreements, inventory/photos, customer profiles, administration and maintenance
+- [ ] Connect all new saves to existing validated forms and authorized pages
+- [ ] Correct signed-in password change without changing password recovery
+- [ ] Add owner notification actions and event notifications without claiming email delivery
+- [ ] Test safe fixtures, live read-only checks, all route metadata and responsive gates
+- [ ] Update completion documentation and classify current live advisories
+- [ ] Actual signed-in lifecycle/concurrency/storage testing: blocked without isolated backend or authorized real accounts
+- [ ] Automated payment email delivery: blocked without owned sender domain/provider configuration
 ## Final development phase
 - [x] Audit routes, shared UI, services, live authorization and notification capabilities
 - [x] Replace staff placeholder dashboard with role-scoped real summaries
