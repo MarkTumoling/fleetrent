@@ -2250,6 +2250,13 @@ export type Database = {
         Returns: number
       }
       fn_check_login_allowed: { Args: { p_email: string }; Returns: boolean }
+      get_assignable_mechanics: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          full_name: string
+          id: string
+        }[]
+      }
       get_my_booking_vehicles: {
         Args: { p_ids: string[] }
         Returns: {
