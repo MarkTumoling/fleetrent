@@ -2202,6 +2202,7 @@ export type Database = {
         Args: { p_cost: number; p_id: string; p_notes: string }
         Returns: undefined
       }
+      complete_returned_rental: { Args: { p_id: string }; Returns: undefined }
       confirm_pickup: {
         Args: {
           p_checklist: Json
@@ -2330,6 +2331,10 @@ export type Database = {
         Args: { p_id: string; p_reason: string }
         Returns: undefined
       }
+      remove_vehicle_photo: {
+        Args: { p_photo: string; p_vehicle: string }
+        Returns: undefined
+      }
       review_customer: {
         Args: {
           p_account: string
@@ -2368,6 +2373,10 @@ export type Database = {
       }
       save_own_profile: {
         Args: { p_name: string; p_phone: string }
+        Returns: undefined
+      }
+      save_system_terms: {
+        Args: { p_reason: string; p_terms: string }
         Returns: undefined
       }
       save_vehicle: { Args: { p_details: Json; p_id: string }; Returns: string }
