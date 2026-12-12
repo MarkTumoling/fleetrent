@@ -2151,6 +2151,15 @@ export type Database = {
       }
     }
     Functions: {
+      admin_update_account: {
+        Args: {
+          p_id: string
+          p_reason: string
+          p_roles: string[]
+          p_status: string
+        }
+        Returns: undefined
+      }
       apply_invoice_discount: {
         Args: { p_amount: number; p_invoice: string; p_reason: string }
         Returns: undefined
@@ -2276,11 +2285,16 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      mark_notification_read: { Args: { p_id: string }; Returns: undefined }
       mark_overdue_rentals: {
         Args: Record<PropertyKey, never>
         Returns: number
       }
       my_customer_id: { Args: Record<PropertyKey, never>; Returns: string }
+      prepare_rental_agreement: {
+        Args: { p_deposit: number; p_reservation: string }
+        Returns: string
+      }
       quote_customer_reservation: {
         Args: { p_pickup: string; p_return: string; p_vehicle: string }
         Returns: {
@@ -2307,6 +2321,60 @@ export type Database = {
       }
       reject_reservation: {
         Args: { p_id: string; p_reason: string }
+        Returns: undefined
+      }
+      review_customer: {
+        Args: {
+          p_account: string
+          p_id: string
+          p_reason: string
+          p_verification: string
+        }
+        Returns: undefined
+      }
+      save_customer_profile: { Args: { p_details: Json }; Returns: string }
+      save_maintenance_schedule: {
+        Args: {
+          p_active: boolean
+          p_days: number
+          p_due: string
+          p_id: string
+          p_km: number
+          p_task: string
+          p_vehicle: string
+        }
+        Returns: string
+      }
+      save_maintenance_work: {
+        Args: {
+          p_date: string
+          p_description: string
+          p_id: string
+          p_mechanic: string
+          p_notes: string
+          p_status: string
+          p_title: string
+          p_type: string
+          p_vehicle: string
+        }
+        Returns: string
+      }
+      save_own_profile: {
+        Args: { p_name: string; p_phone: string }
+        Returns: undefined
+      }
+      save_vehicle: { Args: { p_details: Json; p_id: string }; Returns: string }
+      save_vehicle_photo: {
+        Args: {
+          p_caption: string
+          p_path: string
+          p_primary: boolean
+          p_vehicle: string
+        }
+        Returns: string
+      }
+      select_vehicle_photo: {
+        Args: { p_photo: string; p_vehicle: string }
         Returns: undefined
       }
       set_vehicle_availability: {
