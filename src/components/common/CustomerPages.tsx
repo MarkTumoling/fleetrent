@@ -1,3 +1,4 @@
+import { ManagedFormDialog } from "./ManagedFormDialog";
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -388,6 +389,7 @@ export function CustomerReservation({ id }: { id: string }) {
   );
 }
 export function CustomerProfile() {
+  const [edit,setEdit] = useState<"profile"|"customer"|null>(null);
   const { data } = useSuspenseQuery(profileOptions);
   const c = data.customer;
   return (
@@ -395,6 +397,7 @@ export function CustomerProfile() {
       <PageHeader
         title="Customer profile"
         description="Your personal details and verification status."
+        actions={<><Button variant="outline" onClick={()=>setEdit("profile")}>Edit personal profile</Button>{c?.verification_status!=="verified"&&<Button onClick={()=>setEdit("customer")}>{c?"Edit customer details":"Complete customer details"}</Button>}</>}
       />
       <section className="border-y py-7">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -422,17 +425,18 @@ export function CustomerProfile() {
       {!c && (
         <EmptyState
           title="Customer details have not been added"
-          description="Contact the rental desk to complete your customer record and verification before making a reservation."
+          description="Complete your customer details, then ask the rental desk to verify your identity before reserving."
         />
       )}
       <p className="mt-6 text-sm text-muted-foreground">
-        Contact the rental desk to update your personal details or verification documents.
+        Verified identity records remain locked; contact the rental desk for identity changes.
       </p>
       <Button asChild variant="outline" className="mt-4">
         <Link to="/contact">
           Contact FleetRent <ArrowRight />
         </Link>
       </Button>
+      {edit&&<ManagedFormDialog action={edit} initial={edit==="profile"?{full_name:data.profile.full_name,phone:data.profile.phone??""}:c?{first_name:c.first_name,last_name:c.last_name,birth_date:c.birth_date,address:c.address,contact_phone:c.contact_phone,contact_email:c.contact_email??"",id_type:c.id_type,id_number:c.id_number,license_number:c.license_number,license_expiry:c.license_expiry,license_image_path:c.license_image_path??""}:{}} onClose={()=>setEdit(null)}/>}
     </>
   );
 }

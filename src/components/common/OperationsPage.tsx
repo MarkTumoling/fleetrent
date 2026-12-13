@@ -1,3 +1,8 @@
+import { ManagedFormDialog } from "./ManagedFormDialog";
+import { VehiclePhotosDialog } from "./VehiclePhotosDialog";
+import { AgreementDialog } from "./AgreementDialog";
+import { ScheduleDialog } from "./ScheduleDialog";
+import type { ManagedAction } from "@/lib/managed-forms";
 import { Suspense, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { z } from "zod";
@@ -38,6 +43,10 @@ export function OperationsPage({
   const page = search.page;
   const sort: SortState = { key: search.sort, dir: search.direction };
   const setPage = (page: number) => onChange({ page });
+  const [managed, setManaged] = useState<{action:ManagedAction;id:string|null}|null>(null);
+  const [photos, setPhotos] = useState<string|null>(null);
+  const [agreement, setAgreement] = useState<string|null>(null);
+  const [schedules, setSchedules] = useState(false);
   const [invoiceId, setInvoiceId] = useState<string | null>(null);
   const [handover, setHandover] = useState<{ row: OperationRow; mode: "pickup" | "return" } | null>(null);
   const [publicationId, setPublicationId] = useState<string | null>(null);
@@ -48,6 +57,10 @@ export function OperationsPage({
 
   function actions(row: OperationRow) {
     const buttons: { label: string; onClick: () => void }[] = [];
+    if (kind === "fleet" && has("fleet_manager") && row.status !== "retired") buttons.push({label:"Edit",onClick:()=>setManaged({action:"vehicle",id:row.id})},{label:"Photos",onClick:()=>setPhotos(row.id)});
+    if (kind === "reservations" && has("rental_officer") && row.status === "approved") buttons.push({label:"Agreement",onClick:()=>setAgreement(row.id)});
+    if (kind === "rentals" && has("rental_officer") && row.status === "returned") buttons.push({label:"Complete",onClick:()=>setManaged({action:"complete",id:row.id})});
+    if (kind === "maintenance" && (has("fleet_manager") || has("mechanic")) && !["completed","cancelled"].includes(row.status)) buttons.push({label:"Update",onClick:()=>setManaged({action:"maintenance",id:row.id})});
     if (kind === "invoices") buttons.push({ label: "Open", onClick: () => setInvoiceId(row.id) });
     if (kind === "reservations" && has("rental_officer") && row.status === "approved") buttons.push({ label: "Pickup", onClick: () => setHandover({ row, mode: "pickup" }) });
     if (kind === "rentals" && has("rental_officer") && ["active", "overdue"].includes(row.status)) buttons.push({ label: "Return", onClick: () => setHandover({ row, mode: "return" }) });
@@ -144,7 +157,11 @@ export function OperationsPage({
   ];
   return (
     <>
-      <PageHeader title={config.title} description={description} />
+      <PageHeader title={config.title} description={description} actions={<>
+        {kind === "fleet" && has("fleet_manager") && <Button onClick={()=>setManaged({action:"vehicle",id:null})}>Add vehicle</Button>}
+        {kind === "maintenance" && (has("fleet_manager")||has("mechanic")) && <Button onClick={()=>setManaged({action:"maintenance",id:null})}>Request maintenance</Button>}
+        {kind === "maintenance" && has("fleet_manager") && <Button variant="outline" onClick={()=>setSchedules(true)}>Schedules</Button>}
+      </>} />
       <DataTable
         columns={columns}
         rows={query.data?.rows ?? []}
@@ -189,6 +206,10 @@ export function OperationsPage({
           />
         }
       />
+      {managed && <ManagedFormDialog action={managed.action} id={managed.id} onClose={()=>setManaged(null)}/> }
+      {photos && <VehiclePhotosDialog id={photos} onClose={()=>setPhotos(null)}/> }
+      {agreement && <AgreementDialog id={agreement} onClose={()=>setAgreement(null)}/> }
+      {schedules && <ScheduleDialog onClose={()=>setSchedules(false)}/> }
       {invoiceId && <InvoiceDialog id={invoiceId} onClose={() => setInvoiceId(null)} />}
       {handover && <HandoverDialog id={handover.row.id} reference={handover.row.reference} mode={handover.mode} onClose={() => setHandover(null)} />}
       {publicationId && (

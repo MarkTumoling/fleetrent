@@ -1,3 +1,4 @@
+import { ManagedFormDialog } from "./ManagedFormDialog";
 import { useState, type ReactNode } from "react";
 import { getRouteApi, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useQuery, useSuspenseQuery, useQueryErrorResetBoundary } from "@tanstack/react-query";
@@ -43,11 +44,11 @@ export function CustomersPage() {
     { key: "license", header: "License", cell: c => c.licenseLast4 },
     { key: "open", header: "", cell: c => <Button variant="outline" size="sm" onClick={() => select(c)}><Eye />View</Button> },
   ];
-  return <><PageHeader title="Customers" /><AccessNote>{data.limited ? "Masked customer access. Verification and account changes are restricted to Rental Officers." : "Verification and account changes are unavailable until approved secure actions are added."}</AccessNote>
+  return <><PageHeader title="Customers" /><AccessNote>{data.limited ? "Masked customer access. Verification and account changes are restricted to Rental Officers." : "Review customer verification and account status using your Rental Officer authority."}</AccessNote>
     <DataTable columns={cols} rows={data.rows} rowKey={r => r.id} total={data.total} page={s.page ?? 1} pageSize={STAFF_PAGE_SIZE} onPageChange={page => change({ page })}
       sort={{ key: customerInput(s).sort, dir: s.direction ?? "desc" }} onSortChange={sort => change({ sort: sort.key, direction: sort.dir, page: 1 })} isLoading={isFetching}
       emptyTitle="No customers found" toolbar={<Controls search={s} change={change} statuses={data.limited ? [] : CUSTOMER_VERIFICATION} placeholder={data.limited ? "Search customer name" : "Search name or customer code"} />} />
-    {selected && <Dialog open onOpenChange={o => { if (!o) select(null); }}><DialogContent><DialogHeader><DialogTitle>{selected.name}</DialogTitle><DialogDescription>{selected.code}</DialogDescription></DialogHeader><dl className="grid grid-cols-2 gap-3 text-sm"><dt>Verification</dt><dd>{selected.verification}</dd><dt>Identification</dt><dd>{selected.idLast4}</dd><dt>License</dt><dd>{selected.licenseLast4}</dd>{selected.licenseExpiry && <><dt>License expiry</dt><dd>{selected.licenseExpiry}</dd></>}{selected.account && <><dt>Account</dt><dd>{selected.account}</dd></>}</dl></DialogContent></Dialog>}
+    {selected && <Dialog open onOpenChange={o => { if (!o) select(null); }}><DialogContent><DialogHeader><DialogTitle>{selected.name}</DialogTitle><DialogDescription>{selected.code}</DialogDescription></DialogHeader><dl className="grid grid-cols-2 gap-3 text-sm"><dt>Verification</dt><dd>{selected.verification}</dd><dt>Identification</dt><dd>{selected.idLast4}</dd><dt>License</dt><dd>{selected.licenseLast4}</dd>{selected.licenseExpiry && <><dt>License expiry</dt><dd>{selected.licenseExpiry}</dd></>}{selected.account && <><dt>Account</dt><dd>{selected.account}</dd></>}</dl>{data.canManage && <ManagedCustomerReview row={selected}/>}</DialogContent></Dialog>}
   </>;
 }
 function InspectionDetails({ row, close }: { row: InspectionRow; close: () => void }) {
@@ -81,23 +82,27 @@ export function UsersPage() {
   const route = getRouteApi("/_authenticated/staff/users"); const s = route.useSearch(); const navigate = route.useNavigate();
   const change = (patch: StaffSearch) => { void navigate({ search: prev => ({ ...prev, ...patch }) }); };
   const { data, isFetching } = useSuspenseQuery(usersQueryOptions(userInput(s)));
+  const [edit, setEdit] = useState<UserRow|null>(null);
   const cols: Column<UserRow>[] = [
     { key: "name", header: "Name", sortable: true, cell: u => <span className="font-medium">{u.name}</span> },
     { key: "email", header: "Email", sortable: true, cell: u => <span className="break-all">{u.email}</span> },
     { key: "status", header: "Status", sortable: true, cell: u => <span className="capitalize">{u.status}</span> },
     { key: "roles", header: "Assigned roles", cell: u => u.roles.map(r => { const role = ROLES.find(v => v === r); return role ? ROLE_LABELS[role] : r; }).join(", ") || "No roles assigned" },
     { key: "created", header: "Joined", sortable: true, cell: u => formatDateTime(u.created) },
+    { key: "manage", header: "", cell: u => u.id !== data.me ? <Button variant="outline" size="sm" onClick={()=>setEdit(u)}>Manage</Button> : <span className="text-xs text-muted-foreground">Your account</span> },
     { key: "login", header: "Last sign-in", cell: u => u.lastLogin ? formatDateTime(u.lastLogin) : "Never" },
   ];
-  return <><PageHeader title="Users & Roles" /><AccessNote>Administrator-only account review. Account status and role changes are unavailable until approved secure actions are added.</AccessNote>
+  return <><PageHeader title="Users & Roles" /><AccessNote>Administrator-only account review. Manage other accounts with a mandatory reason; your own account and the last active administrator are protected.</AccessNote>
     <DataTable columns={cols} rows={data.rows} rowKey={u => u.id} total={data.total} page={s.page ?? 1} pageSize={STAFF_PAGE_SIZE} onPageChange={page => change({ page })}
       sort={{ key: userInput(s).sort, dir: s.direction ?? "desc" }} onSortChange={sort => change({ sort: sort.key, direction: sort.dir, page: 1 })} isLoading={isFetching}
       emptyTitle="No users found" toolbar={<Controls search={s} change={change} statuses={PROFILE_STATUSES} placeholder="Search name or email" />} />
+    {edit && <ManagedFormDialog action="account" id={edit.id} initial={{status:edit.status,roles:edit.roles,reason:""}} onClose={()=>setEdit(null)}/>}
   </>;
 }
 export function SettingsPage() {
   const route = getRouteApi("/_authenticated/staff/settings"); const s = route.useSearch(); const navigate = route.useNavigate();
   const { data } = useSuspenseQuery(settingsQueryOptions);
+  const [editTerms,setEditTerms] = useState(false);
   const filtered = data.rows.filter(r => `${r.key} ${r.description ?? ""}`.toLowerCase().includes((s.search ?? "").toLowerCase())).sort((a, b) => (s.direction === "desc" ? -1 : 1) * a.key.localeCompare(b.key));
   const page = Math.min(s.page ?? 1, Math.max(1, Math.ceil(filtered.length / STAFF_PAGE_SIZE)));
   type Row = typeof data.rows[number];
@@ -107,10 +112,11 @@ export function SettingsPage() {
     { key: "description", header: "Description", cell: r => r.description ?? "—" },
     { key: "updated", header: "Updated", cell: r => formatDateTime(r.updatedAt) },
   ];
-  return <><PageHeader title="Settings" /><AccessNote>Existing system settings are read-only here. Saving changes requires an approved secure action.</AccessNote>
+  return <><PageHeader title="Settings" actions={data.canEdit ? <Button onClick={()=>setEditTerms(true)}>Edit rental terms</Button> : undefined}/><AccessNote>Approved numerical business rules are locked. Administrators can update rental terms with a reason.</AccessNote>
     <DataTable columns={cols} rows={filtered.slice((page - 1) * STAFF_PAGE_SIZE, page * STAFF_PAGE_SIZE)} rowKey={r => r.key} total={filtered.length} page={page} pageSize={STAFF_PAGE_SIZE}
       onPageChange={page => { void navigate({ search: prev => ({ ...prev, page }) }); }} sort={{ key: "key", dir: s.direction ?? "asc" }} onSortChange={sort => { void navigate({ search: prev => ({ ...prev, direction: sort.dir }) }); }}
       emptyTitle="No settings found" toolbar={<SearchInput value={s.search ?? ""} onChange={search => { void navigate({ search: prev => ({ ...prev, search, page: 1 }) }); }} placeholder="Search settings" />} />
+    {editTerms && <ManagedFormDialog action="terms" initial={{terms:String(data.rows.find(r=>r.key==="rental_terms_text")?.value??""),reason:""}} onClose={()=>setEditTerms(false)}/>}
   </>;
 }
 
@@ -133,3 +139,5 @@ export function ReportsPage() {
     {data.maintenance && <section><h2 className="mb-4 text-lg font-semibold">Maintenance due within 14 days</h2><DataTable columns={[{ key: "plate", header: "Vehicle", cell: r => r.plate }, { key: "task", header: "Task", cell: r => r.task }, { key: "due", header: "Due", cell: r => r.due ?? "—" }]} rows={data.maintenance.slice((page - 1) * 10, page * 10)} rowKey={r => `${r.plate}-${r.task}-${r.due}`} total={data.maintenance.length} page={page} pageSize={10} onPageChange={setPage} emptyTitle="No upcoming maintenance" /><p className="mt-2 text-xs text-muted-foreground">Up to 20 earliest due tasks.</p></section>}
   </>;
 }
+
+function ManagedCustomerReview({row}:{row:CustomerRow}){const [open,setOpen]=useState(false);return <><Button onClick={()=>setOpen(true)}>Review verification and account</Button>{open&&<ManagedFormDialog action="review" id={row.id} initial={{verification:row.verification,account:row.account??"active",reason:""}} onClose={()=>setOpen(false)}/>}</>;}

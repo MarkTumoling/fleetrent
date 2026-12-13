@@ -34,7 +34,7 @@ export const getCustomerProfile = createServerFn({ method: "GET" })
       context.supabase
         .from("customers")
         .select(
-          "customer_code,first_name,last_name,birth_date,address,contact_phone,contact_email,license_expiry,verification_status,account_status",
+          "customer_code,first_name,last_name,birth_date,address,contact_phone,contact_email,id_type,id_number,license_number,license_image_path,license_expiry,verification_status,account_status",
         )
         .eq("profile_id", context.userId)
         .maybeSingle(),

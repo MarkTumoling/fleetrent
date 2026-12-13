@@ -28,3 +28,9 @@ export async function signOutAccount() {
   const { error } = await supabase.auth.signOut();
   if (error) throw new Error("Sign-out failed. Please try again.");
 }
+export async function changeAccountPassword(password: string, currentPassword: string) {
+  const next = passwordSchema.parse(password);
+  if (!currentPassword) throw new Error("Enter your current password.");
+  const { error } = await supabase.auth.updateUser({ password: next, current_password: currentPassword });
+  if (error) throw new Error("Password was not changed. Check your current password and sign in again if needed.");
+}

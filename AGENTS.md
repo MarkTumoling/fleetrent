@@ -53,3 +53,5 @@ use the editor.
 
 - Workspace summaries and secondary dialog reads live in authenticated workspace services; counts use exact head reads and handovers/payments call existing RPCs. Why: empty production data must never become fake metrics or a privileged write fallback.
 - Operational list routes own Zod-validated URL search and prime Query caches; dialogs use a local error boundary. Why: filters survive navigation and secondary read failures do not trap users.
+- Managed save forms validate explicit field allowlists and call role-checked PostgreSQL RPCs; invoker functions retain existing RLS and definer functions authorize before privileged lookup. Why: finishing workflows must not create generic privileged writes.
+- Photo uploads use unique vehicle-scoped paths with overwrite disabled and separate metadata/publication approval; private documents retain private Storage policies. Why: replacement media must not inherit public approval.
