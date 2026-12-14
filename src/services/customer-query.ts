@@ -10,6 +10,7 @@ import {
   getCustomerOverview,
   listCustomerReservations,
   getCustomerReservation,
+  getCustomerAgreement,
   listCustomerRentals,
   listCustomerInvoices,
   getCustomerInvoice,
@@ -50,6 +51,12 @@ export const reservationOptions = (id: string) =>
   queryOptions({
     queryKey: ["customer-reservation", id],
     queryFn: () => getCustomerReservation({ data: { id } }),
+    staleTime: 0,
+  });
+export const agreementOptions = (id: string) =>
+  queryOptions({
+    queryKey: ["customer-agreement", id],
+    queryFn: () => getCustomerAgreement({ data: { id } }),
     staleTime: 0,
   });
 export const rentalsOptions = (s: CustomerSearch) =>

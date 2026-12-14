@@ -46,6 +46,7 @@ import { Route as AuthenticatedStaffReservationsRouteImport } from './routes/_au
 import { Route as AuthenticatedStaffSettingsRouteImport } from './routes/_authenticated/staff.settings'
 import { Route as AuthenticatedStaffSystemCheckRouteImport } from './routes/_authenticated/staff.system-check'
 import { Route as AuthenticatedStaffUsersRouteImport } from './routes/_authenticated/staff.users'
+import { Route as PublicAuthCallbackRouteImport } from './routes/_public.auth.callback'
 import { Route as PublicVehiclesVehicleIdRouteImport } from './routes/_public.vehicles_.$vehicleId'
 import { Route as AuthenticatedPortalBookingsReservationIdRouteImport } from './routes/_authenticated/portal.bookings_.$reservationId'
 import { Route as AuthenticatedPortalPaymentsInvoiceIdRouteImport } from './routes/_authenticated/portal.payments_.$invoiceId'
@@ -252,6 +253,11 @@ const AuthenticatedStaffUsersRoute = AuthenticatedStaffUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AuthenticatedStaffRoute,
 } as any)
+const PublicAuthCallbackRoute = PublicAuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => PublicRoute,
+} as any)
 const PublicVehiclesVehicleIdRoute = PublicVehiclesVehicleIdRouteImport.update({
   id: '/vehicles_/$vehicleId',
   path: '/vehicles/$vehicleId',
@@ -304,6 +310,7 @@ export interface FileRoutesByFullPath {
   '/staff/settings': typeof AuthenticatedStaffSettingsRoute
   '/staff/system-check': typeof AuthenticatedStaffSystemCheckRoute
   '/staff/users': typeof AuthenticatedStaffUsersRoute
+  '/auth/callback': typeof PublicAuthCallbackRoute
   '/vehicles/$vehicleId': typeof PublicVehiclesVehicleIdRoute
   '/portal/': typeof AuthenticatedPortalIndexRoute
   '/staff/': typeof AuthenticatedStaffIndexRoute
@@ -342,6 +349,7 @@ export interface FileRoutesByTo {
   '/staff/settings': typeof AuthenticatedStaffSettingsRoute
   '/staff/system-check': typeof AuthenticatedStaffSystemCheckRoute
   '/staff/users': typeof AuthenticatedStaffUsersRoute
+  '/auth/callback': typeof PublicAuthCallbackRoute
   '/vehicles/$vehicleId': typeof PublicVehiclesVehicleIdRoute
   '/portal': typeof AuthenticatedPortalIndexRoute
   '/staff': typeof AuthenticatedStaffIndexRoute
@@ -385,6 +393,7 @@ export interface FileRoutesById {
   '/_authenticated/staff/settings': typeof AuthenticatedStaffSettingsRoute
   '/_authenticated/staff/system-check': typeof AuthenticatedStaffSystemCheckRoute
   '/_authenticated/staff/users': typeof AuthenticatedStaffUsersRoute
+  '/_public/auth/callback': typeof PublicAuthCallbackRoute
   '/_public/vehicles_/$vehicleId': typeof PublicVehiclesVehicleIdRoute
   '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
   '/_authenticated/staff/': typeof AuthenticatedStaffIndexRoute
@@ -427,6 +436,7 @@ export interface FileRouteTypes {
     | '/staff/settings'
     | '/staff/system-check'
     | '/staff/users'
+    | '/auth/callback'
     | '/vehicles/$vehicleId'
     | '/portal/'
     | '/staff/'
@@ -465,6 +475,7 @@ export interface FileRouteTypes {
     | '/staff/settings'
     | '/staff/system-check'
     | '/staff/users'
+    | '/auth/callback'
     | '/vehicles/$vehicleId'
     | '/portal'
     | '/staff'
@@ -507,6 +518,7 @@ export interface FileRouteTypes {
     | '/_authenticated/staff/settings'
     | '/_authenticated/staff/system-check'
     | '/_authenticated/staff/users'
+    | '/_public/auth/callback'
     | '/_public/vehicles_/$vehicleId'
     | '/_authenticated/portal/'
     | '/_authenticated/staff/'
@@ -784,6 +796,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffUsersRouteImport
       parentRoute: typeof AuthenticatedStaffRoute
     }
+    '/_public/auth/callback': {
+      id: '/_public/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof PublicAuthCallbackRouteImport
+      parentRoute: typeof PublicRoute
+    }
     '/_public/vehicles_/$vehicleId': {
       id: '/_public/vehicles_/$vehicleId'
       path: '/vehicles/$vehicleId'
@@ -898,6 +917,7 @@ interface PublicRouteChildren {
   PublicRegisterRoute: typeof PublicRegisterRoute
   PublicVehiclesRoute: typeof PublicVehiclesRoute
   PublicIndexRoute: typeof PublicIndexRoute
+  PublicAuthCallbackRoute: typeof PublicAuthCallbackRoute
   PublicVehiclesVehicleIdRoute: typeof PublicVehiclesVehicleIdRoute
 }
 
@@ -908,6 +928,7 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicRegisterRoute: PublicRegisterRoute,
   PublicVehiclesRoute: PublicVehiclesRoute,
   PublicIndexRoute: PublicIndexRoute,
+  PublicAuthCallbackRoute: PublicAuthCallbackRoute,
   PublicVehiclesVehicleIdRoute: PublicVehiclesVehicleIdRoute,
 }
 

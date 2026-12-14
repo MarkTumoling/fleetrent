@@ -14,6 +14,54 @@ async function bookingVehicles<T extends { vehicle_id: string }>(db: Client, row
   if (result.error) throw new Error("Your booking vehicle information could not be loaded.");
   return attachBookingVehicles(rows, result.data ?? []);
 }
+export const saveCustomerLicensePath = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(
+    z.object({
+      path: z
+        .string()
+        .min(1)
+        .max(1024)
+        .refine(
+          (value) => {
+            const parts = value.split("/");
+            if (parts.length !== 2) return false;
+
+            const [profileId, filename] = parts;
+            if (!profileId || !filename) return false;
+            const dotIndex = filename.lastIndexOf(".");
+            if (dotIndex < 0) return false;
+
+            const fileId = filename.slice(0, dotIndex);
+            const extension = filename.slice(dotIndex + 1).toLowerCase();
+
+            return (
+              z.string().uuid().safeParse(profileId).success &&
+              z.string().uuid().safeParse(fileId).success &&
+              (extension === "jpg" || extension === "png")
+            );
+          },
+          { message: "Invalid license document path." },
+        ),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    await owner(context.supabase);
+
+    if (!data.path.startsWith(`${context.userId}/`)) {
+      throw new Error("Invalid license document path.");
+    }
+
+    const result = await context.supabase.rpc("save_customer_license_path", {
+      p_path: data.path,
+    });
+
+    if (result.error) {
+      throw new Error("License document path could not be saved.");
+    }
+
+    return { saved: true, id: result.data };
+  });
 async function owner(db: Client) {
   const role = await db.rpc("has_role", { _role: "customer" });
   if (role.error || !role.data) throw new Error("An active customer account is required.");
@@ -119,6 +167,34 @@ export const getCustomerReservation = createServerFn({ method: "GET" })
     if (!r.data) return null;
     const rows = await bookingVehicles(context.supabase, [r.data]);
     return rows[0] ?? null;
+  });
+export const getCustomerAgreement = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ id: z.uuid() }))
+  .handler(async ({ context, data }) => {
+    const customerId = await owner(context.supabase);
+    if (!customerId) return null;
+
+    const reservation = await context.supabase
+      .from("reservations")
+      .select("id")
+      .eq("id", data.id)
+      .eq("customer_id", customerId)
+      .maybeSingle();
+
+    if (reservation.error) throw new Error("Agreement could not be loaded.");
+    if (!reservation.data) return null;
+
+    const result = await context.supabase
+      .from("rental_agreements")
+      .select(
+        "id,agreement_number,status,terms_snapshot,agreed_daily_rate,start_at,end_at,deposit_amount",
+      )
+      .eq("reservation_id", data.id)
+      .maybeSingle();
+
+    if (result.error) throw new Error("Agreement could not be loaded.");
+    return result.data;
   });
 export const listCustomerRentals = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])

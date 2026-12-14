@@ -36,7 +36,7 @@ import { useSession } from "./SessionContext";
 import { catalogOptions, vehicleOptions } from "@/services/customer-query";
 import { quoteReservation, createCustomerReservation } from "@/services/customer.functions";
 import { catalogSchema, manilaInputToISO, type CatalogSearch } from "@/lib/customer-schemas";
-import hero from "@/assets/fleet-road-trip.jpg.asset.json";
+import hero from "@/assets/fleet-road-trip.jpg";
 
 type Vehicle = import("@/lib/public-catalog").CatalogVehicle;
 export function CustomerPageError({ error }: ErrorComponentProps) {
@@ -151,7 +151,7 @@ export function Homepage() {
     <>
       <section className="fleet-hero relative isolate min-h-[560px] overflow-hidden bg-navy text-navy-foreground">
         <img
-          src={hero.url}
+          src={hero}
           alt="White SUV on an open desert road"
           className="absolute inset-0 -z-20 h-full w-full object-cover"
         />

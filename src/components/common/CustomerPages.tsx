@@ -1,12 +1,13 @@
 import { ManagedFormDialog } from "./ManagedFormDialog";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useSuspenseQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useSuspenseQuery, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, CalendarDays, CarFront, Receipt, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { supabase } from "@/integrations/supabase/client";
 import { KpiCard } from "./KpiCard";
 import { PageHeader } from "./PageHeader";
 import { EmptyState } from "./EmptyState";
@@ -21,11 +22,12 @@ import {
   overviewOptions,
   reservationsOptions,
   reservationOptions,
+  agreementOptions,
   rentalsOptions,
   invoicesOptions,
   invoiceOptions,
 } from "@/services/customer-query";
-import { cancelCustomerReservation } from "@/services/customer.functions";
+import { cancelCustomerReservation, saveCustomerLicensePath } from "@/services/customer.functions";
 import type { CustomerSearch } from "@/lib/customer-schemas";
 export function CustomerOverview() {
   const { data } = useSuspenseQuery(overviewOptions);
@@ -40,7 +42,7 @@ export function CustomerOverview() {
         <KpiCard label="Active rentals" value={data.active} icon={CarFront} />
         <KpiCard
           label="Outstanding balance"
-          value={data.outstanding === null ? "—" : <CurrencyText value={data.outstanding} />}
+          value={data.outstanding === null ? "Ã¢â‚¬â€" : <CurrencyText value={data.outstanding} />}
           icon={Receipt}
         />
         <KpiCard label="Completed rentals" value={data.completed} icon={CheckCircle2} />
@@ -321,7 +323,7 @@ export function CustomerReservation({ id }: { id: string }) {
   return (
     <>
       <Button asChild variant="link" className="mb-4 px-0">
-        <Link to="/portal/bookings">← My reservations</Link>
+        <Link to="/portal/bookings"> My reservations</Link>
       </Button>
       <PageHeader
         title={r.reservation_code}
@@ -349,6 +351,7 @@ export function CustomerReservation({ id }: { id: string }) {
           View vehicle <ArrowRight />
         </Link>
       </Button>
+      <CustomerAgreementPanel reservationId={id} />
       {["pending", "approved"].includes(r.status) && new Date(r.pickup_at) > new Date() && (
         <section className="mt-10 max-w-lg border-t pt-6">
           <h2 className="font-semibold">Cancel reservation</h2>
@@ -389,15 +392,91 @@ export function CustomerReservation({ id }: { id: string }) {
   );
 }
 export function CustomerProfile() {
-  const [edit,setEdit] = useState<"profile"|"customer"|null>(null);
+  const [edit, setEdit] = useState<"profile" | "customer" | null>(null);
   const { data } = useSuspenseQuery(profileOptions);
   const c = data.customer;
+  const [licenseFile, setLicenseFile] = useState<File | null>(null);
+  const [licenseBusy, setLicenseBusy] = useState(false);
+  const [licenseError, setLicenseError] = useState("");
+  const saveLicensePath = useServerFn(saveCustomerLicensePath);
+  const queryClient = useQueryClient();
+  async function uploadLicense() {
+    if (!licenseFile || !c || c.verification_status === "verified") return;
+
+    setLicenseError("");
+
+    if (!["image/jpeg", "image/png"].includes(licenseFile.type)) {
+      setLicenseError("Only JPEG and PNG files are allowed.");
+      return;
+    }
+
+    if (licenseFile.size > 5 * 1024 * 1024) {
+      setLicenseError("File must not exceed 5 MiB.");
+      return;
+    }
+
+    setLicenseBusy(true);
+
+    try {
+      const { data: authData, error: authError } = await supabase.auth.getUser();
+
+      if (authError || !authData.user) {
+        throw new Error("Please sign in again.");
+      }
+
+      const extension = licenseFile.type === "image/jpeg" ? "jpg" : "png";
+      const path = `${authData.user.id}/${crypto.randomUUID()}.${extension}`;
+
+      const upload = await supabase.storage.from("customer-licenses").upload(path, licenseFile, {
+        upsert: false,
+        contentType: licenseFile.type,
+      });
+
+      if (upload.error) {
+        throw new Error("License upload failed. Please try again.");
+      }
+
+      console.log("License path diagnostic:", {
+        segmentCount: path.split("/").length,
+        firstSegmentLength: path.split("/")[0]?.length,
+        secondSegmentLength: path.split("/")[1]?.length,
+        extension: path.split(".").pop(),
+        matchesUuidFormat:
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png)$/i.test(
+            path,
+          ),
+      });
+      await saveLicensePath({ data: { path } });
+
+      await queryClient.invalidateQueries({
+        queryKey: ["customer-profile"],
+      });
+
+      setLicenseFile(null);
+      toast.success("Driver's license uploaded successfully.");
+    } catch (error) {
+      setLicenseError(error instanceof Error ? error.message : "License upload failed.");
+    } finally {
+      setLicenseBusy(false);
+    }
+  }
   return (
     <>
       <PageHeader
         title="Customer profile"
         description="Your personal details and verification status."
-        actions={<><Button variant="outline" onClick={()=>setEdit("profile")}>Edit personal profile</Button>{c?.verification_status!=="verified"&&<Button onClick={()=>setEdit("customer")}>{c?"Edit customer details":"Complete customer details"}</Button>}</>}
+        actions={
+          <>
+            <Button variant="outline" onClick={() => setEdit("profile")}>
+              Edit personal profile
+            </Button>
+            {c?.verification_status !== "verified" && (
+              <Button onClick={() => setEdit("customer")}>
+                {c ? "Edit customer details" : "Complete customer details"}
+              </Button>
+            )}
+          </>
+        }
       />
       <section className="border-y py-7">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -417,11 +496,45 @@ export function CustomerProfile() {
           ].map(([label, value]) => (
             <div key={label}>
               <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="mt-2 break-words font-medium">{value ?? "Not provided"}</dd>
+              <dd className="mt-2 wrap-break-words font-medium">{value ?? "Not provided"}</dd>
             </div>
           ))}
         </dl>
       </section>
+      {c && c.verification_status !== "verified" && (
+        <section className="mt-7 space-y-4 rounded-lg border p-5">
+          <div>
+            <h2 className="font-semibold">Driver's License Document</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Upload a clear image of your driver's license for identity verification. JPEG or PNG
+              only, maximum 5 MiB.
+            </p>
+          </div>
+          <p className="text-sm">
+            Document status:{" "}
+            <span className="font-medium">
+              {c.license_image_path ? "Document uploaded" : "No document uploaded"}
+            </span>
+          </p>
+          <Input
+            type="file"
+            accept="image/jpeg,image/png"
+            onChange={(event) => setLicenseFile(event.target.files?.[0] ?? null)}
+          />
+          {licenseError && (
+            <p role="alert" className="text-sm text-destructive">
+              {licenseError}
+            </p>
+          )}
+          <Button
+            type="button"
+            disabled={!licenseFile || licenseBusy}
+            onClick={() => void uploadLicense()}
+          >
+            {licenseBusy ? "Uploading..." : "Upload driver's license"}
+          </Button>
+        </section>
+      )}
       {!c && (
         <EmptyState
           title="Customer details have not been added"
@@ -436,7 +549,31 @@ export function CustomerProfile() {
           Contact FleetRent <ArrowRight />
         </Link>
       </Button>
-      {edit&&<ManagedFormDialog action={edit} initial={edit==="profile"?{full_name:data.profile.full_name,phone:data.profile.phone??""}:c?{first_name:c.first_name,last_name:c.last_name,birth_date:c.birth_date,address:c.address,contact_phone:c.contact_phone,contact_email:c.contact_email??"",id_type:c.id_type,id_number:c.id_number,license_number:c.license_number,license_expiry:c.license_expiry,license_image_path:c.license_image_path??""}:{}} onClose={()=>setEdit(null)}/>}
+      {edit && (
+        <ManagedFormDialog
+          action={edit}
+          initial={
+            edit === "profile"
+              ? { full_name: data.profile.full_name, phone: data.profile.phone ?? "" }
+              : c
+                ? {
+                    first_name: c.first_name,
+                    last_name: c.last_name,
+                    birth_date: c.birth_date,
+                    address: c.address,
+                    contact_phone: c.contact_phone,
+                    contact_email: c.contact_email ?? "",
+                    id_type: c.id_type,
+                    id_number: c.id_number,
+                    license_number: c.license_number,
+                    license_expiry: c.license_expiry,
+                    license_image_path: c.license_image_path ?? "",
+                  }
+                : {}
+          }
+          onClose={() => setEdit(null)}
+        />
+      )}
     </>
   );
 }
@@ -454,7 +591,7 @@ export function CustomerInvoice({ id, page }: { id: string; page: number }) {
   return (
     <>
       <Button asChild variant="link" className="mb-4 px-0">
-        <Link to="/portal/payments">← Invoices & payments</Link>
+        <Link to="/portal/payments"> Invoices & payments</Link>
       </Button>
       <PageHeader
         title={i.invoice_number}
@@ -530,5 +667,202 @@ export function CustomerInvoice({ id, page }: { id: string; page: number }) {
         emptyTitle="No recorded payments"
       />
     </>
+  );
+}
+
+function CustomerAgreementPanel({ reservationId }: { reservationId: string }) {
+  const query = useQuery(agreementOptions(reservationId));
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [hasInk, setHasInk] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  function clearSignature() {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const context = canvas.getContext("2d");
+    context?.clearRect(0, 0, canvas.width, canvas.height);
+    setHasInk(false);
+  }
+
+  function startDrawing(event: React.PointerEvent<HTMLCanvasElement>) {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    canvas.setPointerCapture(event.pointerId);
+    const rect = canvas.getBoundingClientRect();
+    context.beginPath();
+    context.moveTo(
+      ((event.clientX - rect.left) / rect.width) * canvas.width,
+      ((event.clientY - rect.top) / rect.height) * canvas.height,
+    );
+  }
+
+  function draw(event: React.PointerEvent<HTMLCanvasElement>) {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context || !canvas.hasPointerCapture(event.pointerId)) return;
+    const rect = canvas.getBoundingClientRect();
+    context.lineWidth = 3;
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.strokeStyle = "#172033";
+    context.lineTo(
+      ((event.clientX - rect.left) / rect.width) * canvas.width,
+      ((event.clientY - rect.top) / rect.height) * canvas.height,
+    );
+    context.stroke();
+    setHasInk(true);
+  }
+
+  async function submitSignature() {
+    const agreement = query.data;
+    const canvas = canvasRef.current;
+    if (!agreement || agreement.status !== "issued" || !canvas || !hasInk || !consent) return;
+
+    setBusy(true);
+    let uploadedPath: string | null = null;
+
+    try {
+      const { data: auth, error: authError } = await supabase.auth.getUser();
+      if (authError || !auth.user) throw new Error("Please sign in again.");
+
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((file) => {
+          if (file) resolve(file);
+          else reject(new Error("Could not create signature image."));
+        }, "image/png");
+      });
+
+      if (blob.size > 1024 * 1024) {
+        throw new Error("Signature image exceeds the 1 MiB limit.");
+      }
+
+      const path = `${auth.user.id}/${agreement.id}/${crypto.randomUUID()}.png`;
+      const upload = await supabase.storage
+        .from("agreement-signatures")
+        .upload(path, blob, { upsert: false, contentType: "image/png" });
+
+      if (upload.error) throw new Error("Signature upload failed. Please try again.");
+      uploadedPath = path;
+
+      const result = await supabase.rpc("sign_rental_agreement", {
+        p_agreement: agreement.id,
+        p_signature_path: path,
+        p_consent: true,
+      });
+
+      if (result.error) throw new Error(result.error.message || "Agreement signing failed.");
+
+      await query.refetch();
+      toast.success("Rental agreement signed successfully.");
+    } catch (error) {
+      if (uploadedPath) {
+        await supabase.storage.from("agreement-signatures").remove([uploadedPath]);
+      }
+      toast.error(error instanceof Error ? error.message : "Signing failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (query.isLoading)
+    return <p className="mt-8 text-sm text-muted-foreground">Loading rental agreement...</p>;
+  if (query.error)
+    return (
+      <p role="alert" className="mt-8 text-sm text-danger">
+        Could not load rental agreement.
+      </p>
+    );
+
+  const agreement = query.data;
+  if (!agreement) return null;
+
+  return (
+    <section className="mt-10 max-w-3xl border-t pt-6">
+      <h2 className="text-lg font-semibold">Rental agreement</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Agreement {agreement.agreement_number}</p>
+
+      <dl className="mt-5 grid gap-5 rounded-lg border p-4 sm:grid-cols-2">
+        <div>
+          <dt className="text-sm text-muted-foreground">Status</dt>
+          <dd className="mt-1 font-medium capitalize">{agreement.status}</dd>
+        </div>
+        <div>
+          <dt className="text-sm text-muted-foreground">Daily rate</dt>
+          <dd className="mt-1 font-medium">
+            <CurrencyText value={agreement.agreed_daily_rate} />
+          </dd>
+        </div>
+        <div>
+          <dt className="text-sm text-muted-foreground">Deposit</dt>
+          <dd className="mt-1 font-medium">
+            <CurrencyText value={agreement.deposit_amount} />
+          </dd>
+        </div>
+        <div>
+          <dt className="text-sm text-muted-foreground">Agreement period</dt>
+          <dd className="mt-1 font-medium">
+            <DateTimeText value={agreement.start_at} /> – <DateTimeText value={agreement.end_at} />
+          </dd>
+        </div>
+      </dl>
+
+      <div className="mt-5 rounded-lg border p-4">
+        <h3 className="font-medium">Terms and conditions</h3>
+        <div className="mt-3 whitespace-pre-wrap text-sm leading-6">{agreement.terms_snapshot}</div>
+      </div>
+
+      {agreement.status === "issued" && (
+        <div className="mt-6 space-y-4">
+          <div>
+            <h3 className="font-medium">Customer electronic signature</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Draw your signature in the area below.
+            </p>
+          </div>
+          <canvas
+            ref={canvasRef}
+            width={900}
+            height={260}
+            className="block w-full touch-none rounded-lg border bg-white"
+            onPointerDown={startDrawing}
+            onPointerMove={draw}
+            onPointerUp={(event) => {
+              if (canvasRef.current?.hasPointerCapture(event.pointerId)) {
+                canvasRef.current.releasePointerCapture(event.pointerId);
+              }
+            }}
+            onPointerCancel={() => setHasInk(false)}
+          />
+          <Button type="button" variant="outline" onClick={clearSignature}>
+            Clear signature
+          </Button>
+
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              checked={consent}
+              onChange={(event) => setConsent(event.target.checked)}
+              className="mt-1"
+            />
+            <span>
+              I have read and agree to the rental agreement and its terms. I understand that
+              submitting my electronic signature confirms my acceptance.
+            </span>
+          </label>
+
+          <Button type="button" onClick={submitSignature} disabled={!hasInk || !consent || busy}>
+            {busy ? "Signing agreement..." : "Sign and accept agreement"}
+          </Button>
+        </div>
+      )}
+
+      {agreement.status === "signed" && (
+        <p className="mt-5 text-sm font-medium text-success">
+          This agreement has been electronically signed.
+        </p>
+      )}
+    </section>
   );
 }
