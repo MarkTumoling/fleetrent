@@ -73,7 +73,7 @@ function Page() {
           <span className="fr-settings-section-icon"><LogOut className="h-5 w-5" /></span>
           <div><h2>Session</h2><p>Sign out of your FleetRent account on this device.</p></div>
         </div>
-        <Button variant="outline" onClick={() => void signOut()}>Sign out</Button>
+        <Button variant="outline" className="fr-signout-button" onClick={() => void signOut()}><LogOut className="mr-2 h-4 w-4" />Sign out</Button>
       </section>
 
       <ConfirmDialog open={pending} onOpenChange={setPending} title="Change your password?" description="Save the new password for this account." confirmLabel="Save password" destructive={false} onConfirm={async () => {
