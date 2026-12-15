@@ -719,3 +719,45 @@
   stroke: #101827 !important;
   opacity: 1 !important;
 }
+
+/* Catalog pagination: keep previous/next chevrons visible, including disabled state */
+.fr-public main .fr-catalog-page button[aria-label="Previous page"],
+.fr-public main .fr-catalog-page button[aria-label="Next page"] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #7892af !important;
+  border-radius: 8px;
+  background: #14263d !important;
+  color: #f4f8ff !important;
+  opacity: 1 !important;
+}
+.fr-public main .fr-catalog-page button[aria-label="Previous page"] svg,
+.fr-public main .fr-catalog-page button[aria-label="Next page"] svg {
+  width: 19px;
+  height: 19px;
+  color: #f4f8ff !important;
+  stroke: #f4f8ff !important;
+  opacity: 1 !important;
+}
+.fr-public main .fr-catalog-page button[aria-label="Previous page"]:hover:not(:disabled),
+.fr-public main .fr-catalog-page button[aria-label="Next page"]:hover:not(:disabled) {
+  border-color: #55cfff !important;
+  background: #1b3855 !important;
+}
+.fr-public main .fr-catalog-page button[aria-label="Previous page"]:disabled,
+.fr-public main .fr-catalog-page button[aria-label="Next page"]:disabled {
+  background: #263b53 !important;
+  border-color: #60758e !important;
+  color: #c5d2e0 !important;
+  opacity: 1 !important;
+}
+.fr-public main .fr-catalog-page button[aria-label="Previous page"]:disabled svg,
+.fr-public main .fr-catalog-page button[aria-label="Next page"]:disabled svg {
+  color: #c5d2e0 !important;
+  stroke: #c5d2e0 !important;
+  opacity: 1 !important;
+}
+
