@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_public/contact")({
 });
 function ContactPage() {
   return (
-    <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+    <div className="fr-content-page fr-contact-page mx-auto max-w-7xl px-5 py-12 sm:px-8">
       <p className="text-xs font-semibold uppercase tracking-widest text-primary">
         LET’S TALK ABOUT YOUR NEXT TRIP
       </p>
