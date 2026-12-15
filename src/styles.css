@@ -1827,3 +1827,174 @@ body:has(.fr-account-page) {
   background: transparent !important;
   color: #edf5ff !important;
 }
+
+
+/* Refined notifications inbox: premium header, readable empty state and table chrome */
+.fr-page-back-spaced {
+  margin-top: 14px !important;
+  margin-bottom: 22px !important;
+}
+.fr-notifications-inbox {
+  position: relative;
+  overflow: hidden;
+  padding: 0 !important;
+  border: 1px solid rgba(102, 174, 225, .32) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, rgba(17, 35, 56, .99), rgba(7, 19, 33, .99)) !important;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, .24), inset 0 1px rgba(255,255,255,.045) !important;
+}
+.fr-notifications-inbox::before {
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, #1678d4, #48d2ff 48%, rgba(72,210,255,0));
+  content: "";
+}
+.fr-notifications-inbox .fr-notifications-toolbar {
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid rgba(132, 183, 229, .2);
+  background: radial-gradient(ellipse at 0% 0%, rgba(34, 126, 194, .13), transparent 55%);
+}
+.fr-notifications-inbox .fr-notifications-toolbar-title > svg {
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border: 1px solid rgba(99, 196, 247, .35);
+  border-radius: 12px;
+  background: rgba(25, 104, 160, .2);
+  color: #8de2ff !important;
+  filter: drop-shadow(0 0 8px rgba(55, 174, 238, .18));
+}
+.fr-notifications-inbox .fr-notifications-toolbar-title h2 {
+  font-size: 17px;
+  letter-spacing: -.02em;
+}
+.fr-notifications-inbox .fr-notifications-toolbar-title p {
+  color: #a9bfd6 !important;
+}
+.fr-notifications-inbox .fr-notifications-table > div {
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.fr-notifications-inbox .fr-notifications-filters {
+  gap: 14px;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(132, 183, 229, .16);
+  background: rgba(4, 15, 28, .48) !important;
+}
+.fr-notifications-inbox .fr-notifications-filters input {
+  border-radius: 10px !important;
+  background: #08182a !important;
+  color: #f1f7ff !important;
+}
+.fr-notifications-inbox .fr-notifications-filters input::placeholder {
+  color: #829bb6 !important;
+}
+.fr-notifications-inbox .fr-notifications-filters label {
+  color: #afc5dc !important;
+}
+.fr-notifications-inbox .fr-notifications-filters [role="combobox"] {
+  border-radius: 10px !important;
+  background: #10243a !important;
+  color: #f1f7ff !important;
+}
+.fr-notifications-inbox .fr-notifications-table table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent !important;
+}
+.fr-notifications-inbox .fr-notifications-table thead th {
+  padding: 13px 16px !important;
+  border-bottom: 1px solid rgba(132, 183, 229, .2);
+  background: #142b43 !important;
+  color: #bcd2e9 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.fr-notifications-inbox .fr-notifications-table tbody tr,
+.fr-notifications-inbox .fr-notifications-table tbody tr:nth-child(even) {
+  background: rgba(13, 31, 50, .82) !important;
+  transition: background .18s ease;
+}
+.fr-notifications-inbox .fr-notifications-table tbody tr:nth-child(even) {
+  background: rgba(17, 39, 61, .82) !important;
+}
+.fr-notifications-inbox .fr-notifications-table tbody tr:hover {
+  background: rgba(31, 81, 119, .58) !important;
+}
+.fr-notifications-inbox .fr-notifications-table tbody td {
+  padding: 15px 16px !important;
+  border-bottom: 1px solid rgba(132, 183, 229, .12);
+  color: #e7f1fc !important;
+}
+.fr-notifications-inbox .fr-notifications-table tbody td p:first-child {
+  color: #f3f8ff !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+.fr-notifications-inbox .fr-notifications-table tbody td p + p {
+  color: #a9bfd6 !important;
+  line-height: 1.6;
+}
+.fr-notifications-inbox .fr-notifications-table [data-slot="table-container"] {
+  background: transparent !important;
+}
+.fr-notifications-inbox .fr-notifications-table > div > div:nth-last-child(1) {
+  border-top: 1px solid rgba(132, 183, 229, .17) !important;
+  background: rgba(4, 15, 28, .55) !important;
+  color: #9fb6cf !important;
+}
+.fr-notifications-inbox .fr-notifications-table > div > div:nth-last-child(1) button {
+  border: 1px solid rgba(111, 190, 245, .34) !important;
+  background: #142c45 !important;
+  color: #dceeff !important;
+}
+.fr-notifications-inbox .fr-notifications-table > div > div:nth-last-child(1) button:disabled {
+  opacity: .48 !important;
+}
+.fr-notifications-inbox .fr-notifications-table [class*="items-center"][class*="text-center"] {
+  min-height: 230px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(33, 122, 190, .12), transparent 42%),
+    rgba(7, 20, 34, .55) !important;
+}
+.fr-notifications-inbox .fr-notifications-table [class*="items-center"][class*="text-center"] > div {
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(103, 198, 246, .32);
+  background: linear-gradient(145deg, #17466d, #102a45) !important;
+  color: #a8eaff !important;
+  box-shadow: 0 8px 24px rgba(0, 125, 210, .16);
+}
+.fr-notifications-inbox .fr-notifications-table [class*="items-center"][class*="text-center"] h3 {
+  margin-top: 2px;
+  color: #f0f6ff !important;
+  font-size: 15px;
+}
+.fr-signout-button {
+  min-height: 42px !important;
+  padding: 0 18px !important;
+  border: 1px solid rgba(255, 133, 145, .42) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(145deg, rgba(115, 38, 53, .7), rgba(69, 27, 42, .88)) !important;
+  color: #ffe8eb !important;
+  box-shadow: 0 7px 18px rgba(106, 25, 43, .18), inset 0 1px rgba(255,255,255,.06) !important;
+}
+.fr-signout-button svg {
+  color: #ffabb5 !important;
+}
+.fr-signout-button:hover {
+  border-color: rgba(255, 158, 169, .82) !important;
+  background: linear-gradient(145deg, #92394c, #702b42) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(154, 42, 62, .28) !important;
+}
+@media (max-width: 639px) {
+  .fr-page-back-spaced { margin-top: 10px !important; margin-bottom: 18px !important; }
+  .fr-notifications-inbox .fr-notifications-toolbar { padding: 18px 16px 15px; }
+  .fr-notifications-inbox .fr-notifications-filters { padding: 14px 15px; }
+}
