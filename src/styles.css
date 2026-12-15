@@ -1522,3 +1522,21 @@
     font-size: 11.5px !important;
   }
 }
+
+
+/* Managed form Cancel action — distinct, compact neutral secondary button */
+.fr-staff-dialog form > div:last-of-type > button[type="button"] {
+  min-height: 36px;
+  padding-inline: 16px;
+  border: 1px solid rgba(166, 190, 218, .42) !important;
+  background: linear-gradient(145deg, #293b51, #1c2b3e) !important;
+  color: #e2ebf6 !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.06) !important;
+}
+.fr-staff-dialog form > div:last-of-type > button[type="button"]:hover:not(:disabled) {
+  border-color: rgba(190, 211, 235, .72) !important;
+  background: linear-gradient(145deg, #3a506a, #293d55) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,.2) !important;
+  transform: translateY(-1px);
+}
