@@ -2390,3 +2390,125 @@ body:has(.fr-account-page) {
 .fr-auth-form [role=alert],.fr-auth-form [role=status]{padding:10px 12px;border:1px solid rgba(255,123,139,.3);border-radius:9px;background:rgba(123,33,49,.2);color:#ffb7c0!important;font-size:12px!important}
 .fr-auth-form [role=status]{border-color:rgba(90,214,174,.3);background:rgba(25,115,91,.18);color:#9ff0cf!important}
 @media(max-width:520px){.fr-auth-page{align-items:flex-start;padding:30px 16px!important}.fr-auth-page>div>a{margin-bottom:16px}.fr-auth-form{padding:23px 20px!important;border-radius:16px}.fr-auth-title{font-size:26px!important}}
+
+
+/* Premium customer dashboard surface, cards and actions */
+.fr-portal-shell .fr-customer-dashboard {
+  position: relative;
+  isolation: isolate;
+  color: #edf6ff !important;
+}
+.fr-portal-shell main:has(.fr-customer-dashboard) {
+  min-height: calc(100vh - 64px);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(20, 112, 190, .17), transparent 42%),
+    radial-gradient(ellipse at 92% 80%, rgba(0, 170, 215, .10), transparent 38%),
+    linear-gradient(145deg, #071321 0%, #0a192b 48%, #0c1d31 100%) !important;
+  color: #edf6ff !important;
+}
+.fr-portal-shell .fr-customer-dashboard h1,
+.fr-portal-shell .fr-customer-dashboard h2,
+.fr-portal-shell .fr-customer-dashboard h3 {
+  color: #f3f8ff !important;
+}
+.fr-portal-shell .fr-customer-dashboard p,
+.fr-portal-shell .fr-customer-dashboard .text-muted-foreground {
+  color: #9fb6cf !important;
+}
+.fr-portal-shell .fr-customer-dashboard > .grid:first-of-type > * {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(111, 184, 232, .28) !important;
+  border-radius: 16px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(36, 133, 202, .16), transparent 52%),
+    linear-gradient(145deg, #142b43 0%, #0b1c2e 62%, #091827 100%) !important;
+  color: #edf6ff !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .2), inset 0 1px rgba(255,255,255,.055) !important;
+}
+.fr-portal-shell .fr-customer-dashboard > .grid:first-of-type > * * {
+  color: inherit;
+}
+.fr-portal-shell .fr-customer-dashboard > .grid:first-of-type > * .text-muted-foreground {
+  color: #9fb6cf !important;
+}
+.fr-portal-shell .fr-customer-dashboard-cta {
+  position: relative;
+  overflow: hidden;
+  padding: 25px 27px !important;
+  border: 1px solid rgba(105, 185, 235, .3) !important;
+  border-radius: 17px !important;
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(20, 143, 210, .2), transparent 48%),
+    linear-gradient(145deg, #132d48, #0a1b2e 75%) !important;
+  box-shadow: 0 16px 36px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.05);
+}
+.fr-portal-shell .fr-customer-dashboard-cta h2 {
+  color: #f4f9ff !important;
+}
+.fr-portal-shell .fr-customer-dashboard-cta p {
+  color: #a9bfd5 !important;
+}
+.fr-portal-shell .fr-customer-dashboard-cta button {
+  min-height: 45px !important;
+  padding: 0 18px !important;
+  border: 1px solid rgba(123, 222, 255, .58) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(105deg, #1768e8, #078fc8) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 9px 22px rgba(0,112,232,.23), inset 0 1px rgba(255,255,255,.15) !important;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease !important;
+}
+.fr-portal-shell .fr-customer-dashboard-cta button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  box-shadow: 0 13px 27px rgba(0,139,255,.31) !important;
+}
+.fr-portal-shell .fr-customer-dashboard-links {
+  gap: 14px !important;
+}
+.fr-portal-shell .fr-customer-dashboard-link {
+  min-height: 92px;
+  padding: 19px 21px !important;
+  border: 1px solid rgba(111, 184, 232, .25) !important;
+  border-radius: 14px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(32, 120, 184, .13), transparent 52%),
+    linear-gradient(145deg, #122940, #0a1a2b) !important;
+  color: #eaf5ff !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.04);
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.fr-portal-shell .fr-customer-dashboard-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(104, 211, 255, .62) !important;
+  background: linear-gradient(145deg, #193d5d, #0d2339) !important;
+  color: #ffffff !important;
+  box-shadow: 0 15px 30px rgba(0, 95, 160, .2), 0 0 18px rgba(65, 180, 235, .08);
+}
+.fr-portal-shell .fr-customer-dashboard-link > span > span:first-child {
+  color: #f0f7ff !important;
+  font-size: 14px;
+}
+.fr-portal-shell .fr-customer-dashboard-link > span > span:last-child {
+  color: #9fb6cf !important;
+}
+.fr-portal-shell .fr-customer-dashboard-link > svg {
+  flex: 0 0 auto;
+  color: #76d9ff !important;
+  transition: transform .18s ease;
+}
+.fr-portal-shell .fr-customer-dashboard-link:hover > svg {
+  transform: translateX(4px);
+}
+@media (max-width: 639px) {
+  .fr-portal-shell .fr-customer-dashboard-cta {
+    padding: 19px 17px !important;
+  }
+  .fr-portal-shell .fr-customer-dashboard-link {
+    min-height: 82px;
+    padding: 16px !important;
+  }
+}
