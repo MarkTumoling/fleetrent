@@ -535,7 +535,7 @@ function CatalogResults({
 export function VehiclePage({ id }: { id: string }) {
   const { user, ready } = useSession();
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+    <div className="fr-vehicle-detail mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <Button asChild variant="link" className="mb-6 px-0">
         <Link to="/vehicles">
           <ChevronLeft /> Back to fleet
