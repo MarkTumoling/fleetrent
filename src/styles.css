@@ -373,3 +373,89 @@
 @media (max-width: 767px) {
   .fr-public-header > div { min-height: 70px; }
 }
+
+
+/* Consistent readable typography across public content pages */
+.fr-public main .fr-content-page,
+.fr-public main .fr-auth-form,
+.fr-public main .fr-vehicle-detail,
+.fr-public main .fr-catalog-page {
+  color: #e8f1fc;
+}
+.fr-public main .fr-content-page .text-navy,
+.fr-public main .fr-auth-form .text-navy,
+.fr-public main .fr-vehicle-detail .text-navy,
+.fr-public main .fr-catalog-page > .text-navy {
+  color: #f4f8ff !important;
+}
+.fr-public main .fr-content-page .text-muted-foreground,
+.fr-public main .fr-auth-form .text-muted-foreground,
+.fr-public main .fr-vehicle-detail .text-muted-foreground,
+.fr-public main .fr-catalog-page .text-muted-foreground {
+  color: #b8c7da !important;
+}
+.fr-public main .fr-content-page h1,
+.fr-public main .fr-content-page h2,
+.fr-public main .fr-content-page h3,
+.fr-public main .fr-auth-form h1,
+.fr-public main .fr-auth-form h2,
+.fr-public main .fr-vehicle-detail h1,
+.fr-public main .fr-vehicle-detail h2 {
+  color: #f4f8ff;
+}
+.fr-public main .fr-content-page label,
+.fr-public main .fr-auth-form label,
+.fr-public main .fr-vehicle-detail label,
+.fr-public main .fr-catalog-page label {
+  color: #dce9f8;
+}
+.fr-public main .fr-content-page input,
+.fr-public main .fr-auth-form input,
+.fr-public main .fr-vehicle-detail input,
+.fr-public main .fr-catalog-page input,
+.fr-public main .fr-content-page textarea,
+.fr-public main .fr-auth-form textarea {
+  color: #f8fbff;
+  background: #0b1728;
+  border-color: #42536b;
+}
+.fr-public main .fr-content-page input::placeholder,
+.fr-public main .fr-auth-form input::placeholder,
+.fr-public main .fr-vehicle-detail input::placeholder,
+.fr-public main .fr-catalog-page input::placeholder {
+  color: #9aacc2;
+  opacity: 1;
+}
+.fr-public main .fr-content-page a:not([class*="button"]),
+.fr-public main .fr-auth-form a:not([class*="button"]) {
+  color: #70d8ff;
+}
+.fr-public main .fr-content-page .border,
+.fr-public main .fr-content-page .border-y,
+.fr-public main .fr-vehicle-detail .border-y {
+  border-color: #33465f;
+}
+.fr-public main .fr-content-page .bg-card,
+.fr-public main .fr-auth-form .bg-card,
+.fr-public main .fr-register-page .bg-card {
+  background: #101d30;
+  border-color: #33465f;
+}
+.fr-public main .fr-content-page .bg-navy,
+.fr-public main .fr-register-page .bg-navy {
+  color: #f4f8ff;
+}
+.fr-public main .fr-content-page .bg-navy p,
+.fr-public main .fr-content-page .bg-navy h2,
+.fr-public main .fr-content-page .bg-navy a {
+  color: #f4f8ff;
+}
+.fr-public main .fr-auth-form button[data-variant="link"] {
+  color: #70d8ff;
+}
+.fr-public main .fr-content-page button,
+.fr-public main .fr-auth-form button,
+.fr-public main .fr-vehicle-detail button,
+.fr-public main .fr-catalog-page button {
+  text-shadow: none;
+}
