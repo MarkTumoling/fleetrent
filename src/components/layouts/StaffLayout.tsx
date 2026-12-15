@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { accessQueryOptions } from "@/services/access-query";
 import { useSignOut } from "@/components/common/useSignOut";
 import { Link, Outlet, useLocation } from "@tanstack/react-router";
-import { Bell, ChevronsLeft, ChevronsRight, Menu, Search, User } from "lucide-react";
+import { Bell, ChevronsLeft, ChevronsRight, LogOut, Menu, Search, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
