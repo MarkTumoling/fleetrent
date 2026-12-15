@@ -3183,3 +3183,42 @@ body:has(.fr-account-page) {
   .fr-staff-shell .fr-fleet-row-actions { min-width: 230px; }
   .fr-fleet-edit-dialog,.fr-fleet-photos-dialog,.fr-fleet-publication-dialog,.fr-fleet-availability-dialog,.fr-handover-dialog { width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important; padding: 20px !important; border-radius: 15px !important; }
 }
+
+
+/* Vehicle photo card actions: clear primary state and destructive removal */
+.fr-fleet-photos-dialog .fr-photo-primary-button {
+  min-height: 34px !important; padding: 0 13px !important; gap: 7px !important;
+  border: 1px solid rgba(92,211,255,.58) !important; border-radius: 9px !important;
+  background: linear-gradient(120deg,rgba(18,111,184,.28),rgba(13,65,104,.5)) !important;
+  color: #a9eaff !important; font-size: 11px !important; font-weight: 850 !important;
+  box-shadow: 0 4px 13px rgba(0,145,220,.13),inset 0 1px rgba(255,255,255,.08) !important;
+}
+.fr-fleet-photos-dialog .fr-photo-primary-button:not(:disabled):hover {
+  border-color: #83e5ff !important; background: linear-gradient(120deg,#126fc0,#087fae) !important;
+  color: #fff !important; transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(0,145,220,.25) !important;
+}
+.fr-fleet-photos-dialog .fr-photo-primary-button:disabled {
+  opacity: 1 !important; cursor: default !important;
+  border-color: rgba(83,225,190,.5) !important;
+  background: linear-gradient(120deg,rgba(12,126,105,.36),rgba(8,83,78,.42)) !important;
+  color: #8ef0d0 !important; box-shadow: inset 0 1px rgba(255,255,255,.07) !important;
+}
+.fr-fleet-photos-dialog .fr-photo-primary-button svg { width: 14px !important; height: 14px !important; }
+.fr-fleet-photos-dialog .fr-photo-remove-button {
+  width: 35px !important; height: 35px !important; flex: 0 0 35px !important;
+  border: 1px solid rgba(255,111,128,.38) !important; border-radius: 9px !important;
+  background: rgba(139,35,54,.18) !important; color: #ff9eaa !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.05) !important;
+  transition: background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.fr-fleet-photos-dialog .fr-photo-remove-button:hover {
+  border-color: rgba(255,123,139,.8) !important; background: linear-gradient(135deg,#9e3045,#762337) !important;
+  color: #fff !important; transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(180,35,62,.25) !important;
+}
+.fr-fleet-photos-dialog .fr-photo-remove-button svg { width: 15px !important; height: 15px !important; }
+.fr-fleet-photos-dialog .fr-photo-remove-button:focus-visible,
+.fr-fleet-photos-dialog .fr-photo-primary-button:focus-visible {
+  outline: 2px solid #7cddff !important; outline-offset: 2px !important;
+}
