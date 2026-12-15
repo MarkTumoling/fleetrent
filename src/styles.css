@@ -303,3 +303,73 @@
   border-color: #38bdf8;
   background: #effaff;
 }
+
+
+/* Public header navigation: stronger contrast, size and clear action hierarchy */
+.fr-public-header .fr-nav-link {
+  color: #e5f1ff !important;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: .01em;
+  text-shadow: 0 1px 10px rgba(0,0,0,.28);
+}
+.fr-public-header .fr-nav-link:hover,
+.fr-public-header .fr-nav-link.is-active {
+  color: #72ddff !important;
+}
+.fr-public-header .fr-nav-account {
+  min-height: 40px;
+  padding-inline: 14px;
+  color: #f1f7ff !important;
+  font-size: 14px;
+  font-weight: 650;
+}
+.fr-public-header .fr-nav-register {
+  min-height: 40px;
+  padding-inline: 17px;
+  border: 1px solid rgba(125, 211, 252, .72);
+  background: rgba(30, 75, 116, .48);
+  color: #f8fcff !important;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.035), 0 0 18px rgba(14,165,233,.10);
+}
+.fr-public-header .fr-nav-register:hover {
+  border-color: #7dd3fc;
+  background: rgba(14, 116, 174, .42);
+  color: #ffffff !important;
+}
+.fr-public-header .fr-button-primary {
+  min-height: 42px;
+  padding-inline: 18px;
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 750;
+  text-shadow: 0 1px 1px rgba(0,0,0,.18);
+}
+.fr-public-header .fr-button-primary svg {
+  color: #ffffff !important;
+}
+.fr-public-header nav[aria-label="Main navigation"] {
+  gap: 30px;
+}
+.fr-public-header > div {
+  min-height: 82px;
+}
+.fr-public-header .fr-menu-trigger {
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px solid rgba(125,211,252,.45);
+  background: rgba(30,75,116,.35);
+}
+.fr-mobile-menu .fr-nav-link {
+  color: #f1f7ff !important;
+  font-size: 16px;
+  font-weight: 650;
+}
+.fr-mobile-menu .fr-nav-link:hover {
+  color: #72ddff !important;
+}
+@media (max-width: 767px) {
+  .fr-public-header > div { min-height: 70px; }
+}
