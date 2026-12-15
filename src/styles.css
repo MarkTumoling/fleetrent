@@ -570,3 +570,105 @@
     transition: none !important;
   }
 }
+
+
+/* Final visibility and spacing polish for public-page controls */
+.fr-hero__coordinates {
+  bottom: 44px;
+}
+.fr-hero__index {
+  bottom: 44px;
+}
+.fr-hero__actions .fr-button-primary svg,
+.fr-hero__actions .fr-text-link svg {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  stroke: currentColor;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .55));
+}
+
+/* Keep number-field steppers visible against the dark catalog controls */
+.fr-public main .fr-catalog-page input[type="number"] {
+  color-scheme: dark;
+}
+.fr-public main .fr-catalog-page input[type="number"]::-webkit-inner-spin-button,
+.fr-public main .fr-catalog-page input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+  filter: brightness(1.8);
+}
+
+/* Strong contrast for catalog reset and dropdown controls */
+.fr-public main .fr-catalog-page button {
+  color: #f4f8ff;
+}
+.fr-public main .fr-catalog-page button svg {
+  display: inline-block;
+  flex: 0 0 auto;
+  color: currentColor !important;
+  opacity: 1 !important;
+  stroke: currentColor;
+}
+.fr-public main .fr-catalog-page button.w-full {
+  min-height: 42px;
+  border: 1px solid #66809f;
+  background: #14263d;
+  color: #f4f8ff !important;
+  font-weight: 650;
+}
+.fr-public main .fr-catalog-page button.w-full:hover {
+  border-color: #55cfff;
+  background: #1a3857;
+  color: #ffffff !important;
+}
+
+/* Contact-page calls to action: readable labels and visible trailing icons */
+.fr-public main .fr-contact-page section a,
+.fr-public main .fr-contact-page section button {
+  color: #f8fbff !important;
+}
+.fr-public main .fr-contact-page section button {
+  min-height: 44px;
+  font-weight: 650;
+}
+.fr-public main .fr-contact-page section button[data-variant="outline"] {
+  border: 1px solid #7189a5;
+  background: #14263d;
+  color: #f4f8ff !important;
+}
+.fr-public main .fr-contact-page section button[data-variant="outline"]:hover {
+  border-color: #55cfff;
+  background: #1b3855;
+}
+.fr-public main .fr-contact-page section button svg {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin-left: 5px;
+  color: currentColor !important;
+  opacity: 1 !important;
+  stroke: currentColor;
+}
+.fr-public main .fr-contact-page section a[data-slot="button"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.fr-public main .fr-contact-page section a[data-slot="button"]:not([class*="outline"]) {
+  background: linear-gradient(110deg, #1768e8, #078fc8);
+  color: #ffffff !important;
+}
+.fr-public main .fr-contact-page section a[data-slot="button"][class*="outline"] {
+  border: 1px solid #7189a5;
+  background: #14263d;
+  color: #f4f8ff !important;
+}
+.fr-public main .fr-content-page a svg {
+  display: inline-block;
+  flex: 0 0 auto;
+  color: currentColor;
+  opacity: 1;
+}
