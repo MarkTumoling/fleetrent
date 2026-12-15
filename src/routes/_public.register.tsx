@@ -16,7 +16,7 @@ const STEPS = [
 
 function RegisterPage() {
   return (
-    <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+    <div className="fr-content-page fr-register-page mx-auto max-w-7xl px-5 py-12 sm:px-8">
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">
