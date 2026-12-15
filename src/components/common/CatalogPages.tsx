@@ -702,31 +702,53 @@ function CustomerReservationGate({ vehicle }: { vehicle: string }) {
 
   if (!isComplete) {
     return (
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-        <div className="mb-4 flex size-11 items-center justify-center rounded-full bg-amber-500/10 text-amber-600">
-          <ShieldCheck className="size-5" />
+      <section className="relative isolate overflow-hidden rounded-2xl border border-amber-200/70 bg-gradient-to-br from-amber-50 via-card to-card p-5 shadow-[0_18px_45px_-28px_rgba(120,83,24,0.35)] dark:border-amber-900/60 dark:from-amber-950/30 dark:via-card dark:to-card sm:p-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-amber-300/15 blur-3xl dark:bg-amber-500/10"
+        />
+        <div className="relative">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-amber-200/80 bg-amber-100/80 text-amber-700 shadow-sm dark:border-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+              <ShieldCheck className="size-6" />
+            </div>
+            <span className="inline-flex items-center rounded-full border border-amber-300/70 bg-amber-100/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+              Action required
+            </span>
+          </div>
+
+          <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
+            Profile completion
+          </p>
+          <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            Complete Your Profile Before Booking
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            You’re one step away. Add your personal information, valid ID, and driver’s license
+            details to continue with your reservation request.
+          </p>
+
+          <Button asChild className="mt-6 h-12 w-full justify-between rounded-xl px-5 shadow-sm">
+            <Link to="/portal/profile">
+              Complete Your Profile <ArrowRight className="size-4" />
+            </Link>
+          </Button>
+
+          <div className="mt-5 flex gap-3 rounded-xl border border-amber-200/70 bg-background/70 p-3.5 dark:border-amber-900/70 dark:bg-background/40">
+            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-400" />
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-foreground">Rental desk verification</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                Your completed profile must also be reviewed and verified by the FleetRent rental
+                desk before a reservation can be submitted.
+              </p>
+            </div>
+          </div>
+          <p className="mt-4 text-center text-[11px] text-muted-foreground">
+            Your information is handled securely.
+          </p>
         </div>
-
-        <h2 className="text-lg font-semibold text-foreground">
-          Complete Your Profile Before Booking
-        </h2>
-
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Please complete your personal information and driver's license details before requesting a
-          vehicle reservation.
-        </p>
-
-        <Button asChild className="mt-5 w-full">
-          <Link to="/portal/profile">
-            Complete your profile <ArrowRight />
-          </Link>
-        </Button>
-
-        <p className="mt-4 text-xs leading-5 text-muted-foreground">
-          Your profile must also be verified by the FleetRent rental desk before a reservation can
-          be submitted.
-        </p>
-      </div>
+      </section>
     );
   }
 
