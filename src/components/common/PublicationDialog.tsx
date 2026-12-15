@@ -17,7 +17,7 @@ export function PublicationDialog({ id, onClose }: { id: string; onClose: () => 
         if (!o) onClose();
       }}
     >
-      <DialogContent className="max-h-[90vh] overflow-y-auto">
+      <DialogContent className="fr-fleet-publication-dialog max-h-[90vh] overflow-y-auto">
         <DialogTitle>Public vehicle catalog</DialogTitle>
         <DialogDescription>
           Approve vehicle information and public-safe photos for visitors.
