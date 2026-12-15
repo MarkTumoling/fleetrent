@@ -7,4 +7,4 @@ export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{ title: "Account sign-in · FleetRent" }, { name: "description", content: "Sign in securely to your FleetRent account." }, { property: "og:title", content: "Account sign-in · FleetRent" }, { property: "og:description", content: "Sign in securely to your FleetRent account." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AuthPage,
 });
-function AuthPage() { const search = Route.useSearch(); return <main className="min-h-screen bg-background px-4 py-8"><div className="mx-auto max-w-md"><Brand /><AuthForm redirect={search.redirect} /></div></main>; }
+function AuthPage() { const search = Route.useSearch(); return <main className="fr-auth-page min-h-screen bg-background px-4 py-8"><div className="mx-auto max-w-md"><Brand /><AuthForm redirect={search.redirect} /></div></main>; }
