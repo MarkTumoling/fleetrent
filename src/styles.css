@@ -2892,3 +2892,87 @@ body:has(.fr-account-page) {
 .fr-portal-shell main [role="alert"] {
   color: #ffb4b4;
 }
+
+ 
+/* FleetRent customer identity and status contrast */
+.fr-portal-shell .fr-brand { gap: 10px !important; color: #f4f8ff !important; text-decoration: none; }
+.fr-portal-shell .fr-brand-mark {
+  width: 37px !important; height: 37px !important; border: 1px solid rgba(115, 218, 255, .62);
+  border-radius: 11px !important; background: linear-gradient(145deg, #176eaa, #103252) !important;
+  color: #c4f1ff !important; box-shadow: 0 6px 19px rgba(0, 137, 218, .25), inset 0 1px rgba(255,255,255,.16);
+}
+.fr-portal-shell .fr-brand-mark svg { width: 18px; height: 18px; filter: drop-shadow(0 0 5px rgba(100,220,255,.35)); }
+.fr-portal-shell .fr-brand-word { color: #f4f8ff !important; font-size: 18px; font-weight: 850; letter-spacing: -.045em; text-shadow: 0 2px 15px rgba(55,160,230,.16); }
+.fr-portal-shell .fr-customer-status {
+  min-height: 25px; align-items: center; gap: 6px; padding: 4px 10px !important;
+  border: 1px solid transparent; border-radius: 999px !important; font-size: 10px !important;
+  font-weight: 850 !important; letter-spacing: .055em; line-height: 1.2;
+  text-transform: uppercase; white-space: nowrap; box-shadow: inset 0 1px rgba(255,255,255,.06);
+}
+.fr-portal-shell .fr-customer-status--active,
+.fr-portal-shell .fr-customer-status--verified,
+.fr-portal-shell .fr-customer-status--approved,
+.fr-portal-shell .fr-customer-status--available,
+.fr-portal-shell .fr-customer-status--paid,
+.fr-portal-shell .fr-customer-status--completed {
+  border-color: rgba(65, 224, 169, .42) !important;
+  background: linear-gradient(110deg, rgba(16, 119, 91, .32), rgba(19, 82, 78, .38)) !important;
+  color: #75f0bd !important; text-shadow: 0 0 12px rgba(65,224,169,.18);
+}
+.fr-portal-shell .fr-customer-status--pending,
+.fr-portal-shell .fr-customer-status--unverified,
+.fr-portal-shell .fr-customer-status--overdue,
+.fr-portal-shell .fr-customer-status--partially-paid {
+  border-color: rgba(255, 193, 94, .4) !important;
+  background: rgba(121, 79, 25, .3) !important; color: #ffd18a !important;
+}
+.fr-portal-shell .fr-customer-status--rejected,
+.fr-portal-shell .fr-customer-status--cancelled,
+.fr-portal-shell .fr-customer-status--void,
+.fr-portal-shell .fr-customer-status--suspended,
+.fr-portal-shell .fr-customer-status--unavailable {
+  border-color: rgba(255, 126, 145, .38) !important;
+  background: rgba(125, 39, 57, .28) !important; color: #ffabb8 !important;
+}
+
+/* Premium mobile customer navigation drawer */
+.fr-portal-menu-trigger {
+  width: 40px !important; height: 40px !important; border: 1px solid rgba(111,190,245,.32) !important;
+  border-radius: 11px !important; background: linear-gradient(145deg,#173451,#0c2035) !important;
+  color: #8de1ff !important; box-shadow: 0 5px 15px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.07);
+}
+.fr-portal-menu-trigger:hover { border-color: rgba(103,216,255,.7) !important; background: #1a4262 !important; color: #fff !important; }
+.fr-portal-mobile-sheet {
+  width: min( min(84vw, 340px), 340px) !important; padding: 28px 20px 22px !important;
+  border-right: 1px solid rgba(105,190,245,.28) !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(26,126,192,.22), transparent 48%),
+    linear-gradient(155deg,#10263d 0%,#091727 58%,#071321 100%) !important;
+  color: #edf6ff !important; box-shadow: 24px 0 70px rgba(0,0,0,.48) !important;
+}
+.fr-portal-mobile-sheet > button[aria-label="Close"] {
+  top: 17px !important; right: 16px !important; width: 34px !important; height: 34px !important;
+  border: 1px solid rgba(129,190,230,.22); border-radius: 9px !important;
+  background: rgba(255,255,255,.045); color: #b8d4ec !important; opacity: 1 !important;
+}
+.fr-portal-mobile-sheet > button[aria-label="Close"]:hover { border-color: rgba(102,214,255,.55); background: rgba(48,139,190,.2); color: white !important; }
+.fr-portal-mobile-brand { padding: 3px 0 22px; border-bottom: 1px solid rgba(131,181,222,.15); }
+.fr-portal-mobile-caption { margin: 22px 0 12px 3px; color: #6fcff4; font-size: 9px; font-weight: 850; letter-spacing: .2em; }
+.fr-portal-mobile-nav { display: flex; flex-direction: column; gap: 7px; margin-top: 0 !important; }
+.fr-portal-mobile-link {
+  position: relative; display: flex; min-height: 47px; align-items: center; padding: 0 14px !important;
+  border: 1px solid transparent; border-radius: 10px !important; background: rgba(255,255,255,.025);
+  color: #b9cde2 !important; font-size: 13px !important; font-weight: 650 !important;
+  text-decoration: none; transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.fr-portal-mobile-link:hover { transform: translateX(2px); border-color: rgba(108,194,242,.2); background: rgba(40,112,161,.2) !important; color: #f4fbff !important; }
+.fr-portal-mobile-link.is-active {
+  border-color: rgba(89,204,255,.34) !important;
+  background: linear-gradient(100deg,rgba(25,119,183,.32),rgba(23,68,105,.28)) !important;
+  color: #8de3ff !important; box-shadow: inset 3px 0 #54d4ff, 0 7px 18px rgba(0,0,0,.13);
+}
+.fr-portal-mobile-footer {
+  position: absolute; right: 20px; bottom: 22px; left: 20px; padding-top: 16px;
+  border-top: 1px solid rgba(131,181,222,.14); color: #7892ad; font-size: 10px; font-weight: 650; letter-spacing: .04em;
+}
+.fr-portal-mobile-footer span { padding: 0 5px; color: #56cfff; }
