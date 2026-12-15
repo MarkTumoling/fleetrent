@@ -3024,3 +3024,162 @@ body:has(.fr-account-page) {
   color: #c4f1ff !important;
   box-shadow: 0 6px 19px rgba(0, 137, 218, .25), inset 0 1px rgba(255,255,255,.16);
 }
+
+
+/* Customer rental history: premium table and filters */
+.fr-portal-shell .fr-customer-rentals-page {
+  position: relative; isolation: isolate; color: #edf6ff !important;
+}
+.fr-portal-shell .fr-customer-rentals-page > [class*="grid"] {
+  gap: 15px !important; margin-top: 25px; padding: 19px;
+  border: 1px solid rgba(111,184,232,.22); border-radius: 15px;
+  background: linear-gradient(145deg,rgba(19,43,66,.88),rgba(9,25,42,.92));
+  box-shadow: 0 12px 30px rgba(0,0,0,.16);
+}
+.fr-portal-shell .fr-customer-rentals-page label {
+  color: #bcd0e5 !important; font-size: 11px !important; font-weight: 750;
+}
+.fr-portal-shell .fr-customer-rentals-page input,
+.fr-portal-shell .fr-customer-rentals-page [role="combobox"] {
+  min-height: 42px; border: 1px solid rgba(127,180,222,.3) !important;
+  border-radius: 9px !important; background: #091a2c !important; color: #f2f8ff !important;
+}
+.fr-portal-shell .fr-customer-rentals-page [data-slot="table-container"] {
+  overflow-x: auto; border: 1px solid rgba(111,184,232,.22); border-radius: 14px;
+  background: linear-gradient(145deg,#10243a,#0b1b2d);
+  box-shadow: 0 14px 32px rgba(0,0,0,.18);
+}
+.fr-portal-shell .fr-customer-rentals-page table { min-width: 650px; color: #eaf4ff !important; }
+.fr-portal-shell .fr-customer-rentals-page thead th {
+  padding: 14px 16px !important; background: #1a3049 !important;
+  color: #a9c8e4 !important; font-size: 10px !important; font-weight: 850;
+  letter-spacing: .09em; text-transform: uppercase;
+}
+.fr-portal-shell .fr-customer-rentals-page tbody tr { background: rgba(13,32,52,.92) !important; }
+.fr-portal-shell .fr-customer-rentals-page tbody tr:nth-child(even) { background: rgba(19,42,66,.92) !important; }
+.fr-portal-shell .fr-customer-rentals-page tbody tr:hover { background: #1a3b59 !important; }
+.fr-portal-shell .fr-customer-rentals-page tbody td {
+  padding: 15px 16px !important; color: #e4f0fc !important; font-size: 12px;
+}
+.fr-portal-shell .fr-customer-rentals-page tbody td:first-child { color: #82dcff !important; font-weight: 750; }
+
+/* Fleet table row actions */
+.fr-staff-shell .fr-fleet-row-actions { align-items: center; gap: 7px !important; min-width: 260px; }
+.fr-staff-shell .fr-fleet-row-actions .fr-fleet-action {
+  min-height: 32px !important; padding: 0 11px !important; border-radius: 8px !important;
+  border: 1px solid rgba(111,190,245,.38) !important;
+  background: linear-gradient(145deg,#183754,#10263d) !important;
+  color: #eaf6ff !important; font-size: 10px !important; font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.06);
+  transition: transform .18s ease, border-color .18s ease, filter .18s ease;
+}
+.fr-staff-shell .fr-fleet-row-actions .fr-fleet-action:hover {
+  transform: translateY(-1px); border-color: #70dcff !important; filter: brightness(1.12);
+  color: #fff !important; box-shadow: 0 7px 17px rgba(0,120,200,.2);
+}
+.fr-staff-shell .fr-fleet-action-edit { border-color: rgba(99,181,255,.5) !important; color: #a9dcff !important; }
+.fr-staff-shell .fr-fleet-action-photos { border-color: rgba(110,216,255,.42) !important; color: #91e5ff !important; }
+.fr-staff-shell .fr-fleet-action-availability { border-color: rgba(91,222,177,.4) !important; color: #8cebc5 !important; }
+.fr-staff-shell .fr-fleet-action-publication { border-color: rgba(190,157,255,.4) !important; color: #d0baff !important; }
+
+/* Fleet edit, photos, availability and publication dialogs */
+.fr-staff-dialog,
+.fr-fleet-edit-dialog,
+.fr-fleet-photos-dialog,
+.fr-fleet-availability-dialog,
+.fr-fleet-publication-dialog,
+.fr-handover-dialog {
+  border: 1px solid rgba(112,184,231,.3) !important; border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(31,124,190,.2),transparent 45%),
+    linear-gradient(150deg,#142b43 0%,#0a1a2c 72%,#081625 100%) !important;
+  color: #edf6ff !important; box-shadow: 0 28px 80px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.06) !important;
+}
+.fr-fleet-edit-dialog > div:first-child,
+.fr-fleet-photos-dialog > div:first-child,
+.fr-fleet-availability-dialog > div:first-child,
+.fr-fleet-publication-dialog > div:first-child,
+.fr-handover-dialog > div:first-child { color: #f4f9ff !important; }
+.fr-fleet-edit-dialog [data-slot="label"],
+.fr-fleet-photos-dialog label,
+.fr-fleet-publication-dialog label,
+.fr-fleet-availability-dialog label,
+.fr-handover-dialog label,
+.fr-handover-dialog legend { color: #d8e9f8 !important; font-size: 12px !important; font-weight: 750 !important; }
+.fr-fleet-edit-dialog input,
+.fr-fleet-edit-dialog textarea,
+.fr-fleet-edit-dialog [role="combobox"],
+.fr-fleet-photos-dialog input:not([type="checkbox"]),
+.fr-fleet-publication-dialog input,
+.fr-fleet-availability-dialog textarea,
+.fr-fleet-availability-dialog [role="combobox"],
+.fr-handover-dialog input,
+.fr-handover-dialog textarea,
+.fr-handover-dialog [role="combobox"] {
+  border: 1px solid rgba(130,184,226,.32) !important; border-radius: 9px !important;
+  background: #081a2c !important; color: #f2f8ff !important;
+}
+.fr-fleet-edit-dialog input:focus,
+.fr-fleet-edit-dialog textarea:focus,
+.fr-fleet-photos-dialog input:focus,
+.fr-fleet-availability-dialog textarea:focus,
+.fr-handover-dialog input:focus,
+.fr-handover-dialog textarea:focus {
+  border-color: #62d6ff !important; outline: none !important;
+  box-shadow: 0 0 0 3px rgba(65,183,245,.14) !important;
+}
+.fr-fleet-edit-dialog [data-slot="dialog-title"],
+.fr-fleet-photos-dialog [data-slot="dialog-title"],
+.fr-fleet-publication-dialog [data-slot="dialog-title"],
+.fr-fleet-availability-dialog [data-slot="dialog-title"],
+.fr-handover-dialog [data-slot="dialog-title"] { color: #f4f9ff !important; font-size: 19px !important; font-weight: 850 !important; letter-spacing: -.025em; }
+.fr-fleet-edit-dialog [data-slot="dialog-description"],
+.fr-fleet-photos-dialog [data-slot="dialog-description"],
+.fr-fleet-publication-dialog [data-slot="dialog-description"],
+.fr-fleet-availability-dialog [data-slot="dialog-description"],
+.fr-handover-dialog [data-slot="dialog-description"] { color: #9db7d0 !important; font-size: 11px !important; }
+.fr-fleet-photos-dialog article,
+.fr-fleet-publication-dialog label,
+.fr-handover-dialog fieldset,
+.fr-handover-dialog form > div:has(textarea) {
+  border-color: rgba(126,177,220,.22) !important; border-radius: 11px;
+  background: rgba(5,19,33,.42); color: #eaf4ff;
+}
+.fr-fleet-photos-dialog article img,
+.fr-fleet-publication-dialog img { border-radius: 9px 9px 0 0; }
+.fr-fleet-edit-dialog form > div:last-of-type,
+.fr-fleet-photos-dialog form,
+.fr-fleet-availability-dialog form > div:last-of-type,
+.fr-handover-dialog form > div:last-of-type {
+  border-color: rgba(126,177,220,.2) !important;
+}
+.fr-fleet-edit-dialog button[type="submit"],
+.fr-fleet-photos-dialog button[type="submit"],
+.fr-fleet-publication-dialog button:not([data-variant="outline"]),
+.fr-fleet-availability-dialog button[type="submit"],
+.fr-handover-dialog button[type="submit"] {
+  border: 1px solid rgba(123,222,255,.58) !important; border-radius: 9px !important;
+  background: linear-gradient(105deg,#1768e8,#078fc8) !important; color: #fff !important;
+  font-weight: 850 !important; box-shadow: 0 8px 20px rgba(0,112,232,.22),inset 0 1px rgba(255,255,255,.15) !important;
+}
+.fr-fleet-edit-dialog button[type="button"],
+.fr-fleet-photos-dialog button[variant="outline"],
+.fr-fleet-availability-dialog button[type="button"],
+.fr-handover-dialog button[type="button"] {
+  border-color: rgba(125,181,225,.35) !important; background: rgba(255,255,255,.045) !important; color: #dcecff !important;
+}
+.fr-fleet-photos-dialog .border-t { border-color: rgba(126,177,220,.2) !important; }
+.fr-fleet-photos-dialog article .p-3 { color: #eaf4ff; }
+.fr-fleet-publication-dialog p,
+.fr-fleet-photos-dialog p,
+.fr-fleet-availability-dialog p,
+.fr-handover-dialog p { color: #b6cbe0; }
+.fr-fleet-publication-dialog [role="alert"],
+.fr-fleet-availability-dialog [role="alert"],
+.fr-handover-dialog [role="alert"] { color: #ffb5bd !important; }
+.fr-return-dialog [data-slot="dialog-title"] { color: #8de3ff !important; }
+@media(max-width:639px) {
+  .fr-portal-shell .fr-customer-rentals-page > [class*="grid"] { padding: 14px; }
+  .fr-staff-shell .fr-fleet-row-actions { min-width: 230px; }
+  .fr-fleet-edit-dialog,.fr-fleet-photos-dialog,.fr-fleet-publication-dialog,.fr-fleet-availability-dialog,.fr-handover-dialog { width: calc(100vw - 24px) !important; max-width: calc(100vw - 24px) !important; padding: 20px !important; border-radius: 15px !important; }
+}
