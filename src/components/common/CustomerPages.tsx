@@ -427,10 +427,12 @@ export function CustomerProfile() {
       const extension = licenseFile.type === "image/jpeg" ? "jpg" : "png";
       const path = `${authData.user.id}/${crypto.randomUUID()}.${extension}`;
 
-      const upload = await supabase.storage.from("customer-licenses").upload(path, licenseFile, {
-        upsert: false,
-        contentType: licenseFile.type,
-      });
+      const upload = await supabase.storage
+        .from("customer-licenses")
+        .upload(path, licenseFile, {
+          upsert: false,
+          contentType: licenseFile.type,
+        });
 
       if (upload.error) {
         throw new Error("License upload failed. Please try again.");
@@ -455,7 +457,9 @@ export function CustomerProfile() {
       setLicenseFile(null);
       toast.success("Driver's license uploaded successfully.");
     } catch (error) {
-      setLicenseError(error instanceof Error ? error.message : "License upload failed.");
+      setLicenseError(
+        error instanceof Error ? error.message : "License upload failed.",
+      );
     } finally {
       setLicenseBusy(false);
     }
@@ -496,7 +500,9 @@ export function CustomerProfile() {
           ].map(([label, value]) => (
             <div key={label}>
               <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="mt-2 wrap-break-words font-medium">{value ?? "Not provided"}</dd>
+              <dd className="mt-2 wrap-break-words font-medium">
+                {value ?? "Not provided"}
+              </dd>
             </div>
           ))}
         </dl>
