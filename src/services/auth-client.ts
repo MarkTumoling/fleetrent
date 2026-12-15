@@ -52,7 +52,7 @@ export async function changeAccountPassword(
 ) {
   const next = passwordSchema.parse(password);
   if (!currentPassword) throw new Error("Enter your current password.");
-  if (!/^\\d{6}$/.test(nonce)) throw new Error("Enter the 6-digit email verification code.");
+  if (!/^\d{6}$/.test(nonce)) throw new Error("Enter the 6-digit email verification code.");
 
   const { error } = await supabase.auth.updateUser({
     password: next,
