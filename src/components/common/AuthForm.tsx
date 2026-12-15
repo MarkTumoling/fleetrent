@@ -10,6 +10,7 @@ import { signIn } from "@/services/auth.functions";
 import { acceptSession, registerAccount, requestPasswordReset } from "@/services/auth-client";
 import { accessQueryOptions } from "@/services/access-query";
 import { signInSchema, signUpSchema, safeDestination } from "@/lib/auth-schemas";
+import { canAccessAny } from "@/lib/permissions";
 import { emailSchema } from "@/lib/schemas";
 import { useSession } from "./SessionContext";
 import { useSignOut } from "./useSignOut";
@@ -47,7 +48,18 @@ export function AuthForm({ redirect, initialMode }: { redirect?: string | undefi
       } else { await acceptSession(await login({ data: { email, password } })); setPassword(""); }
       const access = await queryClient.fetchQuery(accessQueryOptions);
       const requested = safeDestination(redirect);
-      const destination = access.profile.status !== "active" ? "/account-status" : requested ?? (access.roles.some(role => role !== "customer") ? "/staff" : "/portal");
+      const requestedPath = requested?.split(/[?#]/, 1)[0] ?? "";
+      const requestedIsStaff = requestedPath === "/staff" || requestedPath.startsWith("/staff/");
+      const requestedIsPortal = requestedPath === "/portal" || requestedPath.startsWith("/portal/");
+      const requestedAllowed = Boolean(requested) && (
+        requestedIsStaff ? canAccessAny(access.roles, requestedPath) :
+        requestedIsPortal ? access.roles.includes("customer") :
+        true
+      );
+      const defaultDestination = access.roles.some(role => role !== "customer") ? "/staff" :
+        access.roles.includes("customer") ? "/portal" : "/account-status";
+      const destination = access.profile.status !== "active" ? "/account-status" :
+        requestedAllowed ? requested! : defaultDestination;
       await navigate({ to: destination, replace: true });
       toast.success("Signed in.");
     } catch (cause) {
