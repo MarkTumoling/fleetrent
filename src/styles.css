@@ -1471,3 +1471,54 @@
     transition: none !important;
   }
 }
+
+
+/* Compact staff tables so column labels and values fit cleanly in the viewport */
+.fr-staff-shell main table {
+  width: 100%;
+  table-layout: auto;
+}
+.fr-staff-shell main table thead th {
+  padding: 10px 12px !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+.fr-staff-shell main table tbody td {
+  padding: 10px 12px !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+  vertical-align: middle;
+}
+.fr-staff-shell main table tbody td button {
+  min-height: 30px;
+  padding: 5px 10px;
+  font-size: 11px;
+}
+.fr-staff-shell main table th button {
+  min-height: 26px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.fr-staff-shell main table th button:hover:not(:disabled) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+@media (max-width: 900px) {
+  .fr-staff-shell main table thead th {
+    padding: 9px 10px !important;
+    font-size: 10.5px !important;
+  }
+  .fr-staff-shell main table tbody td {
+    padding: 9px 10px !important;
+    font-size: 11.5px !important;
+  }
+}
