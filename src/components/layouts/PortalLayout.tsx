@@ -30,8 +30,8 @@ export function PortalLayout() {
   const [open, setOpen] = useState(false);
   const signOut = useSignOut();
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-30 border-b bg-card">
+    <div className="fr-portal-shell min-h-screen">
+      <header className="fr-portal-topbar sticky top-0 z-30 border-b bg-card">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -108,7 +108,7 @@ export function PortalLayout() {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <main className="fr-portal-main mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <Outlet />
       </main>
     </div>
