@@ -1761,3 +1761,44 @@
   .fr-settings-session { align-items: flex-start; flex-direction: column; }
   .fr-notifications-count { min-width: 62px; min-height: 62px; }
 }
+
+
+/* Remove the default light canvas behind authenticated settings pages */
+.fr-staff-shell main:has(> .fr-account-page),
+.fr-staff-shell main:has(> .fr-notifications-page),
+.fr-portal-shell main:has(> .fr-account-page),
+.fr-portal-shell main:has(> .fr-notifications-page) {
+  min-height: calc(100vh - 64px);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(18, 103, 170, .17), transparent 42%),
+    radial-gradient(ellipse at 92% 82%, rgba(0, 132, 190, .10), transparent 38%),
+    linear-gradient(145deg, #071321 0%, #0a192b 48%, #0c1d31 100%) !important;
+  color: #edf5ff !important;
+}
+.fr-staff-shell main:has(> .fr-account-page) > .fr-account-page,
+.fr-staff-shell main:has(> .fr-notifications-page) > .fr-notifications-page,
+.fr-portal-shell main:has(> .fr-account-page) > .fr-account-page,
+.fr-portal-shell main:has(> .fr-notifications-page) > .fr-notifications-page {
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(100vh - 112px);
+  margin: 0 auto;
+  padding: 8px 0 32px;
+  background: transparent !important;
+}
+.fr-settings-panel,
+.fr-notifications-content {
+  background: linear-gradient(145deg, rgba(18, 35, 55, .98), rgba(8, 22, 37, .99)) !important;
+  border-color: rgba(102, 174, 225, .28) !important;
+}
+.fr-notifications-table [data-slot="table-container"] {
+  background: transparent !important;
+}
+.fr-notifications-table table,
+.fr-notifications-table thead,
+.fr-notifications-table tbody {
+  background: transparent !important;
+}
+.fr-notifications-table tbody tr:hover {
+  background: #1b3854 !important;
+}
