@@ -39,7 +39,7 @@ function Page() {
 
   return (
     <main className="fr-notifications-page mx-auto max-w-6xl">
-      <Button asChild variant="outline" className="fr-page-back mb-5">
+      <Button asChild variant="outline" className="fr-page-back fr-page-back-spaced mb-5">
         <Link to={backTo}><ArrowLeft className="mr-2 h-4 w-4" />Back to dashboard</Link>
       </Button>
       <section className="fr-notifications-hero">
@@ -47,7 +47,7 @@ function Page() {
         <div><p className="fr-settings-eyebrow">YOUR ACTIVITY</p><h1>Notifications</h1><p>Stay up to date with reservation and account activity.</p></div>
         <div className="fr-notifications-count"><span>{data.total}</span><small>Total alerts</small></div>
       </section>
-      <section className="fr-notifications-content">
+      <section className="fr-notifications-content fr-notifications-inbox">
         <div className="fr-notifications-toolbar">
           <div className="fr-notifications-toolbar-title"><Inbox className="h-5 w-5" /><div><h2>Notification inbox</h2><p>Updates connected to your FleetRent account.</p></div></div>
         </div>
