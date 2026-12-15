@@ -1309,3 +1309,77 @@
   background: rgba(82, 171, 231, .16);
   color: #ffffff !important;
 }
+
+
+/* Premium dashboard iconography and staff profile avatar contrast */
+.fr-dashboard svg {
+  color: #75dcff !important;
+  opacity: 1 !important;
+}
+.fr-dashboard svg :is(path,circle,rect,line,polyline,polygon) {
+  stroke: #75dcff !important;
+  opacity: 1 !important;
+}
+.fr-dashboard > .grid > a > div svg,
+.fr-dashboard > .grid > div svg {
+  filter: drop-shadow(0 0 7px rgba(66, 190, 255, .28));
+}
+.fr-staff-topbar [data-slot="avatar-fallback"] {
+  border: 1px solid rgba(105, 207, 255, .55);
+  background: linear-gradient(145deg, #1b4c78, #102b49) !important;
+  color: #f3f9ff !important;
+  box-shadow: 0 0 18px rgba(44, 155, 235, .2);
+}
+.fr-staff-topbar [data-slot="avatar-fallback"] svg {
+  color: #8be2ff !important;
+  stroke: currentColor !important;
+}
+
+/* Staff dialogs: prevent white-on-white forms and make review/manage panels cohesive */
+.fr-staff-dialog {
+  border: 1px solid rgba(105, 190, 245, .34) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(31, 119, 205, .18), transparent 42%),
+    linear-gradient(145deg, #14263d, #0a1627) !important;
+  color: #edf5ff !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .58), 0 0 38px rgba(0, 132, 255, .12) !important;
+}
+.fr-staff-dialog :is(h2,h3,h4,label,dt) {
+  color: #f4f8ff !important;
+}
+.fr-staff-dialog [data-slot="dialog-description"],
+.fr-staff-dialog .text-muted-foreground {
+  color: #afc2d9 !important;
+}
+.fr-staff-dialog :is(p,span,dd,li) {
+  color: #dce9f8;
+}
+.fr-staff-dialog :is(input,textarea,select,[role="combobox"]) {
+  border-color: rgba(132, 183, 229, .34) !important;
+  background: #09182a !important;
+  color: #f4f8ff !important;
+}
+.fr-staff-dialog input::placeholder,
+.fr-staff-dialog textarea::placeholder {
+  color: #91a8c2 !important;
+}
+.fr-staff-dialog [data-slot="form-item"],
+.fr-staff-dialog section {
+  border-color: rgba(132, 183, 229, .2);
+}
+.fr-staff-dialog button[data-slot="button"][class*="border"] {
+  border-color: rgba(111, 190, 245, .48) !important;
+  background: linear-gradient(135deg, #1b3858, #142a43) !important;
+  color: #f2f8ff !important;
+}
+.fr-staff-dialog button[data-slot="button"][class*="border"] svg {
+  color: #7bdcff !important;
+}
+.fr-staff-dialog button[aria-label="Close"] {
+  color: #d6e7f8 !important;
+}
+.fr-staff-dialog [data-slot="dialog-footer"] {
+  border-top: 1px solid rgba(132, 183, 229, .18);
+  padding-top: 16px;
+}
