@@ -2976,3 +2976,29 @@ body:has(.fr-account-page) {
   border-top: 1px solid rgba(131,181,222,.14); color: #7892ad; font-size: 10px; font-weight: 650; letter-spacing: .04em;
 }
 .fr-portal-mobile-footer span { padding: 0 5px; color: #56cfff; }
+
+
+/* High-visibility action for marking notifications as read */
+.fr-notifications-inbox .fr-notification-mark-read {
+  min-height: 34px !important; padding: 0 13px !important;
+  border: 1px solid rgba(105, 211, 255, .55) !important; border-radius: 9px !important;
+  background: linear-gradient(110deg, #1768e8, #087fae) !important;
+  color: #ffffff !important; font-size: 11px !important; font-weight: 800 !important;
+  letter-spacing: .015em; white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 111, 218, .2), inset 0 1px rgba(255,255,255,.17) !important;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease !important;
+}
+.fr-notifications-inbox .fr-notification-mark-read:hover:not(:disabled) {
+  transform: translateY(-1px); filter: brightness(1.13);
+  border-color: #8be6ff !important; color: #fff !important;
+  box-shadow: 0 9px 21px rgba(0, 132, 235, .3), 0 0 0 3px rgba(69, 190, 255, .09) !important;
+}
+.fr-notifications-inbox .fr-notification-mark-read:focus-visible {
+  outline: 2px solid #79ddff !important; outline-offset: 3px;
+}
+.fr-notifications-inbox .fr-notification-mark-read:disabled {
+  opacity: .55 !important; cursor: not-allowed;
+}
+@media (max-width: 639px) {
+  .fr-notifications-inbox .fr-notification-mark-read { min-height: 36px !important; padding: 0 11px !important; }
+}
