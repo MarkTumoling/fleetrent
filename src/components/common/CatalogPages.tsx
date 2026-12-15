@@ -706,7 +706,7 @@ function CustomerReservationGate({ vehicle }: { vehicle: string }) {
     const hasLicenseDocument = Boolean(c?.license_image_path);
 
     return (
-      <section className="relative isolate overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_20px_55px_-35px_rgba(15,23,42,0.45)] dark:border-slate-700 dark:bg-slate-950 sm:p-6">
+      <section className="relative isolate overflow-hidden rounded-2xl border border-slate-800 bg-black p-5 shadow-[0_20px_55px_-35px_rgba(15,23,42,0.45)] dark:border-slate-800 dark:bg-black sm:p-6">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-amber-300/20 blur-3xl dark:bg-amber-400/10"
@@ -721,30 +721,30 @@ function CustomerReservationGate({ vehicle }: { vehicle: string }) {
             </span>
           </div>
 
-          <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+          <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-400">
             FleetRent customer requirements
           </p>
-          <h2 className="mt-2 text-xl font-bold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-2xl">
+          <h2 className="mt-2 text-xl font-bold leading-tight tracking-tight text-white dark:text-white sm:text-2xl">
             {needsProfile
               ? "Complete your profile to continue"
               : "Your identity needs to be verified"}
           </h2>
-          <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+          <p className="mt-3 text-sm leading-6 text-slate-300 dark:text-slate-300">
             {needsProfile
               ? "Add your personal details, valid ID information, and driver's license details. The rental desk must verify your customer profile before you can submit a reservation."
               : "Your required profile details are complete. The FleetRent rental desk must review and verify your identity before you can submit a reservation."}
           </p>
 
-          <div className="mt-5 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div className="mt-5 space-y-3 rounded-xl border border-slate-800 bg-zinc-950 p-4 dark:border-slate-800 dark:bg-zinc-950">
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[11px] font-bold text-slate-700 dark:bg-slate-700 dark:text-slate-100">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-[11px] font-bold text-slate-200 dark:bg-zinc-800 dark:text-slate-200">
                 1
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <p className="text-sm font-semibold text-white dark:text-white">
                   Customer details
                 </p>
-                <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs leading-5 text-slate-400 dark:text-slate-400">
                   {needsProfile
                     ? "Complete all required personal and identification fields."
                     : "Your required profile information has been provided."}
@@ -752,32 +752,32 @@ function CustomerReservationGate({ vehicle }: { vehicle: string }) {
               </div>
               {isComplete && <CheckCircle2 className="ml-auto mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
             </div>
-            <div className="h-px bg-slate-200 dark:bg-slate-800" />
+            <div className="h-px bg-zinc-800 dark:bg-zinc-800" />
             <div className="flex items-start gap-3">
               <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-900 dark:bg-amber-300/15 dark:text-amber-200">
                 2
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <p className="text-sm font-semibold text-white dark:text-white">
                   Driver's license review
                 </p>
-                <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs leading-5 text-slate-400 dark:text-slate-400">
                   {hasLicenseDocument
                     ? "Your license document is uploaded and can be reviewed by the rental desk."
                     : "Upload a clear JPEG or PNG image of your driver's license from your profile."}
                 </p>
               </div>
             </div>
-            <div className="h-px bg-slate-200 dark:bg-slate-800" />
+            <div className="h-px bg-zinc-800 dark:bg-zinc-800" />
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[11px] font-bold text-slate-700 dark:bg-slate-700 dark:text-slate-100">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-[11px] font-bold text-slate-200 dark:bg-zinc-800 dark:text-slate-200">
                 3
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <p className="text-sm font-semibold text-white dark:text-white">
                   Rental desk verification
                 </p>
-                <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-xs leading-5 text-slate-400 dark:text-slate-400">
                   Reservation requests become available after your customer identity is verified.
                 </p>
               </div>
@@ -793,7 +793,7 @@ function CustomerReservationGate({ vehicle }: { vehicle: string }) {
               <ArrowRight className="size-4" />
             </Link>
           </Button>
-          <p className="mt-4 text-center text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          <p className="mt-4 text-center text-[11px] font-medium text-slate-400 dark:text-slate-400">
             Your personal and identification details are handled securely.
           </p>
         </div>
