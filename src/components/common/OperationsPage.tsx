@@ -93,9 +93,9 @@ export function OperationsPage({
     if (kind === "penalties" && has("finance_officer") && row.status !== "waived")
       buttons.push({ label: "Waive", onClick: () => setAction({ row, action: "waive" }) });
     return buttons.length ? (
-      <div className="flex flex-wrap gap-1">
+      <div className={kind === "fleet" ? "fr-fleet-row-actions flex flex-wrap gap-2" : "flex flex-wrap gap-1"}>
         {buttons.map((b) => (
-          <Button key={b.label} size="sm" variant="outline" onClick={b.onClick}>
+          <Button key={b.label} size="sm" variant="outline" className={kind === "fleet" ? `fr-fleet-action fr-fleet-action-${b.label.toLowerCase()}` : undefined} onClick={b.onClick}>
             {b.label}
           </Button>
         ))}
