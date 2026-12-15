@@ -2779,3 +2779,116 @@ body:has(.fr-account-page) {
   .fr-account-access-card { padding: 25px 21px !important; border-radius: 17px; }
   .fr-account-access-brand { margin-bottom: 25px; }
 }
+
+
+/* Customer portal: mirror the staff workspace styling across every customer page */
+.fr-portal-shell {
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(25, 104, 190, .09), transparent 38%),
+    #080f1d !important;
+  color: #eaf2ff !important;
+}
+.fr-portal-shell .fr-portal-main {
+  min-height: calc(100vh - 64px);
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(25, 104, 190, .09), transparent 38%),
+    #080f1d !important;
+  color: #eaf2ff !important;
+}
+.fr-portal-shell main :is(h1,h2,h3,h4,h5,h6) {
+  color: #f4f8ff !important;
+}
+.fr-portal-shell main :is(p,small,dt,dd,label,li),
+.fr-portal-shell main .text-muted-foreground,
+.fr-portal-shell main .text-secondary-foreground {
+  color: #b7c8dd !important;
+}
+.fr-portal-shell main .text-foreground,
+.fr-portal-shell main .text-navy,
+.fr-portal-shell main .font-semibold,
+.fr-portal-shell main .font-medium {
+  color: #f0f6ff !important;
+}
+.fr-portal-shell main .bg-card,
+.fr-portal-shell main [class~="bg-white"],
+.fr-portal-shell main [class~="bg-background"] {
+  background-color: #111f33 !important;
+  color: #edf5ff !important;
+}
+.fr-portal-shell main .bg-muted,
+.fr-portal-shell main .bg-muted\/60,
+.fr-portal-shell main .bg-secondary {
+  background-color: #1a2b42 !important;
+  color: #dce9f8 !important;
+}
+.fr-portal-shell main [class~="border"],
+.fr-portal-shell main .border-t,
+.fr-portal-shell main .border-b,
+.fr-portal-shell main .border-y {
+  border-color: rgba(132, 170, 215, .2) !important;
+}
+.fr-portal-shell main input,
+.fr-portal-shell main textarea,
+.fr-portal-shell main select,
+.fr-portal-shell main [role="combobox"] {
+  border-color: rgba(133, 170, 211, .3) !important;
+  background-color: #0b192b !important;
+  color: #f2f7ff !important;
+}
+.fr-portal-shell main input::placeholder,
+.fr-portal-shell main textarea::placeholder {
+  color: #91a6c0 !important;
+  opacity: 1;
+}
+.fr-portal-shell main table {
+  color: #eaf2ff !important;
+}
+.fr-portal-shell main thead th {
+  background-color: #192b43 !important;
+  color: #dceaff !important;
+}
+.fr-portal-shell main tbody tr {
+  background-color: #101d30 !important;
+  color: #eaf2ff !important;
+}
+.fr-portal-shell main tbody tr:nth-child(even) {
+  background-color: #132239 !important;
+}
+.fr-portal-shell main tbody tr:hover {
+  background-color: #1a304b !important;
+}
+.fr-portal-shell main tbody td {
+  color: #e6effb !important;
+}
+.fr-portal-shell main button[data-slot="button"][class*="border"] {
+  border-color: rgba(111, 190, 245, .48) !important;
+  background: linear-gradient(135deg, #1b3858, #142a43) !important;
+  color: #f2f8ff !important;
+  font-weight: 650;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, .18), inset 0 1px rgba(255,255,255,.06);
+}
+.fr-portal-shell main button[data-slot="button"][class*="border"]:hover:not(:disabled) {
+  border-color: #63d4ff !important;
+  background: linear-gradient(135deg, #24517b, #193b5c) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(0, 126, 220, .2);
+  transform: translateY(-1px);
+}
+.fr-portal-shell main button[data-slot="button"][class*="border"] svg {
+  color: #7bdcff !important;
+  stroke: currentColor;
+}
+.fr-portal-shell main button[data-slot="button"][class*="border"]:disabled {
+  background: #1a2b40 !important;
+  color: #9db0c7 !important;
+  opacity: .72;
+}
+.fr-portal-shell main a {
+  color: #8bdcff;
+}
+.fr-portal-shell main a:hover {
+  color: #ffffff;
+}
+.fr-portal-shell main [role="alert"] {
+  color: #ffb4b4;
+}
