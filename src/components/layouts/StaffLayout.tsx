@@ -87,7 +87,7 @@ export function StaffLayout() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild><Link to="/account-settings">Account settings</Link></DropdownMenuItem>
                 {canAccessAny(roles, "/staff/settings") && <DropdownMenuItem asChild><Link to="/staff/settings">System settings</Link></DropdownMenuItem>}
-                <DropdownMenuItem onClick={() => void signOut()}>Sign out</DropdownMenuItem>
+                <DropdownMenuItem className="fr-signout-menu-item" onClick={() => void signOut()}><LogOut className="mr-2 size-4" />Sign out</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
