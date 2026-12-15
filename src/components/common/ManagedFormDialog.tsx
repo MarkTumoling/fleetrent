@@ -173,8 +173,8 @@ function ManagedForm({
                   value={String(values[f.name] ?? "")}
                   onChange={(e) => {
                     const raw = e.target.value;
-                    const next = ["phone", "contact_phone"].includes(f.name) ? raw.replace(/\\D/g, "").slice(0, 11) :
-                      f.name === "id_number" && ["national_id", "umid"].includes(String(values.id_type)) ? raw.replace(/\\D/g, "").slice(0, String(values.id_type) === "national_id" ? 16 : 12) :
+                    const next = ["phone", "contact_phone"].includes(f.name) ? raw.replace(/\D/g, "").slice(0, 11) :
+                      f.name === "id_number" && ["national_id", "umid"].includes(String(values.id_type)) ? raw.replace(/\D/g, "").slice(0, String(values.id_type) === "national_id" ? 16 : 12) :
                       f.name === "id_number" ? raw.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, values.id_type === "passport" ? 9 : 30) :
                       f.name === "license_number" ? raw.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 20) : raw;
                     set(f.name, next);
