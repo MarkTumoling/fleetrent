@@ -239,7 +239,7 @@ function InspectionDetails({ row, close }: { row: InspectionRow; close: () => vo
         if (!o) close();
       }}
     >
-      <DialogContent className="max-h-[85dvh] overflow-y-auto">
+      <DialogContent className="fr-inspection-dialog max-h-[85dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
             {row.plate} · {words(row.type)}
@@ -248,7 +248,7 @@ function InspectionDetails({ row, close }: { row: InspectionRow; close: () => vo
             {row.rental} · {formatDateTime(row.date)}
           </DialogDescription>
         </DialogHeader>
-        <dl className="grid grid-cols-2 gap-2 text-sm">
+        <dl className="fr-inspection-details grid grid-cols-2 gap-2 text-sm">
           <dt>Odometer</dt>
           <dd>{row.odometer.toLocaleString()} km</dd>
           <dt>Fuel</dt>
@@ -264,7 +264,7 @@ function InspectionDetails({ row, close }: { row: InspectionRow; close: () => vo
         ) : !q.data?.length ? (
           <EmptyState title="No checklist items" />
         ) : (
-          <ul className="divide-y">
+          <ul className="fr-inspection-checklist divide-y">
             {q.data.map((i) => (
               <li key={i.id} className="py-3">
                 <div className="flex justify-between gap-3 text-sm">
@@ -561,7 +561,7 @@ export function ReportsPage() {
       <PageHeader
         title="Reports"
         actions={
-          <Button variant="outline" onClick={download}>
+          <Button variant="outline" className="fr-export-figures" onClick={download}>
             <Download />
             Export figures
           </Button>
