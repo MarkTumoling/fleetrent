@@ -32,7 +32,7 @@ import type { CustomerSearch } from "@/lib/customer-schemas";
 export function CustomerOverview() {
   const { data } = useSuspenseQuery(overviewOptions);
   return (
-    <div className="fr-dashboard">
+    <div className="fr-dashboard fr-customer-dashboard">
       <PageHeader
         title="Your next journey starts here"
         description="Welcome to your FleetRent account."
@@ -47,7 +47,7 @@ export function CustomerOverview() {
         />
         <KpiCard label="Completed rentals" value={data.completed} icon={CheckCircle2} />
       </div>
-      <section className="mt-12 border-y py-8">
+      <section className="fr-customer-dashboard-cta mt-12 border-y py-8">
         <div className="flex flex-wrap items-center justify-between gap-5">
           <div>
             <h2 className="text-2xl font-semibold text-navy">Where to next?</h2>
@@ -60,8 +60,8 @@ export function CustomerOverview() {
           </Button>
         </div>
       </section>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2">
-        <Link to="/portal/bookings" className="flex items-center justify-between border-b py-5">
+      <div className="fr-customer-dashboard-links mt-8 grid gap-6 sm:grid-cols-2">
+        <Link to="/portal/bookings" className="fr-customer-dashboard-link flex items-center justify-between border-b py-5">
           <span>
             <span className="block font-semibold">My reservations</span>
             <span className="mt-1 block text-sm text-muted-foreground">
@@ -70,7 +70,7 @@ export function CustomerOverview() {
           </span>
           <ArrowRight className="size-5" />
         </Link>
-        <Link to="/portal/payments" className="flex items-center justify-between border-b py-5">
+        <Link to="/portal/payments" className="fr-customer-dashboard-link flex items-center justify-between border-b py-5">
           <span>
             <span className="block font-semibold">Invoices & payments</span>
             <span className="mt-1 block text-sm text-muted-foreground">
