@@ -1540,3 +1540,32 @@
   box-shadow: 0 6px 16px rgba(0,0,0,.2) !important;
   transform: translateY(-1px);
 }
+
+
+/* KPI card icon badge: strong contrast and a clear electric-blue activity glyph */
+.fr-staff-shell main .fr-kpi-icon,
+.fr-portal-shell main .fr-kpi-icon,
+.fr-dashboard .fr-kpi-icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(91, 202, 255, .58) !important;
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 28% 18%, rgba(112, 220, 255, .28), transparent 58%),
+    linear-gradient(145deg, #174d79, #102b49) !important;
+  color: #a8eaff !important;
+  box-shadow: 0 5px 16px rgba(0, 133, 220, .2), inset 0 1px rgba(255,255,255,.12);
+}
+.fr-staff-shell main .fr-kpi-icon-svg,
+.fr-portal-shell main .fr-kpi-icon-svg,
+.fr-dashboard .fr-kpi-icon-svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: #b9efff !important;
+  stroke: #b9efff !important;
+  stroke-width: 2.25;
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 5px rgba(80, 205, 255, .5));
+}
