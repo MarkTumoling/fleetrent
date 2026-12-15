@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Eye, EyeOff, Loader2, LogIn } from "lucide-react";
+import { Eye, EyeOff, Loader2, LogIn, LogOut } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -59,7 +59,7 @@ export function AuthForm({ redirect, initialMode }: { redirect?: string | undefi
   return <section className="fr-auth-form mx-auto w-full max-w-md py-6 sm:py-12">
     <p className="mb-2 text-sm font-semibold text-primary">FleetRent</p>
     <h1 className="mb-6 text-2xl font-semibold text-foreground">{title}</h1>
-    {ready && user ? <div className="space-y-4"><p className="text-sm text-muted-foreground">You are signed in.</p><Button asChild><Link to="/account-status">My account</Link></Button><Button variant="outline" onClick={() => void signOut()}>Sign out</Button></div> : <>
+    {ready && user ? <div className="space-y-4"><p className="text-sm text-muted-foreground">You are signed in.</p><Button asChild><Link to="/account-status">My account</Link></Button><Button variant="outline" className="fr-signout-button" onClick={() => void signOut()}><LogOut className="mr-2 size-4" />Sign out</Button></div> : <>
       <form onSubmit={event => void submit(event)} className="space-y-5" noValidate>
         {mode === "signup" && <div className="space-y-2"><label htmlFor="full-name" className="text-sm font-medium">Full name</label><Input id="full-name" autoComplete="name" value={fullName} maxLength={120} onChange={event => setFullName(event.target.value)} disabled={busy} /></div>}
         <div className="space-y-2"><label htmlFor="email" className="text-sm font-medium">Email</label><Input id="email" type="email" autoComplete="email" value={email} maxLength={255} onChange={event => setEmail(event.target.value)} disabled={busy} /></div>
