@@ -2512,3 +2512,270 @@ body:has(.fr-account-page) {
     padding: 16px !important;
   }
 }
+
+
+/* Premium account access screen shown after authentication */
+.fr-account-access-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 54px 20px 34px;
+  background:
+    radial-gradient(ellipse at 14% 15%, rgba(22, 112, 190, .24), transparent 38%),
+    radial-gradient(ellipse at 88% 82%, rgba(0, 177, 218, .15), transparent 38%),
+    linear-gradient(145deg, #050e19 0%, #091a2b 52%, #0b2035 100%) !important;
+  color: #edf6ff !important;
+}
+.fr-account-access-page::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(rgba(112, 190, 235, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(112, 190, 235, .035) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 86%);
+  content: "";
+  pointer-events: none;
+}
+.fr-account-access-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(89, 190, 244, .09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.fr-account-access-orbit-one {
+  top: -285px;
+  right: -100px;
+  box-shadow: 0 0 0 38px rgba(89,190,244,.025), 0 0 0 78px rgba(89,190,244,.018);
+}
+.fr-account-access-orbit-two {
+  bottom: -340px;
+  left: -180px;
+  box-shadow: 0 0 0 42px rgba(89,190,244,.025), 0 0 0 84px rgba(89,190,244,.018);
+}
+.fr-account-access-card {
+  position: relative;
+  width: min(100%, 490px);
+  overflow: hidden;
+  padding: 32px !important;
+  border: 1px solid rgba(112, 184, 231, .3);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(32,127,194,.2), transparent 48%),
+    linear-gradient(150deg, rgba(19,40,62,.98), rgba(8,22,37,.99)) !important;
+  box-shadow: 0 28px 80px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.07);
+}
+.fr-account-access-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #1768e8, #54d7ff 55%, rgba(84,215,255,0));
+  content: "";
+}
+.fr-account-access-brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 31px;
+}
+.fr-account-access-brand > a {
+  color: #f3f8ff !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.025em;
+}
+.fr-account-access-brand > a > span:first-child {
+  width: 40px !important;
+  height: 40px !important;
+  border: 1px solid rgba(113,215,255,.5);
+  border-radius: 12px !important;
+  background: linear-gradient(145deg,#176eaa,#103252) !important;
+  color: #bceeff !important;
+  box-shadow: 0 7px 20px rgba(0,135,210,.22), inset 0 1px rgba(255,255,255,.14);
+}
+.fr-account-access-intro {
+  text-align: center;
+}
+.fr-account-access-eyebrow {
+  color: #78d9ff;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .2em;
+}
+.fr-account-access-intro h1 {
+  margin: 12px 0 7px !important;
+  color: #f5f9ff !important;
+  font-size: clamp(25px, 5vw, 31px) !important;
+  font-weight: 850 !important;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.fr-account-access-intro p {
+  margin: 0;
+  color: #9fb6cf !important;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.fr-account-access-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding: 14px 15px;
+  border: 1px solid rgba(92, 211, 171, .28);
+  border-radius: 12px;
+  background: linear-gradient(100deg, rgba(24,112,87,.2), rgba(14,55,54,.3));
+  color: #b9d6d9;
+  font-size: 12px;
+}
+.fr-account-access-status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #54e0a8;
+  box-shadow: 0 0 0 4px rgba(84,224,168,.12), 0 0 13px rgba(84,224,168,.65);
+}
+.fr-account-access-status strong {
+  margin-left: auto;
+  color: #75edba;
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.fr-account-access-status.is-pending {
+  border-color: rgba(255,190,92,.3);
+  background: rgba(115,75,24,.18);
+}
+.fr-account-access-status.is-pending .fr-account-access-status-dot {
+  background: #ffc66e;
+  box-shadow: 0 0 0 4px rgba(255,198,110,.12), 0 0 13px rgba(255,198,110,.5);
+}
+.fr-account-access-status.is-pending strong {
+  color: #ffd18c;
+}
+.fr-account-access-actions {
+  display: grid;
+  gap: 11px;
+  margin-top: 25px;
+}
+.fr-account-access-actions-heading {
+  margin-bottom: 3px;
+}
+.fr-account-access-actions-heading > span {
+  color: #78d9ff;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .16em;
+}
+.fr-account-access-actions-heading p {
+  margin: 5px 0 3px;
+  color: #9fb6cf;
+  font-size: 11px;
+}
+.fr-account-access-actions > a,
+.fr-account-access-actions button {
+  width: 100%;
+  min-height: 51px !important;
+  justify-content: space-between !important;
+  padding: 0 17px !important;
+  border-radius: 11px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+}
+.fr-account-access-actions .fr-account-access-primary {
+  border: 1px solid rgba(123,222,255,.62) !important;
+  background: linear-gradient(105deg,#1768e8,#078fc8) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 24px rgba(0,112,232,.25), inset 0 1px rgba(255,255,255,.16) !important;
+}
+.fr-account-access-actions .fr-account-access-secondary {
+  border: 1px solid rgba(111,190,235,.34) !important;
+  background: linear-gradient(145deg,rgba(31,68,99,.72),rgba(13,34,55,.9)) !important;
+  color: #eaf6ff !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.06) !important;
+}
+.fr-account-access-actions > a:hover,
+.fr-account-access-actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+.fr-account-access-actions .fr-account-access-primary:hover {
+  box-shadow: 0 14px 30px rgba(0,139,255,.34) !important;
+}
+.fr-account-access-actions .fr-account-access-secondary:hover {
+  border-color: rgba(104,211,255,.65) !important;
+  background: linear-gradient(145deg,#1b4568,#102b45) !important;
+}
+.fr-account-access-actions a span:last-child {
+  color: #a9eaff;
+  font-size: 17px;
+}
+.fr-account-access-notice {
+  margin-top: 24px;
+  padding: 17px;
+  border: 1px solid rgba(255,190,92,.25);
+  border-radius: 12px;
+  background: rgba(115,75,24,.16);
+}
+.fr-account-access-notice strong {
+  color: #ffdaa2;
+  font-size: 12px;
+}
+.fr-account-access-notice p {
+  margin: 7px 0 0;
+  color: #c6b99f;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.fr-account-access-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(132,183,229,.15);
+}
+.fr-account-access-footer > span {
+  color: #718ba5;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.fr-account-access-signout {
+  min-height: 35px !important;
+  padding: 0 12px !important;
+  border: 1px solid rgba(255,128,145,.25) !important;
+  border-radius: 8px !important;
+  background: rgba(130,43,59,.18) !important;
+  color: #ffb8c1 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+}
+.fr-account-access-signout:hover {
+  border-color: rgba(255,145,158,.55) !important;
+  background: rgba(150,49,68,.4) !important;
+  color: #fff !important;
+}
+.fr-account-access-caption {
+  margin: 19px 0 0;
+  color: rgba(137,178,211,.55);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-align: center;
+}
+@media (max-width: 520px) {
+  .fr-account-access-page { justify-content: flex-start; padding: 36px 15px 24px; }
+  .fr-account-access-card { padding: 25px 21px !important; border-radius: 17px; }
+  .fr-account-access-brand { margin-bottom: 25px; }
+}
