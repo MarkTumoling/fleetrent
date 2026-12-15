@@ -34,7 +34,7 @@ export function OperationActionDialog({ row, action, onClose }: { row: Operation
       setError(message); toast.error(message); throw cause;
     }
   }
-  return <Dialog open onOpenChange={open => { if (!open) onClose(); }}><DialogContent>
+  return <Dialog open onOpenChange={open => { if (!open) onClose(); }}><DialogContent className={action === "availability" ? "fr-fleet-availability-dialog" : undefined}>
     <DialogHeader><DialogTitle>{LABELS[action]}</DialogTitle><DialogDescription>{row.reference}</DialogDescription></DialogHeader>
     <form className="space-y-4" onSubmit={event => {
       event.preventDefault(); setError("");
