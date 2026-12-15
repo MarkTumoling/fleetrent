@@ -35,26 +35,29 @@ export function PortalLayout() {
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Open menu">
+              <Button variant="ghost" size="icon" className="fr-portal-menu-trigger xl:hidden" aria-label="Open menu">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-72">
+            <SheetContent side="left" className="fr-portal-mobile-sheet w-72">
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              <nav className="mt-8 flex flex-col gap-1">
+              <div className="fr-portal-mobile-brand"><Brand to="/portal" /></div>
+              <div className="fr-portal-mobile-caption">CUSTOMER WORKSPACE</div>
+              <nav className="fr-portal-mobile-nav">
                 {LINKS.map((l) => (
                   <Link
                     key={l.to}
                     to={l.to}
                     onClick={() => setOpen(false)}
-                    className={linkCls}
-                    activeProps={active}
+                    className="fr-portal-mobile-link"
+                    activeProps={{ className: "fr-portal-mobile-link is-active" }}
                     activeOptions={{ exact: true }}
                   >
                     {l.label}
                   </Link>
                 ))}
               </nav>
+              <div className="fr-portal-mobile-footer">FleetRent <span>·</span> Customer Portal</div>
             </SheetContent>
           </Sheet>
           <Brand to="/portal" />
