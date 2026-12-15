@@ -3222,3 +3222,16 @@ body:has(.fr-account-page) {
 .fr-fleet-photos-dialog .fr-photo-primary-button:focus-visible {
   outline: 2px solid #7cddff !important; outline-offset: 2px !important;
 }
+
+
+/* Give Account Settings consistent breathing room below both workspace headers */
+.fr-staff-shell main .fr-account-page,
+.fr-portal-shell main .fr-account-page {
+  margin-top: 24px !important;
+}
+@media (max-width: 639px) {
+  .fr-staff-shell main .fr-account-page,
+  .fr-portal-shell main .fr-account-page {
+    margin-top: 16px !important;
+  }
+}
