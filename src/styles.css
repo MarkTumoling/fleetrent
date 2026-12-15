@@ -273,3 +273,33 @@
 @media (prefers-reduced-motion: reduce) {
   .fr-home *, .fr-public * { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Readable catalog cards on the dark public theme */
+.fr-public .fr-vehicle-card {
+  color: #0f172a;
+  background: #ffffff;
+  border-color: #d8e2ee;
+}
+.fr-public .fr-vehicle-card__meta,
+.fr-public .fr-vehicle-card__specs,
+.fr-public .fr-vehicle-card .text-muted-foreground {
+  color: #475569 !important;
+}
+.fr-public .fr-vehicle-card__title,
+.fr-public .fr-vehicle-card__price {
+  color: #0f172a !important;
+}
+.fr-public .fr-vehicle-card .border-t {
+  border-color: #dbe4ef;
+}
+.fr-public .fr-vehicle-card button {
+  color: #0f172a;
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+.fr-public .fr-vehicle-card button:hover {
+  color: #075985;
+  border-color: #38bdf8;
+  background: #effaff;
+}
