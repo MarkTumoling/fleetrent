@@ -5,7 +5,7 @@ import * as THREE from "three";
 
 function Wheel({ x, z }: { x: number; z: number }) {
   return (
-    <group position={[x, 0.43, z]} rotation={[0, 0, Math.PI / 2]}>
+    <group position={[x, 0.43, z]} rotation={[Math.PI / 2, 0, 0]}>
       <mesh castShadow>
         <cylinderGeometry args={[0.34, 0.34, 0.22, 32]} />
         <meshStandardMaterial color="#101722" roughness={0.82} metalness={0.12} />
