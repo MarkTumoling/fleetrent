@@ -78,7 +78,7 @@ export function PortalLayout() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="rounded-full"
+                  className="fr-profile-trigger rounded-full"
                   aria-label="Account menu"
                 >
                   <Avatar className="h-8 w-8">
@@ -88,7 +88,7 @@ export function PortalLayout() {
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-52">
+              <DropdownMenuContent align="end" className="fr-profile-menu w-56">
                 <DropdownMenuLabel>My account</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
