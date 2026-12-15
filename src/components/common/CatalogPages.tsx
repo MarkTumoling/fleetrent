@@ -712,39 +712,39 @@ function CustomerReservationGate({ vehicle }: { vehicle: string }) {
             <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-amber-200/80 bg-amber-100/80 text-amber-700 shadow-sm dark:border-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
               <ShieldCheck className="size-6" />
             </div>
-            <span className="inline-flex items-center rounded-full border border-amber-300/70 bg-amber-100/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+            <span className="inline-flex items-center rounded-full border border-slate-800 bg-slate-900 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white dark:border-slate-200 dark:bg-slate-100 dark:text-slate-950">
               Action required
             </span>
           </div>
 
-          <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
+          <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-700 dark:text-slate-300">
             Profile completion
           </p>
-          <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+          <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-950 sm:text-2xl dark:text-white">
             Complete Your Profile Before Booking
           </h2>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          <p className="mt-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
             You’re one step away. Add your personal information, valid ID, and driver’s license
             details to continue with your reservation request.
           </p>
 
-          <Button asChild className="mt-6 h-12 w-full justify-between rounded-xl px-5 shadow-sm">
+          <Button asChild className="mt-6 h-12 w-full justify-between rounded-xl bg-slate-900 px-5 text-white shadow-sm hover:bg-slate-800 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300">
             <Link to="/portal/profile">
               Complete Your Profile <ArrowRight className="size-4" />
             </Link>
           </Button>
 
-          <div className="mt-5 flex gap-3 rounded-xl border border-amber-200/70 bg-background/70 p-3.5 dark:border-amber-900/70 dark:bg-background/40">
-            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-400" />
+          <div className="mt-5 flex gap-3 rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-700 dark:bg-slate-900/70">
+            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-slate-700 dark:text-slate-200" />
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-foreground">Rental desk verification</p>
-              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              <p className="text-xs font-bold text-slate-900 dark:text-slate-100">Rental desk verification</p>
+              <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300">
                 Your completed profile must also be reviewed and verified by the FleetRent rental
                 desk before a reservation can be submitted.
               </p>
             </div>
           </div>
-          <p className="mt-4 text-center text-[11px] text-muted-foreground">
+          <p className="mt-4 text-center text-[11px] font-medium text-slate-600 dark:text-slate-400">
             Your information is handled securely.
           </p>
         </div>
