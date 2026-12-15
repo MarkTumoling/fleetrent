@@ -9,3 +9,8 @@
 .fr-3d-hint__dot { width: 6px; height: 6px; border-radius: 50%; background: #59d8ff; box-shadow: 0 0 12px #59d8ff; }
 @media (max-width: 760px) { .fr-3d-showcase { padding: 70px 20px; } .fr-3d-showcase__layout { grid-template-columns: 1fr; gap: 22px; } .fr-3d-canvas { height: 300px; } }
 @media (prefers-reduced-motion: reduce) { .fr-3d-hint__dot { box-shadow: none; } }
+
+.fr-3d-showcase__viewer { min-width: 0; }
+.fr-3d-credit { margin: 10px 4px 0; color: #7188a3; font-size: 10px; line-height: 1.6; text-align: right; }
+.fr-3d-credit a { color: #91cfff; text-decoration: underline; text-underline-offset: 3px; }
+.fr-3d-credit a:hover { color: #d8efff; }
