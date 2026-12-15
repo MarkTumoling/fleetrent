@@ -18,6 +18,15 @@ function ContinuousRotation({ children }: { children: React.ReactNode }) {
 
 function SportSedan() {
   const { scene } = useGLTF("/models/sport-sedan.glb");
+  const zoomGroup = useRef<THREE.Group>(null);
+  const targetScale = useRef(1);
+
+  useFrame((_, delta) => {
+    if (zoomGroup.current) {
+      const next = THREE.MathUtils.damp(zoomGroup.current.scale.x, targetScale.current, 5, delta);
+      zoomGroup.current.scale.setScalar(next);
+    }
+  });
   const model = useMemo(() => {
     const clone = scene.clone(true);
     clone.traverse((object) => {
@@ -32,7 +41,13 @@ function SportSedan() {
   return (
     <Bounds fit clip observe margin={1.05}>
       <Center top>
-        <ContinuousRotation><primitive object={model} /></ContinuousRotation>
+        <group
+          ref={zoomGroup}
+          onPointerOver={() => { targetScale.current = 1.12; }}
+          onPointerOut={() => { targetScale.current = 1; }}
+        >
+          <ContinuousRotation><primitive object={model} /></ContinuousRotation>
+        </group>
       </Center>
     </Bounds>
   );
