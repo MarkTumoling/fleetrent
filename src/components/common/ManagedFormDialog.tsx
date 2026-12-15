@@ -167,9 +167,18 @@ function ManagedForm({
                 <Input
                   id={`managed-${f.name}`}
                   type={f.type ?? "text"}
+                  inputMode={["phone", "contact_phone"].includes(f.name) ? "numeric" : ["id_number", "license_number"].includes(f.name) ? "text" : undefined}
+                  maxLength={["phone", "contact_phone"].includes(f.name) ? 11 : f.name === "id_number" ? (values.id_type === "passport" ? 9 : values.id_type === "national_id" ? 16 : values.id_type === "umid" ? 12 : 30) : f.name === "license_number" ? 20 : undefined}
                   step={f.type === "number" ? "0.01" : undefined}
                   value={String(values[f.name] ?? "")}
-                  onChange={(e) => set(f.name, e.target.value)}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    const next = ["phone", "contact_phone"].includes(f.name) ? raw.replace(/\\D/g, "").slice(0, 11) :
+                      f.name === "id_number" && ["national_id", "umid"].includes(String(values.id_type)) ? raw.replace(/\\D/g, "").slice(0, String(values.id_type) === "national_id" ? 16 : 12) :
+                      f.name === "id_number" ? raw.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, values.id_type === "passport" ? 9 : 30) :
+                      f.name === "license_number" ? raw.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 20) : raw;
+                    set(f.name, next);
+                  }}
                   required={f.required !== false}
                 />
               )}
