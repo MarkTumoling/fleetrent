@@ -672,3 +672,28 @@
   color: currentColor;
   opacity: 1;
 }
+
+
+/* Contact CTA links are rendered as anchors through the Button slot */
+.fr-public main .fr-contact-page section > div:last-child > a:first-child {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgba(105, 207, 255, .45);
+  border-radius: 8px;
+  background: linear-gradient(110deg, #1768e8, #078fc8);
+  color: #ffffff !important;
+  font-weight: 650;
+}
+.fr-public main .fr-contact-page section > div:last-child > a:last-child {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid #7189a5;
+  border-radius: 8px;
+  background: #14263d;
+  color: #f4f8ff !important;
+  font-weight: 650;
+}
+.fr-public main .fr-contact-page section > div:last-child > a:hover {
+  border-color: #55cfff;
+  filter: brightness(1.12);
+}
