@@ -49,7 +49,7 @@ export function StaffLayout() {
   const allowed = canAccessAny(roles, pathname);
 
   return (
-    <div className="min-h-screen">
+    <div className="fr-staff-shell min-h-screen">
       <aside className={cn("fixed inset-y-0 left-0 z-40 hidden flex-col bg-sidebar text-sidebar-foreground transition-[width] duration-200 lg:flex", collapsed ? "w-16" : "w-64")}>
         <div className={cn("flex h-16 items-center border-b border-sidebar-border px-4", collapsed && "justify-center px-0")}>
           {collapsed ? <span className="h-8 w-8 rounded-md bg-primary" aria-hidden /> : <Brand to="/staff" inverted />}
@@ -69,7 +69,7 @@ export function StaffLayout() {
       </Sheet>
 
       <div className={cn("flex min-h-screen flex-col transition-[padding] duration-200", collapsed ? "lg:pl-16" : "lg:pl-64")}>
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-card px-4 sm:px-6">
+        <header className="fr-staff-topbar sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-card px-4 sm:px-6">
           <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu className="h-5 w-5" /></Button>
           <div className="relative hidden max-w-md flex-1 sm:block">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
