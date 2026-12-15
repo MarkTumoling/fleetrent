@@ -63,7 +63,7 @@ function Page() {
               { key: "title", header: "Notification", cell: r => <div><p className="font-medium">{r.title}</p><p className="mt-1 max-w-lg whitespace-pre-wrap text-sm text-muted-foreground">{r.body}</p></div> },
               { key: "status", header: "Status", cell: r => <span className={r.is_read ? "fr-notification-read" : "fr-notification-unread"}>{r.is_read ? "Read" : "Unread"}</span> },
               { key: "date", header: "Date", cell: r => formatDateTime(r.created_at) },
-              { key: "read", header: "", cell: r => !r.is_read ? <Button variant="outline" size="sm" onClick={async () => {
+              { key: "read", header: "", cell: r => !r.is_read ? <Button variant="outline" size="sm" className="fr-notification-mark-read" onClick={async () => {
                 try { await mark({ data: { id: r.id } }); await client.invalidateQueries({ queryKey: ["notifications"] }); }
                 catch (cause) { toast.error(cause instanceof Error ? cause.message : "Not updated."); }
               }}>Mark read</Button> : null },
