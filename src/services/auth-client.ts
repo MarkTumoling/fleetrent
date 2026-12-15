@@ -38,15 +38,30 @@ export async function signOutAccount() {
   const { error } = await supabase.auth.signOut();
   if (error) throw new Error("Sign-out failed. Please try again.");
 }
-export async function changeAccountPassword(password: string, currentPassword: string) {
+export async function requestAccountPasswordReauthentication() {
+  const { error } = await supabase.auth.reauthenticate();
+  if (error) {
+    throw new Error("The verification email could not be sent. Please wait and try again.");
+  }
+}
+
+export async function changeAccountPassword(
+  password: string,
+  currentPassword: string,
+  nonce: string,
+) {
   const next = passwordSchema.parse(password);
   if (!currentPassword) throw new Error("Enter your current password.");
+  if (!/^\\d{6}$/.test(nonce)) throw new Error("Enter the 6-digit email verification code.");
+
   const { error } = await supabase.auth.updateUser({
     password: next,
     current_password: currentPassword,
+    nonce,
   });
-  if (error)
+  if (error) {
     throw new Error(
-      "Password was not changed. Check your current password and sign in again if needed.",
+      "Password was not changed. Check your current password and verification code, then try again.",
     );
+  }
 }
