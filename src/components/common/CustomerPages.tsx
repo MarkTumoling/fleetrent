@@ -177,7 +177,7 @@ function CustomerList({
     { key: "status", header: "Status", cell: (r) => <StatusBadge status={r.status} /> },
   ];
   return (
-    <>
+    <div className={kind === "rentals" ? "fr-customer-rentals-page" : undefined}>
       <PageHeader
         title={title}
         description={
@@ -232,7 +232,7 @@ function CustomerList({
         emptyTitle={`No ${kind} found`}
         emptyDescription="Your records will appear here when available."
       />
-    </>
+    </div>
   );
 }
 export function CustomerReservations({ search, onChange }: Props) {
