@@ -1,6 +1,7 @@
 import hero from "@/assets/fleet-road-trip.jpg";
 import { createFileRoute } from "@tanstack/react-router";
-import { Homepage, CustomerPageError } from "@/components/common/CatalogPages";
+import { FuturisticHomepage } from "@/components/common/FuturisticHomepage";
+import { CustomerPageError } from "@/components/common/CatalogPages";
 import { catalogOptions } from "@/services/customer-query";
 import { catalogSchema, pageMeta } from "@/lib/customer-schemas";
 import { LoadingSkeleton } from "@/components/common/LoadingSkeleton";
@@ -13,5 +14,5 @@ export const Route = createFileRoute("/_public/")({
   pendingComponent: LoadingSkeleton,
   errorComponent: CustomerPageError,
   notFoundComponent: NotFoundContent,
-  component: Homepage,
+  component: FuturisticHomepage,
 });
