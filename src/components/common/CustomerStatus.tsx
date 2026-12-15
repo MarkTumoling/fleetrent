@@ -3,7 +3,7 @@ export function CustomerStatus({ status }: { status: string }) {
     ? "bg-success-soft text-success"
     : ["pending", "unverified", "overdue", "partially_paid"].includes(status)
       ? "bg-warning-soft text-warning"
-      : ["rejected", "cancelled", "void", "suspended"].includes(status)
+      : ["rejected", "cancelled", "void", "suspended", "unavailable"].includes(status)
         ? "bg-danger-soft text-danger"
         : "bg-muted text-muted-foreground";
   return (
