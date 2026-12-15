@@ -1054,3 +1054,68 @@
     transition: none !important;
   }
 }
+
+/* Dashboard text contrast correction — ensure inherited light workspace colors win over light-theme utilities */
+.fr-staff-shell,
+.fr-portal-shell {
+  color: #eaf2ff;
+}
+.fr-staff-shell .fr-dashboard,
+.fr-portal-shell .fr-dashboard {
+  color: #eaf2ff;
+}
+.fr-dashboard :is(h1,h2,h3,h4,h5,h6),
+.fr-dashboard .text-foreground,
+.fr-dashboard .text-navy,
+.fr-dashboard .text-primary,
+.fr-dashboard .font-semibold,
+.fr-dashboard .font-medium {
+  color: #f3f7ff !important;
+}
+.fr-dashboard :is(p,small,dt,dd,label,li),
+.fr-dashboard .text-muted-foreground,
+.fr-dashboard .text-secondary-foreground {
+  color: #bdcce0 !important;
+}
+.fr-dashboard > section h2,
+.fr-dashboard section h2.text-navy {
+  color: #f3f7ff !important;
+}
+.fr-dashboard section a > span,
+.fr-dashboard section a > span > span:first-child {
+  color: #f1f6ff !important;
+}
+.fr-dashboard section a > span > span:last-child,
+.fr-dashboard section a .text-muted-foreground {
+  color: #bdcce0 !important;
+}
+.fr-staff-shell aside nav > div > p {
+  color: #9fb4ce !important;
+  opacity: 1 !important;
+}
+.fr-staff-shell aside nav a,
+.fr-staff-shell aside nav a span {
+  color: #d5e2f2;
+}
+.fr-staff-shell aside nav a[aria-current="page"],
+.fr-staff-shell aside nav a[aria-current="page"] span {
+  color: #ffffff !important;
+}
+.fr-staff-topbar,
+.fr-staff-topbar :is(button, a, svg),
+.fr-portal-topbar,
+.fr-portal-topbar :is(button, a, svg) {
+  color: #eaf2ff;
+}
+.fr-staff-topbar input {
+  color: #f4f8ff !important;
+}
+.fr-staff-topbar input::placeholder {
+  color: #9fb2ca !important;
+}
+.fr-dashboard a {
+  color: #eaf2ff;
+}
+.fr-dashboard a:hover {
+  color: #ffffff;
+}
