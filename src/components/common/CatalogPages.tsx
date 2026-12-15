@@ -80,7 +80,7 @@ export function FilterSelect({
 }
 export function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
   return (
-    <article className="overflow-hidden rounded-lg border bg-card shadow-card">
+    <article className="fr-vehicle-card overflow-hidden rounded-lg border bg-card shadow-card">
       <Link
         to="/vehicles/$vehicleId"
         params={{ vehicleId: v.id }}
@@ -104,17 +104,17 @@ export function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
         </div>
       </Link>
       <div className="p-5">
-        <p className="text-xs text-muted-foreground">
+        <p className="fr-vehicle-card__meta text-xs text-muted-foreground">
           {v.year} · {v.vehicle_type}
         </p>
         <Link
           to="/vehicles/$vehicleId"
           params={{ vehicleId: v.id }}
-          className="mt-1 block text-xl font-semibold text-navy"
+          className="fr-vehicle-card__title mt-1 block text-xl font-semibold text-navy"
         >
           {v.brand} {v.model}
         </Link>
-        <div className="my-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
+        <div className="fr-vehicle-card__specs my-4 flex flex-wrap gap-3 text-xs text-muted-foreground">
           <span className="flex items-center gap-1">
             <Users className="size-4" />
             {v.seating_capacity} seats
@@ -130,7 +130,7 @@ export function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
         </div>
         <div className="flex items-center justify-between border-t pt-4">
           <p>
-            <CurrencyText value={v.daily_rate} className="text-lg font-semibold" />
+            <CurrencyText value={v.daily_rate} className="fr-vehicle-card__price text-lg font-semibold" />
             <span className="text-xs text-muted-foreground"> / day</span>
           </p>
           <Button asChild variant="outline" size="icon" aria-label={`View ${v.brand} ${v.model}`}>
