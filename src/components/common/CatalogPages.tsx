@@ -364,7 +364,7 @@ export function CatalogPage({
   const { user, ready } = useSession();
   const categories = ["sedan", "suv", "van", "hatchback", "pickup", "motorcycle"];
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+    <div className="fr-catalog-page mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <p className="text-xs font-semibold uppercase tracking-widest text-primary">
         FIND YOUR NEXT RIDE
       </p>
