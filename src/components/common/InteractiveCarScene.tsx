@@ -30,7 +30,7 @@ function SportSedan() {
   }, [scene]);
 
   return (
-    <Bounds fit clip observe margin={1.35}>
+    <Bounds fit clip observe margin={1.05}>
       <Center top>
         <ContinuousRotation><primitive object={model} /></ContinuousRotation>
       </Center>
