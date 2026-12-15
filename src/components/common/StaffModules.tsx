@@ -170,7 +170,7 @@ export function CustomersPage() {
             if (!o) select(null);
           }}
         >
-          <DialogContent>
+          <DialogContent className="fr-staff-dialog">
             <DialogHeader>
               <DialogTitle>{selected.name}</DialogTitle>
               <DialogDescription>{selected.code}</DialogDescription>
