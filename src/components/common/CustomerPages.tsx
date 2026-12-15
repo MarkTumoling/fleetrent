@@ -32,7 +32,7 @@ import type { CustomerSearch } from "@/lib/customer-schemas";
 export function CustomerOverview() {
   const { data } = useSuspenseQuery(overviewOptions);
   return (
-    <>
+    <div className="fr-dashboard">
       <PageHeader
         title="Your next journey starts here"
         description="Welcome to your FleetRent account."
@@ -80,7 +80,7 @@ export function CustomerOverview() {
           <ArrowRight className="size-5" />
         </Link>
       </div>
-    </>
+    </div>
   );
 }
 type Props = { search: CustomerSearch; onChange: (p: Partial<CustomerSearch>) => void };
