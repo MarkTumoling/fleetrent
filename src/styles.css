@@ -2231,3 +2231,130 @@ body:has(.fr-account-page) {
 .fr-signout-menu-item:hover svg {
   color: #ffffff !important;
 }
+
+
+/* Premium reservation form on the public vehicle detail page */
+.fr-public main .fr-reservation-form {
+  position: relative;
+  display: grid;
+  gap: 18px !important;
+  margin-top: 22px;
+  padding: 22px !important;
+  overflow: hidden;
+  border: 1px solid rgba(104, 185, 239, .3);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(30, 126, 195, .17), transparent 48%),
+    linear-gradient(150deg, #142b43 0%, #0b1c2e 58%, #081625 100%) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .24), inset 0 1px rgba(255,255,255,.055);
+}
+.fr-public main .fr-reservation-form::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #1678df, #54d7ff 55%, rgba(84,215,255,0));
+  content: "";
+}
+.fr-public main .fr-reservation-field {
+  display: grid;
+  gap: 8px;
+}
+.fr-public main .fr-reservation-field label {
+  color: #dcecff !important;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+  letter-spacing: .015em;
+}
+.fr-public main .fr-reservation-input,
+.fr-public main .fr-reservation-field input {
+  width: 100%;
+  min-height: 47px !important;
+  padding: 0 13px !important;
+  border: 1px solid rgba(132, 190, 232, .34) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(145deg, #07182a, #0b2035) !important;
+  color: #f3f8ff !important;
+  color-scheme: dark;
+  font-size: 13px !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.2), 0 3px 10px rgba(0,0,0,.08) !important;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease !important;
+}
+.fr-public main .fr-reservation-input::placeholder,
+.fr-public main .fr-reservation-field input::placeholder {
+  color: #829bb5 !important;
+}
+.fr-public main .fr-reservation-input:hover,
+.fr-public main .fr-reservation-field input:hover {
+  border-color: rgba(100, 201, 255, .62) !important;
+}
+.fr-public main .fr-reservation-input:focus,
+.fr-public main .fr-reservation-input:focus-visible,
+.fr-public main .fr-reservation-field input:focus-visible {
+  border-color: #62d6ff !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(65, 183, 245, .16), 0 5px 16px rgba(0, 112, 190, .12) !important;
+}
+.fr-public main .fr-reservation-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(.8) sepia(.25) saturate(2) hue-rotate(165deg);
+  opacity: .95;
+}
+.fr-public main .fr-reservation-quote-button {
+  min-height: 47px !important;
+  border: 1px solid rgba(111, 202, 255, .48) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(110deg, #183e62, #145b87) !important;
+  color: #eaf8ff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 19px rgba(0, 103, 174, .18), inset 0 1px rgba(255,255,255,.1) !important;
+}
+.fr-public main .fr-reservation-quote-button:hover {
+  border-color: #7cddff !important;
+  background: linear-gradient(110deg, #20547f, #1676a8) !important;
+  color: #ffffff !important;
+}
+.fr-public main .fr-reservation-quote {
+  padding: 16px;
+  border: 1px solid rgba(92, 203, 255, .28);
+  border-radius: 12px;
+  background: rgba(4, 18, 32, .62);
+  color: #eaf5ff !important;
+}
+.fr-public main .fr-reservation-quote p {
+  color: #dcecff !important;
+  font-size: 13px;
+}
+.fr-public main .fr-reservation-quote p svg {
+  color: #68dcff !important;
+}
+.fr-public main .fr-reservation-submit {
+  min-height: 47px !important;
+  border: 1px solid rgba(123, 222, 255, .62) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(105deg, #1768e8, #078fc8) !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  box-shadow: 0 9px 22px rgba(0, 112, 232, .24), inset 0 1px rgba(255,255,255,.16) !important;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease !important;
+}
+.fr-public main .fr-reservation-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+  box-shadow: 0 13px 27px rgba(0, 139, 255, .32) !important;
+}
+.fr-public main .fr-reservation-submit:disabled {
+  opacity: .45 !important;
+}
+.fr-public main .fr-reservation-form [role="alert"] {
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 123, 139, .3);
+  border-radius: 9px;
+  background: rgba(123, 33, 49, .2);
+  color: #ffb7c0 !important;
+  font-size: 12px;
+}
+@media (max-width: 639px) {
+  .fr-public main .fr-reservation-form { padding: 18px !important; border-radius: 15px; }
+}
