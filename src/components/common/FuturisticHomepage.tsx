@@ -56,9 +56,9 @@ export function FuturisticHomepage() {
           <div className="fr-3d-showcase__copy">
             <p className="fr-kicker">DESIGNED TO BE EXPLORED / 01</p>
             <h2 id="fr-3d-heading">Take a closer<br /><span>look around.</span></h2>
-            <p>Explore our interactive 3D concept vehicle. Drag to rotate it and discover the sculpted silhouette from every angle.</p>
+            <p>Explore a detailed sport sedan in 3D. Drag to rotate it and take a closer look from every angle.</p>
           </div>
-          <InteractiveCarScene />
+          <div className="fr-3d-showcase__viewer"><InteractiveCarScene /><p className="fr-3d-credit">3D model: Sport Sedan by <a href="https://vinish.dev/free-3d-models/realistic-cars" target="_blank" rel="noreferrer">vinish.dev</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p></div>
         </div>
       </section>
 
