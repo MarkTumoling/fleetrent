@@ -1204,3 +1204,108 @@
 .fr-staff-shell aside nav a[aria-current="page"] span {
   color: #ffffff !important;
 }
+
+
+/* Staff action buttons: readable outline actions on the dark workspace */
+.fr-staff-shell main button[data-slot="button"][class*="border"] {
+  border-color: rgba(111, 190, 245, .48) !important;
+  background: linear-gradient(135deg, #1b3858, #142a43) !important;
+  color: #f2f8ff !important;
+  font-weight: 650;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, .18), inset 0 1px rgba(255,255,255,.06);
+}
+.fr-staff-shell main button[data-slot="button"][class*="border"]:hover:not(:disabled) {
+  border-color: #63d4ff !important;
+  background: linear-gradient(135deg, #24517b, #193b5c) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(0, 126, 220, .2);
+  transform: translateY(-1px);
+}
+.fr-staff-shell main button[data-slot="button"][class*="border"] svg {
+  color: #7bdcff !important;
+  stroke: currentColor;
+}
+.fr-staff-shell main button[data-slot="button"][class*="border"]:disabled {
+  background: #1a2b40 !important;
+  color: #9db0c7 !important;
+  opacity: .72;
+}
+.fr-staff-shell main .fr-export-figures {
+  min-height: 42px;
+  padding-inline: 17px;
+  border-color: rgba(91, 204, 255, .62) !important;
+  background: linear-gradient(110deg, #1768e8, #078fc8) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(0, 112, 232, .26);
+}
+.fr-staff-shell main .fr-export-figures:hover {
+  background: linear-gradient(110deg, #267cf5, #0ba8dc) !important;
+}
+
+/* Inspection checklist dialog is portalled to body, so style it by its own class */
+.fr-inspection-dialog {
+  border: 1px solid rgba(105, 190, 245, .32) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(31, 119, 205, .18), transparent 42%),
+    linear-gradient(145deg, #14263d, #0a1627) !important;
+  color: #eaf3ff !important;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .58), 0 0 38px rgba(0, 132, 255, .12) !important;
+}
+.fr-inspection-dialog h2 {
+  color: #f5f9ff !important;
+  font-size: 21px;
+  letter-spacing: -.025em;
+}
+.fr-inspection-dialog [data-slot="dialog-description"] {
+  color: #a9bfd8 !important;
+}
+.fr-inspection-dialog dl {
+  padding: 16px;
+  border: 1px solid rgba(129, 174, 220, .2);
+  border-radius: 12px;
+  background: rgba(5, 16, 30, .48);
+}
+.fr-inspection-dialog dl dt {
+  color: #9fb5cf !important;
+  font-weight: 550;
+}
+.fr-inspection-dialog dl dd {
+  color: #f0f6ff !important;
+  font-weight: 650;
+  text-align: right;
+}
+.fr-inspection-dialog > p {
+  padding: 12px 14px;
+  border-left: 2px solid #46c8ff;
+  border-radius: 7px;
+  background: rgba(44, 131, 198, .12);
+  color: #dceaff !important;
+}
+.fr-inspection-checklist li {
+  padding: 13px 10px;
+  border-color: rgba(129, 174, 220, .18) !important;
+}
+.fr-inspection-checklist li > div > span:first-child {
+  color: #eaf3ff !important;
+  font-weight: 600;
+}
+.fr-inspection-checklist li > div > span:last-child {
+  padding: 4px 9px;
+  border: 1px solid rgba(91, 204, 255, .25);
+  border-radius: 999px;
+  background: rgba(33, 119, 184, .18);
+  color: #83ddff !important;
+  font-size: 11px;
+  font-weight: 700;
+}
+.fr-inspection-checklist li p {
+  color: #a9bfd8 !important;
+}
+.fr-inspection-dialog button[aria-label="Close"] {
+  color: #c4d6e9 !important;
+}
+.fr-inspection-dialog button[aria-label="Close"]:hover {
+  background: rgba(82, 171, 231, .16);
+  color: #ffffff !important;
+}
