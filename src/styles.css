@@ -699,19 +699,22 @@
 }
 
 
-/* Vehicle card: high-contrast dark arrow on a light circular action */
-.fr-public .fr-vehicle-card > div:last-child button[aria-label^="View "] {
+/* Vehicle card: Button asChild renders the view action as an anchor */
+.fr-public .fr-vehicle-card > div:last-child a[aria-label^="View "] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
   background: #ffffff !important;
   border: 1px solid #cbd5e1 !important;
   color: #101827 !important;
   box-shadow: 0 2px 8px rgba(5, 18, 35, .12);
 }
-.fr-public .fr-vehicle-card > div:last-child button[aria-label^="View "]:hover {
+.fr-public .fr-vehicle-card > div:last-child a[aria-label^="View "]:hover {
   background: #eaf4ff !important;
   border-color: #7abfff !important;
   color: #071426 !important;
 }
-.fr-public .fr-vehicle-card > div:last-child button[aria-label^="View "] svg {
+.fr-public .fr-vehicle-card > div:last-child a[aria-label^="View "] svg {
   color: #101827 !important;
   stroke: #101827 !important;
   opacity: 1 !important;
