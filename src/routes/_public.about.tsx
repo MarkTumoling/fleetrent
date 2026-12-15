@@ -33,7 +33,7 @@ const VALUES = [
 
 function AboutPage() {
   return (
-    <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+    <div className="fr-content-page fr-about-page mx-auto max-w-7xl px-5 py-12 sm:px-8">
       <p className="text-xs font-semibold uppercase tracking-widest text-primary">
         ABOUT FLEETRENT
       </p>
