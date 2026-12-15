@@ -12,6 +12,8 @@ import { VehicleCard } from "./CatalogPages";
 import { catalogOptions } from "@/services/customer-query";
 import { catalogSchema } from "@/lib/customer-schemas";
 import hero from "@/assets/fleet-road-trip.jpg";
+import { InteractiveCarScene } from "./InteractiveCarScene";
+import "./interactive-car-scene.css";
 
 export function FuturisticHomepage() {
   const { data } = useSuspenseQuery(catalogOptions(catalogSchema.parse({})));
@@ -47,6 +49,17 @@ export function FuturisticHomepage() {
           <Input id="fr-home-search" value={term} onChange={(e) => setTerm(e.target.value)} placeholder="Search by brand or model" className="fr-search__input" />
           <Button type="submit" className="fr-button-primary h-12 px-6">Find a vehicle <ArrowUpRight className="ml-2 size-4" /></Button>
         </form>
+      </section>
+
+      <section className="fr-3d-showcase" aria-labelledby="fr-3d-heading">
+        <div className="fr-3d-showcase__layout">
+          <div className="fr-3d-showcase__copy">
+            <p className="fr-kicker">DESIGNED TO BE EXPLORED / 01</p>
+            <h2 id="fr-3d-heading">Take a closer<br /><span>look around.</span></h2>
+            <p>Explore our interactive 3D concept vehicle. Drag to rotate it and discover the sculpted silhouette from every angle.</p>
+          </div>
+          <InteractiveCarScene />
+        </div>
       </section>
 
       <section className="fr-section fr-fleet" id="fr-fleet">
