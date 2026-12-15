@@ -56,7 +56,7 @@ export function AuthForm({ redirect, initialMode }: { redirect?: string | undefi
     } finally { setBusy(false); }
   }
   const title = mode === "signup" ? "Create an account" : mode === "forgot" ? "Reset your password" : "Sign in";
-  return <section className="mx-auto w-full max-w-md py-6 sm:py-12">
+  return <section className="fr-auth-form mx-auto w-full max-w-md py-6 sm:py-12">
     <p className="mb-2 text-sm font-semibold text-primary">FleetRent</p>
     <h1 className="mb-6 text-2xl font-semibold text-foreground">{title}</h1>
     {ready && user ? <div className="space-y-4"><p className="text-sm text-muted-foreground">You are signed in.</p><Button asChild><Link to="/account-status">My account</Link></Button><Button variant="outline" onClick={() => void signOut()}>Sign out</Button></div> : <>
