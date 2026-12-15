@@ -699,53 +699,102 @@ function CustomerReservationGate({ vehicle }: { vehicle: string }) {
   const isComplete = requiredFields.every(
     (value) => typeof value === "string" && value.trim().length > 0,
   );
+  const isVerified = c?.verification_status === "verified";
 
-  if (!isComplete) {
+  if (!isComplete || !isVerified) {
+    const needsProfile = !isComplete;
+    const hasLicenseDocument = Boolean(c?.license_image_path);
+
     return (
-      <section className="relative isolate overflow-hidden rounded-2xl border border-amber-200/70 bg-gradient-to-br from-amber-50 via-card to-card p-5 shadow-[0_18px_45px_-28px_rgba(120,83,24,0.35)] dark:border-amber-900/60 dark:from-amber-950/30 dark:via-card dark:to-card sm:p-6">
+      <section className="relative isolate overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_20px_55px_-35px_rgba(15,23,42,0.45)] dark:border-slate-700 dark:bg-slate-950 sm:p-6">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-amber-300/15 blur-3xl dark:bg-amber-500/10"
+          className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-amber-300/20 blur-3xl dark:bg-amber-400/10"
         />
         <div className="relative">
           <div className="flex items-start justify-between gap-4">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-amber-200/80 bg-amber-100/80 text-amber-700 shadow-sm dark:border-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-amber-300 shadow-sm dark:bg-amber-300 dark:text-slate-950">
               <ShieldCheck className="size-6" />
             </div>
-            <span className="inline-flex items-center rounded-full border border-slate-800 bg-slate-900 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white dark:border-slate-200 dark:bg-slate-100 dark:text-slate-950">
-              Action required
+            <span className="inline-flex max-w-[65%] items-center rounded-full bg-amber-100 px-3 py-1.5 text-right text-[10px] font-bold uppercase tracking-[0.12em] text-amber-950 dark:bg-amber-300/15 dark:text-amber-200">
+              {needsProfile ? "Profile incomplete" : "Verification pending"}
             </span>
           </div>
 
-          <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-700 dark:text-slate-300">
-            Profile completion
+          <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+            FleetRent customer requirements
           </p>
-          <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-950 sm:text-2xl dark:text-white">
-            Complete Your Profile Before Booking
+          <h2 className="mt-2 text-xl font-bold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-2xl">
+            {needsProfile
+              ? "Complete your profile to continue"
+              : "Your identity needs to be verified"}
           </h2>
-          <p className="mt-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
-            You’re one step away. Add your personal information, valid ID, and driver’s license
-            details to continue with your reservation request.
+          <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+            {needsProfile
+              ? "Add your personal details, valid ID information, and driver's license details. The rental desk must verify your customer profile before you can submit a reservation."
+              : "Your required profile details are complete. The FleetRent rental desk must review and verify your identity before you can submit a reservation."}
           </p>
 
-          <Button asChild className="mt-6 h-12 w-full justify-between rounded-xl bg-slate-900 px-5 text-white shadow-sm hover:bg-slate-800 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300">
-            <Link to="/portal/profile">
-              Complete Your Profile <ArrowRight className="size-4" />
-            </Link>
-          </Button>
-
-          <div className="mt-5 flex gap-3 rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-700 dark:bg-slate-900/70">
-            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-slate-700 dark:text-slate-200" />
-            <div className="min-w-0">
-              <p className="text-xs font-bold text-slate-900 dark:text-slate-100">Rental desk verification</p>
-              <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300">
-                Your completed profile must also be reviewed and verified by the FleetRent rental
-                desk before a reservation can be submitted.
-              </p>
+          <div className="mt-5 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[11px] font-bold text-slate-700 dark:bg-slate-700 dark:text-slate-100">
+                1
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  Customer details
+                </p>
+                <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
+                  {needsProfile
+                    ? "Complete all required personal and identification fields."
+                    : "Your required profile information has been provided."}
+                </p>
+              </div>
+              {isComplete && <CheckCircle2 className="ml-auto mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />}
+            </div>
+            <div className="h-px bg-slate-200 dark:bg-slate-800" />
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-900 dark:bg-amber-300/15 dark:text-amber-200">
+                2
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  Driver's license review
+                </p>
+                <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
+                  {hasLicenseDocument
+                    ? "Your license document is uploaded and can be reviewed by the rental desk."
+                    : "Upload a clear JPEG or PNG image of your driver's license from your profile."}
+                </p>
+              </div>
+            </div>
+            <div className="h-px bg-slate-200 dark:bg-slate-800" />
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[11px] font-bold text-slate-700 dark:bg-slate-700 dark:text-slate-100">
+                3
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  Rental desk verification
+                </p>
+                <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">
+                  Reservation requests become available after your customer identity is verified.
+                </p>
+              </div>
             </div>
           </div>
-          <p className="mt-4 text-center text-[11px] font-medium text-slate-600 dark:text-slate-400">
-            Your information is handled securely.
+
+          <Button
+            asChild
+            className="mt-5 h-12 w-full justify-between rounded-xl bg-slate-900 px-5 font-semibold text-white shadow-sm hover:bg-slate-800 dark:bg-amber-300 dark:text-slate-950 dark:hover:bg-amber-200"
+          >
+            <Link to="/portal/profile">
+              {needsProfile ? "Complete customer profile" : "View profile & verification"}
+              <ArrowRight className="size-4" />
+            </Link>
+          </Button>
+          <p className="mt-4 text-center text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            Your personal and identification details are handled securely.
           </p>
         </div>
       </section>
