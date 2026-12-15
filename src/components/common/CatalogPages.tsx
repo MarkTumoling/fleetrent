@@ -636,7 +636,7 @@ function VehicleContent({ id, customer }: { id: string; customer: boolean }) {
           {customer ? (
             <ReservationForm vehicle={id} />
           ) : (
-            <Button asChild className="w-full">
+            <Button asChild className="fr-reservation-signin-button w-full">
               <Link to="/login">
                 Sign in to reserve <ArrowRight />
               </Link>
