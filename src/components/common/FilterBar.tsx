@@ -15,10 +15,10 @@ export function FilterBar({ search, filters = [], values = {}, onChange, onReset
       <div className="flex flex-1 flex-wrap items-center gap-2">
         {filters.map((f) => (
           <Select key={f.key} value={values[f.key] ?? ALL} onValueChange={(v) => onChange?.(f.key, v === ALL ? undefined : v)}>
-            <SelectTrigger className="h-9 w-full bg-card sm:w-44" aria-label={f.label}><SelectValue placeholder={f.label} /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value={ALL}>All {f.label.toLowerCase()}</SelectItem>
-              {f.options.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
+            <SelectTrigger className="fr-filter-select-trigger h-10 w-full sm:w-44" aria-label={f.label}><SelectValue placeholder={f.label} /></SelectTrigger>
+            <SelectContent className="fr-filter-select-content">
+              <SelectItem className="fr-filter-select-item" value={ALL}>All {f.label.toLowerCase()}</SelectItem>
+              {f.options.map((o) => <SelectItem className="fr-filter-select-item" key={o.value} value={o.value}>{o.label}</SelectItem>)}
             </SelectContent>
           </Select>
         ))}
