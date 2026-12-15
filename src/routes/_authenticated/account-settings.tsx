@@ -63,11 +63,11 @@ function Page() {
           if (password !== confirm) { setError("Passwords do not match."); return; }
           setPending(true);
         }}>
-          <div className="fr-settings-field"><Label htmlFor="current-password">Current password</Label><Input id="current-password" type="password" autoComplete="current-password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} required /></div>
-          <div className="fr-settings-field"><Label htmlFor="new-password">New password</Label><Input id="new-password" type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} required /></div>
-          <div className="fr-settings-field"><Label htmlFor="confirm-password">Confirm new password</Label><Input id="confirm-password" type="password" autoComplete="new-password" value={confirm} onChange={e => setConfirm(e.target.value)} required /></div>
+          <div className="fr-settings-field"><Label htmlFor="current-password">Current password</Label><Input id="current-password" type="password" autoComplete="current-password" value={currentPassword} disabled={otpSent} onChange={e => setCurrentPassword(e.target.value)} required /></div>
+          <div className="fr-settings-field"><Label htmlFor="new-password">New password</Label><Input id="new-password" type="password" autoComplete="new-password" value={password} disabled={otpSent} onChange={e => setPassword(e.target.value)} required /></div>
+          <div className="fr-settings-field"><Label htmlFor="confirm-password">Confirm new password</Label><Input id="confirm-password" type="password" autoComplete="new-password" value={confirm} disabled={otpSent} onChange={e => setConfirm(e.target.value)} required /></div>
           {error && <p role="alert" className="fr-settings-error">{error}</p>}
-          <div className="fr-settings-form-actions"><Button type="submit"><KeyRound className="mr-2 h-4 w-4" />Continue</Button></div>
+          <div className="fr-settings-form-actions"><Button type="submit" disabled={otpSent}><KeyRound className="mr-2 h-4 w-4" />Continue</Button></div>
         </form>
         {otpSent && (
           <form className="fr-settings-form mt-6 border-t pt-6" onSubmit={async (e) => {
@@ -91,7 +91,7 @@ function Page() {
             </div>
             <div className="fr-settings-field">
               <Label htmlFor="password-verification-code">Email verification code</Label>
-              <Input id="password-verification-code" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" value={verificationCode} onChange={e => setVerificationCode(e.target.value.replace(/\\D/g, "").slice(0, 6))} required />
+              <Input id="password-verification-code" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" value={verificationCode} onChange={e => setVerificationCode(e.target.value.replace(/\D/g, "").slice(0, 6))} required />
             </div>
             {error && <p role="alert" className="fr-settings-error">{error}</p>}
             <div className="fr-settings-form-actions"><Button type="submit" disabled={verifying || verificationCode.length !== 6}>{verifying ? "Verifying..." : "Verify & change password"}</Button></div>
@@ -107,7 +107,7 @@ function Page() {
         <Button variant="outline" className="fr-signout-button" onClick={() => void signOut()}><LogOut className="mr-2 h-4 w-4" />Sign out</Button>
       </section>
 
-      <ConfirmDialog open={pending} onOpenChange={setPending} title="Change your password?" description="Save the new password for this account." confirmLabel="Save password" destructive={false} onConfirm={async () => {
+      <ConfirmDialog open={pending} onOpenChange={setPending} title="Verify before changing password" description="We will send a one-time verification code to your registered email address." confirmLabel="Send verification code" destructive={false} onConfirm={async () => {
         try {
           await requestAccountPasswordReauthentication();
           setOtpSent(true);
