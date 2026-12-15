@@ -1,4 +1,4 @@
-import { useState, Suspense } from "react";
+﻿import { useState, Suspense } from "react";
 import { Link, useNavigate, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { useSuspenseQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -33,7 +33,7 @@ import { LoadingSkeleton } from "./LoadingSkeleton";
 import { CurrencyText } from "./CurrencyText";
 import { CustomerStatus as StatusBadge } from "./CustomerStatus";
 import { useSession } from "./SessionContext";
-import { catalogOptions, vehicleOptions } from "@/services/customer-query";
+import { catalogOptions, vehicleOptions, profileOptions } from "@/services/customer-query";
 import { quoteReservation, createCustomerReservation } from "@/services/customer.functions";
 import { catalogSchema, manilaInputToISO, type CatalogSearch } from "@/lib/customer-schemas";
 import hero from "@/assets/fleet-road-trip.jpg";
@@ -105,7 +105,7 @@ export function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
       </Link>
       <div className="p-5">
         <p className="fr-vehicle-card__meta text-xs text-muted-foreground">
-          {v.year} · {v.vehicle_type}
+          {v.year} Â· {v.vehicle_type}
         </p>
         <Link
           to="/vehicles/$vehicleId"
@@ -130,7 +130,10 @@ export function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
         </div>
         <div className="flex items-center justify-between border-t pt-4">
           <p>
-            <CurrencyText value={v.daily_rate} className="fr-vehicle-card__price text-lg font-semibold" />
+            <CurrencyText
+              value={v.daily_rate}
+              className="fr-vehicle-card__price text-lg font-semibold"
+            />
             <span className="text-xs text-muted-foreground"> / day</span>
           </p>
           <Button asChild variant="outline" size="icon" aria-label={`View ${v.brand} ${v.model}`}>
@@ -306,24 +309,27 @@ export function Homepage() {
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
               {
-                quote: "Reservation was approved the same day and the car was spotless. Pickup took less than ten minutes at the desk.",
+                quote:
+                  "Reservation was approved the same day and the car was spotless. Pickup took less than ten minutes at the desk.",
                 name: "Miguel S.",
                 detail: "Weekend trip to Tagaytay",
               },
               {
-                quote: "The team walked me through verification once, and every rental since has been quick and hassle-free.",
+                quote:
+                  "The team walked me through verification once, and every rental since has been quick and hassle-free.",
                 name: "Andrea R.",
                 detail: "Monthly business rentals",
               },
               {
-                quote: "Clear pricing and a well-maintained van for the whole family. The return inspection was fair and fast.",
+                quote:
+                  "Clear pricing and a well-maintained van for the whole family. The return inspection was fair and fast.",
                 name: "Jerome D.",
                 detail: "Family out-of-town trip",
               },
             ].map((t) => (
               <figure key={t.name} className="flex flex-col rounded-xl border bg-background p-6">
                 <blockquote className="flex-1 text-sm leading-6 text-foreground">
-                  “{t.quote}”
+                  â€œ{t.quote}â€
                 </blockquote>
                 <figcaption className="mt-5 border-t pt-4">
                   <p className="text-sm font-semibold text-navy">{t.name}</p>
@@ -417,12 +423,34 @@ export function CatalogPage({
               min="0"
               max="50"
               value={search.seats || ""}
-              onChange={(e) => onChange({ seats: Math.max(0, Math.min(50, Math.floor(Number(e.target.value) || 0))), page: 1 })}
+              onChange={(e) =>
+                onChange({
+                  seats: Math.max(0, Math.min(50, Math.floor(Number(e.target.value) || 0))),
+                  page: 1,
+                })
+              }
             />
           </div>
           <div>
-            <label htmlFor="min-price" className="mb-2 block text-xs font-medium text-muted-foreground">Minimum daily price (PHP)</label>
-            <Input id="min-price" type="number" min="0" max="99999999" value={search.minPrice || ""} onChange={e => onChange({ minPrice: Math.max(0, Math.min(99999999, Number(e.target.value) || 0)), page: 1 })} />
+            <label
+              htmlFor="min-price"
+              className="mb-2 block text-xs font-medium text-muted-foreground"
+            >
+              Minimum daily price (PHP)
+            </label>
+            <Input
+              id="min-price"
+              type="number"
+              min="0"
+              max="99999999"
+              value={search.minPrice || ""}
+              onChange={(e) =>
+                onChange({
+                  minPrice: Math.max(0, Math.min(99999999, Number(e.target.value) || 0)),
+                  page: 1,
+                })
+              }
+            />
           </div>
           <div>
             <label
@@ -436,7 +464,12 @@ export function CatalogPage({
               type="number"
               min="0"
               value={search.maxPrice || ""}
-              onChange={(e) => onChange({ maxPrice: Math.max(0, Math.min(99999999, Number(e.target.value) || 0)), page: 1 })}
+              onChange={(e) =>
+                onChange({
+                  maxPrice: Math.max(0, Math.min(99999999, Number(e.target.value) || 0)),
+                  page: 1,
+                })
+              }
             />
           </div>
           <Button
@@ -458,7 +491,7 @@ export function CatalogPage({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="name">Name: A–Z</SelectItem>
+                <SelectItem value="name">Name: Aâ€“Z</SelectItem>
                 <SelectItem value="price_asc">Price: low to high</SelectItem>
                 <SelectItem value="price_desc">Price: high to low</SelectItem>
                 <SelectItem value="seats">Most seats</SelectItem>
@@ -564,7 +597,7 @@ function VehicleContent({ id, customer }: { id: string; customer: boolean }) {
     <>
       <div className="mb-7">
         <p className="text-sm text-muted-foreground">
-          {v.year} · {v.vehicle_type}
+          {v.year} Â· {v.vehicle_type}
         </p>
         <h1 className="mt-2 text-4xl font-semibold text-navy">
           {v.brand} {v.model}
@@ -634,7 +667,7 @@ function VehicleContent({ id, customer }: { id: string; customer: boolean }) {
             Reservations are subject to approval and availability for your selected dates.
           </p>
           {customer ? (
-            <ReservationForm vehicle={id} />
+            <CustomerReservationGate vehicle={id} />
           ) : (
             <Button asChild className="fr-reservation-signin-button w-full">
               <Link to="/login">
@@ -646,6 +679,58 @@ function VehicleContent({ id, customer }: { id: string; customer: boolean }) {
       </div>
     </>
   );
+}
+function CustomerReservationGate({ vehicle }: { vehicle: string }) {
+  const { data } = useSuspenseQuery(profileOptions);
+  const c = data.customer;
+
+  const requiredFields = [
+    c?.first_name,
+    c?.last_name,
+    c?.birth_date,
+    c?.address,
+    c?.contact_phone,
+    c?.id_type,
+    c?.id_number,
+    c?.license_number,
+    c?.license_expiry,
+  ];
+
+  const isComplete = requiredFields.every(
+    (value) => typeof value === "string" && value.trim().length > 0,
+  );
+
+  if (!isComplete) {
+    return (
+      <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
+        <div className="mb-4 flex size-11 items-center justify-center rounded-full bg-amber-500/10 text-amber-600">
+          <ShieldCheck className="size-5" />
+        </div>
+
+        <h2 className="text-lg font-semibold text-foreground">
+          Complete Your Profile Before Booking
+        </h2>
+
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          Please complete your personal information and driver's license details before requesting a
+          vehicle reservation.
+        </p>
+
+        <Button asChild className="mt-5 w-full">
+          <Link to="/portal/profile">
+            Complete your profile <ArrowRight />
+          </Link>
+        </Button>
+
+        <p className="mt-4 text-xs leading-5 text-muted-foreground">
+          Your profile must also be verified by the FleetRent rental desk before a reservation can
+          be submitted.
+        </p>
+      </div>
+    );
+  }
+
+  return <ReservationForm vehicle={vehicle} />;
 }
 function ReservationForm({ vehicle }: { vehicle: string }) {
   const { register, handleSubmit, watch } = useForm<{
@@ -722,10 +807,20 @@ function ReservationForm({ vehicle }: { vehicle: string }) {
         <label htmlFor="notes" className="mb-2 block text-sm">
           Notes (optional)
         </label>
-        <Input className="fr-reservation-input" id="notes" maxLength={2000} {...register("notes")} />
+        <Input
+          className="fr-reservation-input"
+          id="notes"
+          maxLength={2000}
+          {...register("notes")}
+        />
       </div>
-      <Button type="submit" variant="outline" className="fr-reservation-quote-button w-full" disabled={quote.isPending}>
-        {quote.isPending ? "Checking…" : "Check availability & price"}
+      <Button
+        type="submit"
+        variant="outline"
+        className="fr-reservation-quote-button w-full"
+        disabled={quote.isPending}
+      >
+        {quote.isPending ? "Checkingâ€¦" : "Check availability & price"}
       </Button>
       {quote.error && (
         <p role="alert" className="text-sm text-danger">
@@ -740,7 +835,7 @@ function ReservationForm({ vehicle }: { vehicle: string }) {
           </p>
           {quote.data.quote && (
             <p>
-              {quote.data.quote.rental_days} days ·{" "}
+              {quote.data.quote.rental_days} days Â·{" "}
               <CurrencyText value={quote.data.quote.subtotal} /> rental subtotal
             </p>
           )}
@@ -750,7 +845,7 @@ function ReservationForm({ vehicle }: { vehicle: string }) {
             disabled={!quote.data.available || reserve.isPending}
             onClick={() => reserve.mutate()}
           >
-            {reserve.isPending ? "Submitting…" : "Request reservation"}
+            {reserve.isPending ? "Submittingâ€¦" : "Request reservation"}
             <ArrowRight />
           </Button>
           <p className="text-xs text-muted-foreground">
