@@ -265,7 +265,7 @@ export function ManagedFormDialog(props: Props) {
         if (!open) props.onClose();
       }}
     >
-      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="fr-staff-dialog max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{MANAGED_TITLES[props.action]}</DialogTitle>
           <DialogDescription>FleetRent authorized record update</DialogDescription>
