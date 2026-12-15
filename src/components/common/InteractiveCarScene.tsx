@@ -1,7 +1,20 @@
 import { Suspense, useMemo } from "react";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { Bounds, Center, ContactShadows, OrbitControls, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
+import { useRef } from "react";
+
+function ContinuousRotation({ children }: { children: React.ReactNode }) {
+  const group = useRef<THREE.Group>(null);
+
+  useFrame((_, delta) => {
+    if (group.current) {
+      group.current.rotation.y += delta * 0.22;
+    }
+  });
+
+  return <group ref={group}>{children}</group>;
+}
 
 function SportSedan() {
   const { scene } = useGLTF("/models/sport-sedan.glb");
@@ -19,7 +32,7 @@ function SportSedan() {
   return (
     <Bounds fit clip observe margin={1.35}>
       <Center top>
-        <primitive object={model} />
+        <ContinuousRotation><primitive object={model} /></ContinuousRotation>
       </Center>
     </Bounds>
   );
@@ -37,7 +50,7 @@ function Scene() {
       <pointLight position={[3, 2, 3]} color="#70e2ff" intensity={18} distance={8} />
       <SportSedan />
       <ContactShadows position={[0, 0.015, 0]} opacity={0.48} scale={8} blur={2.6} far={3} />
-      <OrbitControls makeDefault enablePan={false} enableZoom={false} enableDamping dampingFactor={0.07} autoRotate autoRotateSpeed={0.55} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 2.05} />
+      <OrbitControls makeDefault enablePan={false} enableZoom={false} enableDamping dampingFactor={0.07} autoRotate={false} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 2.05} />
     </>
   );
 }
