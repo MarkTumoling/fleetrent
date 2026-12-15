@@ -4,13 +4,13 @@ const text = z.string().trim().min(1).max(2000);
 const optionalId = z.string().transform(v => v || null).pipe(z.uuid().nullable());
 export const vehicleDetailsSchema = z.object({ plate_number: plateNumberSchema, vin: z.string().max(100), brand: text, model: text, year: z.coerce.number().int().min(1990).max(2100), vehicle_type: z.enum(["sedan","suv","van","pickup","hatchback","luxury"]), transmission: z.enum(["manual","automatic"]), fuel_type: z.enum(["gasoline","diesel","hybrid","electric"]), seating_capacity: z.coerce.number().int().min(1).max(20), daily_rate: moneySchema.refine(v=>v>0,"Daily rate must be positive"), notes: z.string().max(2000) }).strict();
 const customerIdNumberSchema = z.string().trim().min(1, "Identification number is required.").max(30);
-const customerLicenseNumberSchema = z.string().trim().transform(v => v.toUpperCase().replace(/\\s+/g, "")).pipe(
+const customerLicenseNumberSchema = z.string().trim().transform(v => v.toUpperCase().replace(/\s+/g, "")).pipe(
  z.string().min(8, "Enter a valid driver's license number.").max(20, "License number must not exceed 20 characters.").regex(/^[A-Z0-9-]+$/, "Use only letters, numbers and hyphens.")
 );
-export const customerDetailsSchema=z.object({first_name:text,last_name:text,birth_date:z.iso.date(),address:text,contact_phone:phPhoneSchema,contact_email:z.union([z.email(),z.literal("")]),id_type:z.enum(["passport","national_id","umid","other"]),id_number:customerIdNumberSchema,license_number:customerLicenseNumberSchema,license_expiry:z.iso.date(),license_image_path:z.string().max(1024).refine(p=>!p.includes("..")&&!p.includes("\\\\")).default("")}).strict().superRefine((v,ctx)=>{
+export const customerDetailsSchema=z.object({first_name:text,last_name:text,birth_date:z.iso.date(),address:text,contact_phone:phPhoneSchema,contact_email:z.union([z.email(),z.literal("")]),id_type:z.enum(["passport","national_id","umid","other"]),id_number:customerIdNumberSchema,license_number:customerLicenseNumberSchema,license_expiry:z.iso.date(),license_image_path:z.string().max(1024).refine(p=>!p.includes("..")&&!p.includes("\\")).default("")}).strict().superRefine((v,ctx)=>{
  const valid = v.id_type === "passport" ? /^[A-Z0-9]{9}$/i.test(v.id_number) :
-  v.id_type === "national_id" ? /^\\d{16}$/.test(v.id_number) :
-  v.id_type === "umid" ? /^\\d{12}$/.test(v.id_number) :
+  v.id_type === "national_id" ? /^\d{16}$/.test(v.id_number) :
+  v.id_type === "umid" ? /^\d{12}$/.test(v.id_number) :
   /^[A-Z0-9-]{1,30}$/i.test(v.id_number);
  if (!valid) ctx.addIssue({code:"custom",path:["id_number"],message:v.id_type === "passport" ? "Passport number must be 9 letters or numbers." : v.id_type === "national_id" ? "Use the 16-digit National ID Card Number (PCN)." : v.id_type === "umid" ? "UMID number must be 12 digits." : "Use up to 30 letters, numbers or hyphens."});
 });
