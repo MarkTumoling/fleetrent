@@ -99,7 +99,7 @@ export function PortalLayout() {
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild><Link to="/account-settings">Account settings</Link></DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => void signOut()}>
+                <DropdownMenuItem className="fr-signout-menu-item" onClick={() => void signOut()}>
                   <LogOut className="h-4 w-4" />
                   Sign out
                 </DropdownMenuItem>
