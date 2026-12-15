@@ -693,36 +693,38 @@ function ReservationForm({ vehicle }: { vehicle: string }) {
     onError: (e) => toast.error(e.message),
   });
   return (
-    <form className="space-y-5 border-t pt-5" onSubmit={handleSubmit((v) => quote.mutate(v))}>
-      <div>
+    <form className="fr-reservation-form space-y-5" onSubmit={handleSubmit((v) => quote.mutate(v))}>
+      <div className="fr-reservation-field">
         <label htmlFor="pickup" className="mb-2 block text-sm">
           Pickup (Manila time)
         </label>
         <Input
+          className="fr-reservation-input"
           id="pickup"
           type="datetime-local"
           required
           {...register("pickup", { required: true })}
         />
       </div>
-      <div>
+      <div className="fr-reservation-field">
         <label htmlFor="return" className="mb-2 block text-sm">
           Return (Manila time)
         </label>
         <Input
+          className="fr-reservation-input"
           id="return"
           type="datetime-local"
           required
           {...register("returnAt", { required: true })}
         />
       </div>
-      <div>
+      <div className="fr-reservation-field">
         <label htmlFor="notes" className="mb-2 block text-sm">
           Notes (optional)
         </label>
-        <Input id="notes" maxLength={2000} {...register("notes")} />
+        <Input className="fr-reservation-input" id="notes" maxLength={2000} {...register("notes")} />
       </div>
-      <Button type="submit" variant="outline" className="w-full" disabled={quote.isPending}>
+      <Button type="submit" variant="outline" className="fr-reservation-quote-button w-full" disabled={quote.isPending}>
         {quote.isPending ? "Checking…" : "Check availability & price"}
       </Button>
       {quote.error && (
@@ -731,7 +733,7 @@ function ReservationForm({ vehicle }: { vehicle: string }) {
         </p>
       )}
       {quote.data && quotedInput === current && (
-        <div className="space-y-3 border-t pt-4">
+        <div className="fr-reservation-quote space-y-3">
           <p className="flex items-center gap-2 text-sm">
             <CheckCircle2 className="size-4" />
             {quote.data.available ? "Available for these dates" : "Unavailable for these dates"}
@@ -743,7 +745,7 @@ function ReservationForm({ vehicle }: { vehicle: string }) {
             </p>
           )}
           <Button
-            className="w-full"
+            className="fr-reservation-submit w-full"
             type="button"
             disabled={!quote.data.available || reserve.isPending}
             onClick={() => reserve.mutate()}
