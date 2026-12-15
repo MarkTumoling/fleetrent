@@ -86,7 +86,7 @@ export function PortalLayout() {
                 >
                   <Avatar className="h-8 w-8">
                     <AvatarFallback className="bg-secondary text-navy">
-                      <User className="h-4 w-4" />
+                      <User className="h-4 w-4 text-slate-950" />
                     </AvatarFallback>
                   </Avatar>
                 </Button>
