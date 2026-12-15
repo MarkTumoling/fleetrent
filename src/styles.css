@@ -1119,3 +1119,88 @@
 .fr-dashboard a:hover {
   color: #ffffff;
 }
+
+
+/* Staff workspace: apply readable dark surfaces and typography to EVERY staff page */
+.fr-staff-shell main {
+  background:
+    radial-gradient(ellipse at 88% 0%, rgba(25, 104, 190, .09), transparent 38%),
+    #080f1d;
+  color: #eaf2ff !important;
+}
+.fr-staff-shell main :is(h1,h2,h3,h4,h5,h6) {
+  color: #f4f8ff !important;
+}
+.fr-staff-shell main .text-foreground,
+.fr-staff-shell main .text-navy {
+  color: #f0f6ff !important;
+}
+.fr-staff-shell main .text-muted-foreground,
+.fr-staff-shell main .text-secondary-foreground {
+  color: #b7c8dd !important;
+}
+.fr-staff-shell main .bg-card,
+.fr-staff-shell main [class~="bg-white"] {
+  background-color: #111f33 !important;
+  color: #edf5ff !important;
+}
+.fr-staff-shell main .bg-muted,
+.fr-staff-shell main .bg-muted\/60 {
+  background-color: #1a2b42 !important;
+  color: #dce9f8 !important;
+}
+.fr-staff-shell main [class~="border"],
+.fr-staff-shell main .border-t,
+.fr-staff-shell main .border-b {
+  border-color: rgba(132, 170, 215, .2) !important;
+}
+.fr-staff-shell main input,
+.fr-staff-shell main textarea,
+.fr-staff-shell main select,
+.fr-staff-shell main [role="combobox"] {
+  border-color: rgba(133, 170, 211, .3) !important;
+  background-color: #0b192b !important;
+  color: #f2f7ff !important;
+}
+.fr-staff-shell main input::placeholder,
+.fr-staff-shell main textarea::placeholder {
+  color: #91a6c0 !important;
+  opacity: 1;
+}
+.fr-staff-shell main table {
+  color: #eaf2ff;
+}
+.fr-staff-shell main thead th {
+  background-color: #192b43 !important;
+  color: #dceaff !important;
+}
+.fr-staff-shell main tbody tr {
+  background-color: #101d30;
+  color: #eaf2ff !important;
+}
+.fr-staff-shell main tbody tr:nth-child(even) {
+  background-color: #132239;
+}
+.fr-staff-shell main tbody tr:hover {
+  background-color: #1a304b !important;
+}
+.fr-staff-shell main tbody td {
+  color: #e6effb !important;
+}
+.fr-staff-shell main .border-l-2 {
+  background-color: #14263d !important;
+  color: #c8d8eb !important;
+}
+.fr-staff-shell aside nav > div > p {
+  color: #a9bfd8 !important;
+  opacity: 1 !important;
+}
+.fr-staff-shell aside nav a,
+.fr-staff-shell aside nav a span,
+.fr-staff-shell aside > button {
+  color: #dce9f8 !important;
+}
+.fr-staff-shell aside nav a[aria-current="page"],
+.fr-staff-shell aside nav a[aria-current="page"] span {
+  color: #ffffff !important;
+}
