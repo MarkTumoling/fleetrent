@@ -80,9 +80,9 @@ export function StaffLayout() {
             <Button asChild variant="ghost" size="icon" aria-label="Notifications"><Link to="/notifications"><Bell className="h-5 w-5" /></Link></Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full" aria-label="User menu"><Avatar className="h-8 w-8"><AvatarFallback className="bg-secondary text-navy"><User className="h-4 w-4" /></AvatarFallback></Avatar></Button>
+                <Button variant="ghost" size="icon" className="fr-profile-trigger rounded-full" aria-label="User menu"><Avatar className="h-8 w-8"><AvatarFallback className="bg-secondary text-navy"><User className="h-4 w-4" /></AvatarFallback></Avatar></Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-52">
+              <DropdownMenuContent align="end" className="fr-profile-menu w-56">
                 <DropdownMenuLabel>{roles.map(role => ROLE_LABELS[role]).join(" · ")}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild><Link to="/account-settings">Account settings</Link></DropdownMenuItem>
